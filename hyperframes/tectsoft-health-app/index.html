@@ -1,0 +1,69 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+  {"id":"color-ground","type":"color","label":"Background","default":"#FFFFFF"},
+  {"id":"color-ink","type":"color","label":"Text","default":"#06162B"},
+  {"id":"color-accent","type":"color","label":"Accent","default":"#3c94dd"},
+  {"id":"font-display","type":"string","label":"Display font","default":"Inter"}
+]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #ffffff;
+        --color-ink: #06162b;
+        --color-accent: #3c94dd;
+        --font-display: "Inter";
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        background: var(--color-ground);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TECTSOFT — "Still running your business on spreadsheets?" (37.4 s, 9:16). Original story; spec in SPEC.md. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.4" data-width="1080" data-height="1920">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="6.4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="help" data-composition-id="help" data-composition-src="compositions/help.html" data-start="6.4" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="features" data-composition-id="features" data-composition-src="compositions/features.html" data-start="10.4" data-duration="10.6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="process" data-composition-id="process" data-composition-src="compositions/process.html" data-start="21" data-duration="6.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="launch" data-composition-id="launch" data-composition-src="compositions/launch.html" data-start="27.2" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="30.4" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <!-- Narrator: Kokoro-82M bf_emma. Script: scripts/narration.tsv. Starts must match VOICE in scripts/score.py. -->
+      <audio id="vo-v1" src="assets/voice/v1.wav" data-start="0.25" data-duration="2.22" data-track-index="10" data-volume="1.5"></audio>
+      <audio id="vo-v2" src="assets/voice/v2.wav" data-start="2.75" data-duration="2.39" data-track-index="10" data-volume="1.5"></audio>
+      <audio id="vo-v3" src="assets/voice/v3.wav" data-start="6.65" data-duration="1.7" data-track-index="10" data-volume="1.5"></audio>
+      <audio id="vo-v4" src="assets/voice/v4.wav" data-start="10.6" data-duration="4.61" data-track-index="10" data-volume="1.5"></audio>
+      <audio id="vo-v5" src="assets/voice/v5.wav" data-start="21.2" data-duration="3.92" data-track-index="10" data-volume="1.5"></audio>
+      <audio id="vo-v6" src="assets/voice/v6.wav" data-start="27.4" data-duration="1.83" data-track-index="10" data-volume="1.5"></audio>
+      <audio id="vo-v7" src="assets/voice/v7.wav" data-start="30.7" data-duration="0.98" data-track-index="10" data-volume="1.5"></audio>
+      <!-- Music bed (HeyGen catalog e04581bc, entered at 3.7 s so its lift lands on the TECTSOFT reveal at 6.4 s, ducked under the voice) + synthesised effects: scripts/score.py -->
+      <audio id="music" src="assets/music/score.wav" data-start="0" data-duration="37.4" data-volume="0.85" data-track-index="11"></audio>
+      <audio id="sfx" src="assets/sfx/sfx.wav" data-start="0" data-duration="37.4" data-volume="0.7" data-track-index="12"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

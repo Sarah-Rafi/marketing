@@ -1,0 +1,38 @@
+[
+  {
+    "text": "Great",
+    "start": 0.03,
+    "end": 0.25,
+    "id": "w0"
+  },
+  {
+    "text": "work,",
+    "start": 0.31,
+    "end": 0.63,
+    "id": "w1"
+  },
+  {
+    "text": "great",
+    "start": 0.73,
+    "end": 0.99,
+    "id": "w2"
+  },
+  {
+    "text": "reviews",
+    "start": 0.99,
+    "end": 1.42,
+    "id": "w3"
+  },
+  {
+    "text": "still",
+    "start": 1.44,
+    "end": 1.73,
+    "id": "w4"
+  },
+  {
+    "text": "invisible.",
+    "start": 1.73,
+    "end": 2.32,
+    "id": "w5"
+  }
+]

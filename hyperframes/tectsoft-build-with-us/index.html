@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0b0f18;
+      }
+      #root {
+        --paper: #f4f1ea; /* kinetic type */
+        --blue: #0a6fce;
+        --tblue: #3c94dd;
+        --slate: #afc3da;
+        --mist: #d5e2f1;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        font-family: "Inter", sans-serif;
+      }
+      #bg {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+      }
+      /* Condensed editorial serif, like the reference: Playfair squeezed on a static wrapper; GSAP moves the inner word. */
+      .serif {
+        font-family: "Playfair Display", serif;
+        font-weight: 400;
+        color: var(--paper);
+        letter-spacing: -0.02em;
+        line-height: 0.86;
+        text-align: center;
+      }
+      .squeeze {
+        position: absolute;
+        left: 0;
+        right: 0;
+        transform: scaleX(0.82);
+        text-align: center;
+      }
+      .w {
+        display: inline-block;
+      }
+
+      /* ---------- hi! ---------- */
+      #hi-wrap {
+        top: 860px;
+      }
+      #hi {
+        font-size: 190px;
+      }
+
+      /* ---------- we are TECTSOFT + photo cards ---------- */
+      .ph {
+        position: absolute;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #222;
+      }
+      .ph img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      #weare-wrap {
+        top: 840px;
+      }
+      #weare {
+        font-size: 130px;
+      }
+      #name {
+        position: absolute;
+        left: 150px;
+        top: 975px;
+        width: 780px;
+      }
+
+      /* ---------- and we build software (small stack) ---------- */
+      #stack {
+        top: 820px;
+      }
+      #stack .w {
+        display: block;
+      }
+      #s-and {
+        font-size: 52px;
+      }
+      #s-we2 {
+        font-size: 64px;
+      }
+      #s-build,
+      #s-soft {
+        font-size: 92px;
+      }
+
+      /* ---------- the pile ---------- */
+      #big-wrap {
+        top: 720px;
+        mix-blend-mode: difference; /* stays readable over the white screens, like the reference */
+        z-index: 50;
+      }
+      #big {
+        font-size: 232px;
+      }
+      #big .w {
+        display: block;
+      }
+      /* ---------- the pile: 16 realistic product screens (exactly 16 elements carry class "card": scripts/score.py counts them) ---------- */
+      .card {
+        position: absolute;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+        color: #16191f;
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(255, 255, 255, 0.06);
+        font-size: 13px;
+        line-height: 1.3;
+        font-family: "Inter", sans-serif;
+      }
+      .card img {
+        display: block;
+        width: 100%;
+        object-fit: cover;
+      }
+      .card.dark {
+        background: #0e1a2b;
+        color: #e6edf6;
+      }
+      .card.ink {
+        background: #0d1117;
+        color: #e6edf3;
+      }
+      .phone {
+        width: 230px;
+        height: 470px;
+        border-radius: 36px;
+        border: 7px solid #050608;
+      }
+      .isl {
+        position: absolute;
+        left: 76px;
+        top: 7px;
+        width: 64px;
+        height: 18px;
+        border-radius: 9px;
+        background: #000;
+        z-index: 3;
+      }
+      .sb {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 18px 0;
+        height: 30px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .sb i {
+        width: 20px;
+        height: 9px;
+        margin-top: 2px;
+        border-radius: 3px;
+        border: 1.5px solid currentColor;
+        opacity: 0.8;
+      }
+      .bb {
+        position: relative;
+        height: 32px;
+        background: #f0efed;
+        border-bottom: 1px solid #e2e0dc;
+      }
+      .card.ink .bb,
+      .card.dark .bb {
+        background: #161b22;
+        border-color: #262c35;
+      }
+      .bb s {
+        position: absolute;
+        top: 11px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #d2d0cc;
+      }
+      .bb s:nth-child(1) {
+        left: 12px;
+        background: #ec6a5e;
+      }
+      .bb s:nth-child(2) {
+        left: 28px;
+        background: #f4bf4f;
+      }
+      .bb s:nth-child(3) {
+        left: 44px;
+        background: #61c554;
+      }
+      .bb u {
+        position: absolute;
+        left: 90px;
+        right: 50px;
+        top: 6px;
+        height: 20px;
+        border-radius: 6px;
+        background: #e4e2de;
+        text-decoration: none;
+        text-align: center;
+        font-size: 11px;
+        line-height: 20px;
+        color: #55524c;
+      }
+      .card.ink .bb u,
+      .card.dark .bb u {
+        background: #21262d;
+        color: #8b949e;
+      }
+      .pd {
+        padding: 12px 14px;
+      }
+      .fx {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .sp {
+        flex: 1;
+      }
+      .mut {
+        color: #6b7280;
+      }
+      .dark .mut,
+      .ink .mut {
+        color: #8b98a9;
+      }
+      .ttl {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #8a8f98;
+      }
+      .pill {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .g {
+        background: #e5f4ea;
+        color: #1f7a45;
+      }
+      .a {
+        background: #fdf0dc;
+        color: #9a5b12;
+      }
+      .b {
+        background: #e3eefb;
+        color: #1a5fb4;
+      }
+      .v {
+        background: #efe9fb;
+        color: #5b3fb0;
+      }
+      .ink .g,
+      .dark .g {
+        background: rgba(63, 185, 80, 0.15);
+        color: #56d364;
+      }
+      .tb {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      .tb td {
+        padding: 7px 4px;
+        border-bottom: 1px solid #eef0f3;
+        white-space: nowrap;
+      }
+      .tb tr:first-child td {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #8a8f98;
+      }
+      .ink .tb td,
+      .dark .tb td {
+        border-color: #21262d;
+      }
+      .av {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        font-size: 9px;
+        font-weight: 800;
+        line-height: 20px;
+        text-align: center;
+        vertical-align: middle;
+        margin-right: 6px;
+        color: #fff;
+      }
+      .ic {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 800;
+        color: #fff;
+      }
+      .node {
+        position: absolute;
+        width: 150px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid #dcdfe6;
+        box-shadow: 0 3px 8px rgba(20, 30, 50, 0.08);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .node small {
+        display: block;
+        font-size: 10px;
+        font-weight: 500;
+        color: #7a808b;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+      .ok {
+        color: #56d364;
+        font-weight: 800;
+      }
+      .btnb {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 7px;
+        background: #0a6fce;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* ---------- build / with / us ---------- */
+      #cta-wrap {
+        top: 870px;
+      }
+      #cta {
+        font-size: 170px;
+        position: relative;
+        height: 170px;
+      }
+      #cta .w {
+        position: absolute;
+        left: 0;
+        right: 0;
+        opacity: 0;
+      }
+
+      /* ---------- end card ---------- */
+      #ec-mark {
+        position: absolute;
+        left: 430px;
+        top: 560px;
+        width: 220px;
+      }
+      #ec-word {
+        position: absolute;
+        left: 200px;
+        top: 810px;
+        width: 680px;
+        clip-path: inset(0 100% 0 0);
+      }
+      #ec-rule {
+        position: absolute;
+        left: 440px;
+        top: 965px;
+        width: 200px;
+        height: 3px;
+        background: var(--tblue);
+        transform-origin: 50% 50%;
+      }
+      #ec-tag {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 1000px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: var(--slate);
+      }
+      #ec-url {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 1110px;
+        text-align: center;
+        font-size: 64px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.01em;
+      }
+      #ec-url span {
+        opacity: 0;
+      }
+      #ec-mail {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 1205px;
+        text-align: center;
+        font-size: 32px;
+        color: var(--mist);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+      <img id="bg" src="assets/images/grain.jpg" alt="" />
+
+      <!-- 1. hi! -->
+      <div id="s-hi" class="layer clip" data-start="0" data-duration="1" data-track-index="1">
+        <div id="hi-wrap" class="squeeze serif"><span id="hi" class="w" data-var-text="hi">hi!</span></div>
+      </div>
+
+      <!-- 2. we are TECTSOFT: team photos pop in around the name (swap the files in assets/images/team/) -->
+      <div id="s-we" class="layer clip" data-start="1" data-duration="1.5" data-track-index="2" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="we-zoom" class="layer">
+          <div class="ph" style="left: 50px; top: 540px; width: 200px; height: 267px"><img src="assets/images/team/office1.jpg" alt="TECTSOFT team at the office" /></div>
+          <div class="ph" style="left: 280px; top: 470px; width: 300px; height: 225px"><img src="assets/images/team/session.jpg" alt="TECTSOFT team session" /></div>
+          <div class="ph" style="left: 610px; top: 430px; width: 210px; height: 280px"><img src="assets/images/team/office2.jpg" alt="TECTSOFT team member speaking" /></div>
+          <div class="ph" style="left: 850px; top: 580px; width: 180px; height: 240px"><img src="assets/images/team/office3.jpg" alt="TECTSOFT teammates" /></div>
+          <div class="ph" style="left: 50px; top: 1150px; width: 200px; height: 267px"><img src="assets/images/team/office4.jpg" alt="TECTSOFT team" /></div>
+          <div class="ph" style="left: 280px; top: 1170px; width: 320px; height: 240px"><img src="assets/images/team/circle.jpg" alt="TECTSOFT team gathering" /></div>
+          <div class="ph" style="left: 630px; top: 1140px; width: 200px; height: 267px"><img src="assets/images/team/award1.jpg" alt="TECTSOFT team award" /></div>
+          <div class="ph" style="left: 860px; top: 1170px; width: 180px; height: 240px"><img src="assets/images/team/award2.jpg" alt="TECTSOFT team award" /></div>
+          <div class="ph" style="left: 360px; top: 1440px; width: 340px; height: 255px"><img src="assets/images/team/group.jpg" alt="TECTSOFT team group photo" /></div>
+          <div id="weare-wrap" class="squeeze serif"><span id="weare" class="w">we are</span></div>
+          <img id="name" src="assets/images/tectsoft-wordmark.png" alt="TECTSOFT" />
+        </div>
+      </div>
+
+      <!-- 3. and we build software (small) -->
+      <div id="s-small" class="layer clip" data-start="2.4" data-duration="0.9" data-track-index="3">
+        <div id="stack" class="squeeze serif">
+          <span id="s-and" class="w">and</span><span id="s-we2" class="w">we</span><span id="s-build" class="w">build</span><span id="s-soft" class="w">Software</span>
+        </div>
+      </div>
+
+      <!-- 4. build Software over a growing pile of our work -->
+      <div id="s-pile" class="layer clip" data-start="3" data-duration="7" data-track-index="4" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+        <div id="pile" class="layer" data-layout-ignore>
+          <!-- 1 website: interior studio landing page -->
+          <div class="card" style="left: 90px; top: 330px; width: 400px">
+            <div class="bb"><s></s><s></s><s></s><u>oakandlinen.studio</u></div>
+            <div class="fx pd" style="padding: 9px 14px; font-size: 11px; font-weight: 600"><b style="font: 600 16px 'Playfair Display', serif">Oak &amp; Linen</b><span class="sp"></span><span>Projects</span><span>Studio</span><span class="btnb" style="background: #2b2722; padding: 5px 9px; font-size: 10px">Book a visit</span></div>
+            <div style="position: relative; height: 165px">
+              <img src="assets/images/ui/kitchen.jpg" alt="" style="height: 165px" />
+              <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 16, 12, 0.72), rgba(20, 16, 12, 0.05) 75%)"></div>
+              <div style="position: absolute; left: 14px; top: 34px; color: #fff; width: 230px">
+                <div style="font: 500 23px/1.08 'Playfair Display', serif">Kitchens built around how you live.</div>
+                <div style="margin-top: 8px; font-size: 10px; opacity: 0.85">Design, joinery and installation in 12 weeks.</div>
+              </div>
+            </div>
+            <div class="fx pd" style="justify-content: space-between; font-size: 10px; color: #6b665e"><span><b style="font-size: 15px; color: #2b2722">240+</b> homes</span><span><b style="font-size: 15px; color: #2b2722">4.9★</b> reviews</span><span><b style="font-size: 15px; color: #2b2722">10 yr</b> warranty</span></div>
+          </div>
+          <!-- 2 mobile app: bakery orders (owner view) -->
+          <div class="card ink phone" style="left: 650px; top: 170px">
+            <i class="isl"></i>
+            <div class="sb"><span>9:41</span><i></i></div>
+            <div style="padding: 4px 14px">
+              <div class="mut" style="font-size: 11px; font-weight: 600">Crumb Bakery · Today</div>
+              <div class="fx" style="margin-top: 2px"><b style="font-size: 30px; letter-spacing: -0.02em">128</b><span class="pill g">▲ 12%</span></div>
+              <div class="mut" style="font-size: 11px">orders · $3,214 revenue</div>
+              <div class="fx" style="margin-top: 12px; gap: 6px; font-size: 11px; font-weight: 700"><span class="pill" style="background: #0a6fce; color: #fff">All</span><span class="pill" style="background: #21262d; color: #c9d1d9">Baking 6</span><span class="pill" style="background: #21262d; color: #c9d1d9">Ready 4</span></div>
+              <div class="fx" style="margin-top: 12px; gap: 10px"><img src="assets/images/ui/bread.jpg" alt="" style="width: 44px; height: 44px; border-radius: 10px" /><div class="sp"><b>Sourdough ×2</b><div class="mut" style="font-size: 11px">#2041 · Pickup 10:30</div></div><span class="pill g">Ready</span></div>
+              <div class="fx" style="margin-top: 10px; gap: 10px"><img src="assets/images/ui/strawberries.jpg" alt="" style="width: 44px; height: 44px; border-radius: 10px" /><div class="sp"><b>Berry tart</b><div class="mut" style="font-size: 11px">#2040 · Deliver 11:00</div></div><span class="pill a">Baking</span></div>
+              <div class="fx" style="margin-top: 10px; gap: 10px"><img src="assets/images/ui/avocado.jpg" alt="" style="width: 44px; height: 44px; border-radius: 10px" /><div class="sp"><b>Toast box</b><div class="mut" style="font-size: 11px">#2039 · Sent 9:52</div></div><span class="pill" style="background: #21262d; color: #8b949e">Done</span></div>
+              <div style="margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: #161b22; border: 1px solid #262c35"><div class="mut" style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em">NEXT RIDER</div><div class="fx" style="margin-top: 3px"><b>2:30 PM · 6 drops</b><span class="sp"></span><span style="color: #58a6ff; font-weight: 700">Track</span></div></div>
+            </div>
+          </div>
+          <!-- 3 admin dashboard -->
+          <div class="card dark" style="left: 520px; top: 1150px; width: 480px">
+            <div class="fx pd" style="border-bottom: 1px solid #1e2c40"><b style="font-size: 14px">Sales overview</b><span class="sp"></span><span class="pill" style="background: #17263a; color: #9fb3c8">Last 7 days ▾</span></div>
+            <div class="fx pd" style="gap: 18px; padding-bottom: 4px">
+              <div><div class="mut" style="font-size: 11px">Revenue</div><b style="font-size: 22px">$48,210</b> <span class="ok" style="font-size: 11px">▲ 8.2%</span></div>
+              <div><div class="mut" style="font-size: 11px">Orders</div><b style="font-size: 22px">3,904</b> <span class="ok" style="font-size: 11px">▲ 5.1%</span></div>
+              <div><div class="mut" style="font-size: 11px">Avg. order</div><b style="font-size: 22px">$12.35</b></div>
+            </div>
+            <svg viewBox="0 0 480 120" style="display: block; width: 480px; height: 120px">
+              <defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c94dd" stop-opacity="0.35" /><stop offset="1" stop-color="#3c94dd" stop-opacity="0" /></linearGradient></defs>
+              <g stroke="#1b2a3d" stroke-width="1"><path d="M14 30H466M14 62H466M14 94H466" /></g>
+              <path d="M14 92 L80 80 L146 86 L212 60 L278 66 L344 40 L410 44 L466 22 L466 108 L14 108Z" fill="url(#dg)" />
+              <path d="M14 92 L80 80 L146 86 L212 60 L278 66 L344 40 L410 44 L466 22" fill="none" stroke="#3c94dd" stroke-width="3" stroke-linejoin="round" />
+              <path d="M14 98 L80 94 L146 96 L212 84 L278 88 L344 76 L410 80 L466 68" fill="none" stroke="#4d6582" stroke-width="2" stroke-dasharray="5 5" />
+              <g fill="#6f839a" font-size="10" font-family="Inter"><text x="10" y="120">Mon</text><text x="140" y="120">Wed</text><text x="272" y="120">Fri</text><text x="440" y="120">Sun</text></g>
+            </svg>
+            <table class="tb" style="margin: 4px 0 6px; padding: 0 14px; width: calc(100% - 28px); margin-left: 14px">
+              <tr><td>PRODUCT</td><td>SOLD</td><td style="text-align: right">REVENUE</td></tr>
+              <tr><td>Classic tee</td><td>812</td><td style="text-align: right">$16,240</td></tr>
+              <tr><td>Linen shirt</td><td>540</td><td style="text-align: right">$21,600</td></tr>
+            </table>
+          </div>
+          <!-- 4 app store listing -->
+          <div class="card" style="left: 100px; top: 1270px; width: 400px">
+            <div class="pd">
+              <div class="fx" style="gap: 12px; align-items: flex-start">
+                <div style="flex: none; width: 74px; height: 74px; border-radius: 17px; background: linear-gradient(150deg, #1d74d8, #0b3f86); display: grid; place-items: center; color: #fff; font: 800 34px 'Inter'">✓</div>
+                <div class="sp"><b style="font-size: 17px">Taskly: Team Planner</b><div class="mut" style="font-size: 12px">Plan projects. Ship on time.</div><div class="fx" style="margin-top: 8px"><span class="btnb" style="border-radius: 99px; padding: 5px 18px">GET</span><span class="mut" style="font-size: 10px">In-App Purchases</span></div></div>
+              </div>
+              <div class="fx" style="margin-top: 12px; justify-content: space-between; text-align: center; font-size: 10px; color: #8a8f98; border-top: 1px solid #eee; padding-top: 10px">
+                <div><b style="display: block; font-size: 15px; color: #3c3c43">4.8</b>★★★★★</div><div><b style="display: block; font-size: 15px; color: #3c3c43">#3</b>Productivity</div><div><b style="display: block; font-size: 15px; color: #3c3c43">12K</b>Ratings</div><div><b style="display: block; font-size: 15px; color: #3c3c43">4+</b>Age</div>
+              </div>
+              <div class="fx" style="margin-top: 12px; gap: 8px; align-items: stretch">
+                <div style="flex: 1; height: 150px; border-radius: 12px; background: #0b3f86; color: #fff; padding: 10px 8px; font-size: 10px"><b style="font-size: 13px; line-height: 1.1; display: block">Plan your week in minutes</b><div style="margin-top: 8px; background: #fff; color: #222; border-radius: 6px; padding: 5px">☐ Client call<br />☑ Send invoice<br />☐ Design review</div></div>
+                <div style="flex: 1; height: 150px; border-radius: 12px; background: #eaf2fc; padding: 10px 8px; font-size: 10px; color: #0b3f86"><b style="font-size: 13px; line-height: 1.1; display: block">See who's on what</b><div style="margin-top: 8px; background: #fff; border-radius: 6px; padding: 5px; color: #333">Sprint 14 · 72%<div style="height: 5px; border-radius: 3px; background: #dbe6f3; margin-top: 4px"><div style="width: 72%; height: 5px; border-radius: 3px; background: #1d74d8"></div></div></div></div>
+                <div style="flex: 1; height: 150px; border-radius: 12px; background: #1d74d8; color: #fff; padding: 10px 8px; font-size: 10px"><b style="font-size: 13px; line-height: 1.1; display: block">Never miss a deadline</b><div style="margin-top: 8px; background: rgba(255, 255, 255, 0.95); color: #222; border-radius: 6px; padding: 5px">🔔 Launch due<br />Tomorrow, 9:00</div></div>
+              </div>
+            </div>
+          </div>
+          <!-- 5 AI workflow builder -->
+          <div class="card" style="left: 560px; top: 540px; width: 440px; background: #f6f7f9">
+            <div class="fx pd" style="background: #fff; border-bottom: 1px solid #e5e7eb; padding: 9px 14px"><b>Support triage</b><span class="pill g">● Active</span><span class="sp"></span><span class="mut" style="font-size: 11px">Saved</span><span class="btnb" style="padding: 5px 10px; font-size: 11px">Run</span></div>
+            <div style="position: relative; height: 200px; background: radial-gradient(circle, #d6d9df 1px, transparent 1.4px) 0 0 / 14px 14px">
+              <svg viewBox="0 0 440 200" style="position: absolute; inset: 0; width: 440px; height: 200px" fill="none" stroke="#9aa3b2" stroke-width="2"><path d="M164 50 C190 50 190 50 214 50" /><path d="M364 66 C380 90 330 120 300 140" /><path d="M364 66 C400 110 410 130 410 140" /></svg>
+              <div class="node" style="left: 14px; top: 26px"><div class="fx"><span class="ic" style="background: #ea5a47">✉</span><span>New email<small>Inbox · support@</small></span></div></div>
+              <div class="node" style="left: 214px; top: 26px; border-color: #8b6ee0; box-shadow: 0 0 0 3px rgba(139, 110, 224, 0.15)"><div class="fx"><span class="ic" style="background: #7c5ce0">✦</span><span>AI agent<small>Classify + summarise</small></span></div></div>
+              <div class="node" style="left: 160px; top: 140px; width: 140px"><div class="fx"><span class="ic" style="background: #1f9d6b">#</span><span>Create ticket<small>Helpdesk</small></span></div></div>
+              <div class="node" style="left: 316px; top: 140px; width: 116px"><div class="fx"><span class="ic" style="background: #e0912f">↩</span><span>Reply<small>Draft to client</small></span></div></div>
+            </div>
+            <div class="fx" style="padding: 8px 14px; background: #fff; border-top: 1px solid #e5e7eb; font-size: 11px"><span class="pill g">✓ Success</span><span class="mut">Last run 2 min ago · 1.8 s · 214 runs today</span></div>
+          </div>
+          <!-- 6 CI/CD pipeline -->
+          <div class="card ink" style="left: 60px; top: 650px; width: 440px">
+            <div class="fx pd" style="border-bottom: 1px solid #21262d"><span class="ok">✓</span><b>Release v2.14.0</b><span class="mut mono" style="font-size: 11px">#412 · main</span><span class="sp"></span><span class="mut" style="font-size: 11px">1m 42s</span></div>
+            <div class="pd" style="padding-bottom: 6px">
+              <div class="fx" style="padding: 5px 0"><span class="ok">✓</span><span class="sp">build</span><span class="mut mono" style="font-size: 11px">38s</span></div>
+              <div class="fx" style="padding: 5px 0"><span class="ok">✓</span><span class="sp">test · 142 passed</span><span class="mut mono" style="font-size: 11px">51s</span></div>
+              <div class="fx" style="padding: 5px 0"><span class="ok">✓</span><span class="sp">deploy-production</span><span class="mut mono" style="font-size: 11px">13s</span></div>
+            </div>
+            <div class="mono" style="margin: 0 14px 14px; padding: 10px 12px; border-radius: 8px; background: #010409; font-size: 11px; line-height: 1.6; color: #8b949e">
+              <div>$ ./deploy.sh --env=production</div>
+              <div>→ pushing image api:2.14.0 … <span style="color: #c9d1d9">done</span></div>
+              <div>→ health checks <span class="ok">3/3 healthy</span></div>
+              <div style="color: #c9d1d9">✓ live in eu-west · 0 errors</div>
+            </div>
+          </div>
+          <!-- 7 online store -->
+          <div class="card" style="left: 580px; top: 1460px; width: 420px">
+            <div class="fx pd" style="padding: 10px 14px; border-bottom: 1px solid #eee; font-size: 11px; font-weight: 600"><b style="font: 700 14px 'Montserrat'; letter-spacing: 0.08em">KESTREL &amp; CO.</b><span class="sp"></span><span>New in</span><span>Audio</span><span>Bags</span><span>Bag (2)</span></div>
+            <div class="pd" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px">
+              <div><img src="assets/images/ui/headphones.jpg" alt="" style="height: 110px; border-radius: 8px; background: #efece7" /><div style="margin-top: 6px; font-size: 11px; font-weight: 600">Studio Wireless</div><b>$189</b></div>
+              <div><img src="assets/images/ui/bag.jpg" alt="" style="height: 110px; border-radius: 8px" /><div style="margin-top: 6px; font-size: 11px; font-weight: 600">Leather Tote</div><b>$129</b></div>
+              <div><img src="assets/images/ui/notebook.jpg" alt="" style="height: 110px; border-radius: 8px" /><div style="margin-top: 6px; font-size: 11px; font-weight: 600">A5 Notebook</div><b>$24</b> <s class="mut" style="font-size: 11px">$32</s></div>
+            </div>
+          </div>
+          <!-- 8 brand guidelines -->
+          <div class="card" style="left: 70px; top: 1530px; width: 400px; background: #faf9f6">
+            <div class="pd">
+              <div class="fx"><span class="ttl">Brand guidelines · v2.0</span><span class="sp"></span><span class="mut" style="font-size: 11px">p. 12</span></div>
+              <div class="fx" style="margin-top: 8px; gap: 14px; align-items: flex-end">
+                <div style="font: 400 64px/0.9 'Playfair Display', serif">Aa</div>
+                <div style="font-size: 11px; line-height: 1.5"><b>Playfair Display</b> — headlines<br /><b>Inter</b> — body &amp; UI<br /><span class="mut">Scale 1.25 · base 16 px</span></div>
+              </div>
+              <div class="fx" style="margin-top: 12px; gap: 6px; align-items: stretch; font-size: 9px; font-weight: 600">
+                <div style="flex: 1"><div style="height: 48px; border-radius: 6px; background: #06162b"></div>Midnight<br /><span class="mut">#06162B</span></div>
+                <div style="flex: 1"><div style="height: 48px; border-radius: 6px; background: #0a6fce"></div>Blue<br /><span class="mut">#0A6FCE</span></div>
+                <div style="flex: 1"><div style="height: 48px; border-radius: 6px; background: #7fd0ff"></div>Sky<br /><span class="mut">#7FD0FF</span></div>
+                <div style="flex: 1"><div style="height: 48px; border-radius: 6px; background: #e9c46a"></div>Sand<br /><span class="mut">#E9C46A</span></div>
+                <div style="flex: 1"><div style="height: 48px; border-radius: 6px; background: #f4f1ea; border: 1px solid #ddd"></div>Paper<br /><span class="mut">#F4F1EA</span></div>
+              </div>
+            </div>
+          </div>
+          <!-- 9 search results (SEO) -->
+          <div class="card" style="left: 300px; top: 110px; width: 420px">
+            <div class="pd">
+              <div class="fx" style="border: 1px solid #dfe1e5; border-radius: 99px; padding: 8px 14px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08)"><span class="sp">emergency plumber near me</span><span style="color: #4285f4; font-weight: 800">⌕</span></div>
+              <div class="mut" style="font-size: 10px; margin: 8px 0 6px">About 1,240,000 results (0.41 s)</div>
+              <div class="fx" style="gap: 8px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #1f6f5c; color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center">F</span><div style="font-size: 11px; line-height: 1.25">FixPoint<br /><span class="mut">fixpoint.co › emergency</span></div></div>
+              <div style="color: #1a0dab; font-size: 16px; margin-top: 4px">24/7 Emergency Plumber — Fixed Prices | FixPoint</div>
+              <div style="font-size: 11px; color: #70757a; margin-top: 2px"><span style="color: #e7711b">★★★★★</span> 4.9 (320) · Open now · Arrives in 45 min</div>
+              <div style="font-size: 11px; color: #4d5156; margin-top: 3px">Licensed plumbers for leaks, blocked drains and boilers. No call-out fee, pay after the job.</div>
+            </div>
+          </div>
+          <!-- 10 booking app -->
+          <div class="card phone" style="left: 50px; top: 900px">
+            <i class="isl"></i>
+            <div class="sb"><span>9:41</span><i></i></div>
+            <div style="padding: 4px 14px">
+              <div class="mut" style="font-size: 11px; font-weight: 600">Glow Studio · Haircut &amp; style</div>
+              <b style="font-size: 18px">Book a slot</b>
+              <div class="fx" style="margin-top: 8px; font-size: 12px; font-weight: 700"><span>‹</span><span class="sp" style="text-align: center">December 2026</span><span>›</span></div>
+              <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: 6px; font-size: 10px; text-align: center">
+                <span class="mut">M</span><span class="mut">T</span><span class="mut">W</span><span class="mut">T</span><span class="mut">F</span><span class="mut">S</span><span class="mut">S</span>
+                <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+                <span>14</span><span>15</span><span style="background: #0a6fce; color: #fff; border-radius: 50%; padding: 2px 0">16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+              </div>
+              <div class="mut" style="margin-top: 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em">AVAILABLE · WED 16</div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; font-size: 12px; font-weight: 600; text-align: center">
+                <span style="padding: 7px 0; border: 1px solid #e3e5e8; border-radius: 8px">10:00</span><span style="padding: 7px 0; border: 1.5px solid #0a6fce; background: #e8f1fc; color: #0a6fce; border-radius: 8px">11:30</span><span style="padding: 7px 0; border: 1px solid #e3e5e8; border-radius: 8px">14:00</span><span style="padding: 7px 0; border: 1px solid #e3e5e8; border-radius: 8px">16:30</span>
+              </div>
+              <div class="fx" style="margin-top: 12px; padding: 8px 10px; border-radius: 10px; background: #f5f6f8; font-size: 11px"><span class="sp">With <b>Maya</b> · 45 min</span><b>$38</b></div>
+              <div style="margin-top: 12px; padding: 11px 0; border-radius: 12px; background: #16191f; color: #fff; text-align: center; font-weight: 700">Confirm · 11:30</div>
+            </div>
+          </div>
+          <!-- 11 AI assistant chat -->
+          <div class="card" style="left: 690px; top: 870px; width: 360px">
+            <div class="fx pd" style="border-bottom: 1px solid #eee; padding: 9px 14px"><span class="ic" style="background: #7c5ce0; width: 22px; height: 22px">✦</span><b>Assistant</b><span class="sp"></span><span class="pill v">Sales data</span></div>
+            <div class="pd">
+              <div style="margin-left: auto; width: fit-content; background: #16191f; color: #fff; border-radius: 12px 12px 3px 12px; padding: 7px 10px">Summarise this week's sales</div>
+              <div style="margin-top: 10px; background: #f3f4f6; border-radius: 12px 12px 12px 3px; padding: 9px 11px; width: 88%">
+                Revenue <b>$48.2k</b>, up <b style="color: #1f7a45">9%</b> on last week.
+                <svg viewBox="0 0 200 40" style="display: block; width: 100%; height: 36px; margin: 6px 0"><g fill="#c9b7f5"><rect x="0" y="22" width="22" height="18" rx="3" /><rect x="30" y="16" width="22" height="24" rx="3" /><rect x="60" y="20" width="22" height="20" rx="3" /><rect x="90" y="12" width="22" height="28" rx="3" /><rect x="120" y="14" width="22" height="26" rx="3" /><rect x="150" y="6" width="22" height="34" rx="3" /></g><rect x="178" y="0" width="22" height="40" rx="3" fill="#7c5ce0" /></svg>
+                Top seller: <b>Classic tee</b> (812). Restock linen shirts by Friday.
+              </div>
+              <div class="fx" style="margin-top: 10px; border: 1px solid #e5e7eb; border-radius: 10px; padding: 7px 10px; color: #9aa0a8"><span class="sp">Ask anything…</span><span style="color: #7c5ce0; font-weight: 800">↑</span></div>
+            </div>
+          </div>
+          <!-- 12 cloud console -->
+          <div class="card ink" style="left: 300px; top: 1320px; width: 440px">
+            <div class="fx pd" style="border-bottom: 1px solid #21262d"><b>Production</b><span class="mut mono" style="font-size: 11px">eu-west-1</span><span class="sp"></span><span class="pill g">● All systems normal</span></div>
+            <table class="tb" style="margin: 2px 14px 4px; width: calc(100% - 28px); color: #c9d1d9">
+              <tr><td>SERVICE</td><td>INST.</td><td>CPU</td><td>LAST 1 H</td></tr>
+              <tr><td><span class="ok">●</span> api-server</td><td>3/3</td><td>34%</td><td><svg width="90" height="18" viewBox="0 0 90 18"><path d="M0 12 L15 10 L30 13 L45 8 L60 9 L75 6 L90 8" fill="none" stroke="#58a6ff" stroke-width="2" /></svg></td></tr>
+              <tr><td><span class="ok">●</span> web-app</td><td>4/4</td><td>22%</td><td><svg width="90" height="18" viewBox="0 0 90 18"><path d="M0 14 L15 13 L30 12 L45 14 L60 11 L75 12 L90 10" fill="none" stroke="#58a6ff" stroke-width="2" /></svg></td></tr>
+              <tr><td><span class="ok">●</span> worker</td><td>2/2</td><td>61%</td><td><svg width="90" height="18" viewBox="0 0 90 18"><path d="M0 9 L15 6 L30 8 L45 4 L60 7 L75 3 L90 5" fill="none" stroke="#d29922" stroke-width="2" /></svg></td></tr>
+              <tr><td><span class="ok">●</span> postgres</td><td>1/1</td><td>18%</td><td><svg width="90" height="18" viewBox="0 0 90 18"><path d="M0 14 L15 14 L30 13 L45 14 L60 13 L75 14 L90 13" fill="none" stroke="#58a6ff" stroke-width="2" /></svg></td></tr>
+            </table>
+            <div class="fx mut" style="padding: 6px 14px 12px; font-size: 11px"><span>Uptime 99.98% · 30 days</span><span class="sp"></span><span>p95 latency 84 ms</span></div>
+          </div>
+          <!-- 13 CRM pipeline -->
+          <div class="card" style="left: 530px; top: 300px; width: 460px">
+            <div class="fx pd" style="border-bottom: 1px solid #eee; padding: 9px 14px"><b>Deals</b><span class="mut" style="font-size: 11px">Leads · Accounts · Reports</span><span class="sp"></span><span class="btnb" style="padding: 5px 10px; font-size: 11px">+ New deal</span></div>
+            <table class="tb" style="margin: 4px 14px 8px; width: calc(100% - 28px)">
+              <tr><td>COMPANY</td><td>STAGE</td><td>VALUE</td><td>OWNER</td></tr>
+              <tr><td><span class="av" style="background: #c0702a">AT</span><b>Ali Traders</b></td><td><span class="pill b">Proposal</span></td><td>$24,000</td><td class="mut">Hina</td></tr>
+              <tr><td><span class="av" style="background: #2f8a5b">NF</span><b>Nova Foods</b></td><td><span class="pill a">Negotiation</span></td><td>$9,800</td><td class="mut">Omar</td></tr>
+              <tr><td><span class="av" style="background: #3d6fd1">BL</span><b>Blue Leaf</b></td><td><span class="pill g">Won</span></td><td>$51,500</td><td class="mut">Hina</td></tr>
+              <tr><td><span class="av" style="background: #8b5cc4">NW</span><b>Northwind</b></td><td><span class="pill v">Qualified</span></td><td>$12,300</td><td class="mut">Sara</td></tr>
+            </table>
+          </div>
+          <!-- 14 analytics app -->
+          <div class="card dark phone" style="left: 420px; top: 1000px">
+            <i class="isl"></i>
+            <div class="sb"><span>9:41</span><i></i></div>
+            <div style="padding: 4px 14px">
+              <div class="mut" style="font-size: 11px; font-weight: 600">Website visitors</div>
+              <div class="fx"><b style="font-size: 28px; letter-spacing: -0.02em">12,480</b><span class="ok" style="font-size: 12px">▲ 24%</span></div>
+              <div class="fx" style="margin-top: 8px; gap: 4px; font-size: 10px; font-weight: 700"><span class="pill" style="background: #17263a; color: #9fb3c8">1D</span><span class="pill" style="background: #3c94dd; color: #fff">1W</span><span class="pill" style="background: #17263a; color: #9fb3c8">1M</span><span class="pill" style="background: #17263a; color: #9fb3c8">1Y</span></div>
+              <svg viewBox="0 0 200 110" style="display: block; width: 100%; margin: 10px 0 4px">
+                <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff" stop-opacity="0.35" /><stop offset="1" stop-color="#7fd0ff" stop-opacity="0" /></linearGradient></defs>
+                <path d="M0 90 L28 78 L57 82 L85 58 L114 62 L142 38 L171 42 L200 16 L200 110 L0 110Z" fill="url(#ag)" />
+                <path d="M0 90 L28 78 L57 82 L85 58 L114 62 L142 38 L171 42 L200 16" fill="none" stroke="#7fd0ff" stroke-width="3" stroke-linejoin="round" />
+                <circle cx="200" cy="16" r="4" fill="#fff" />
+              </svg>
+              <div class="fx" style="padding: 8px 0; border-bottom: 1px solid #1e2c40"><span class="sp mut">Sign-ups</span><b>860</b></div>
+              <div class="fx" style="padding: 8px 0; border-bottom: 1px solid #1e2c40"><span class="sp mut">Orders</span><b>312</b></div>
+              <div class="fx" style="padding: 8px 0; border-bottom: 1px solid #1e2c40"><span class="sp mut">Conversion</span><b>2.5%</b></div>
+              <div class="fx" style="padding: 8px 0"><span class="sp mut">Top source</span><b>Search</b></div>
+            </div>
+          </div>
+          <!-- 15 SaaS landing page (dark) -->
+          <div class="card ink" style="left: 50px; top: 140px; width: 420px">
+            <div class="bb"><s></s><s></s><s></s><u>ledgerline.io</u></div>
+            <div class="fx pd" style="padding: 9px 14px; font-size: 11px; color: #8b949e"><b style="color: #fff; font-size: 14px">◧ Ledgerline</b><span class="sp"></span><span>Product</span><span>Pricing</span><span class="btnb" style="padding: 5px 9px; font-size: 10px">Book a demo</span></div>
+            <div style="padding: 6px 14px 0; text-align: center">
+              <div style="font-size: 25px; font-weight: 800; letter-spacing: -0.03em; color: #fff">Close your books in hours, not weeks.</div>
+              <div class="mut" style="font-size: 11px; margin-top: 6px">Automated reconciliation for finance teams of every size.</div>
+            </div>
+            <div style="margin: 12px 14px 0; border-radius: 8px 8px 0 0; background: #161b22; border: 1px solid #262c35; border-bottom: 0; padding: 8px 10px; font-size: 10px">
+              <div class="fx" style="color: #8b949e"><span class="sp">Reconciliation · Dec</span><span class="pill g">98% matched</span></div>
+              <div class="fx" style="margin-top: 6px; color: #c9d1d9"><span class="sp">Stripe payouts</span><span>1,204</span><span class="ok">✓</span></div>
+              <div class="fx" style="margin-top: 3px; color: #c9d1d9"><span class="sp">Bank feed · HBL</span><span>986</span><span class="ok">✓</span></div>
+            </div>
+          </div>
+          <!-- 16 onboarding app -->
+          <div class="card phone" style="left: 820px; top: 1180px; background: #f7f4ef">
+            <img src="assets/images/ui/living.jpg" alt="" style="height: 250px" />
+            <i class="isl"></i>
+            <div style="padding: 16px 16px 0; text-align: center">
+              <div class="fx" style="justify-content: center; gap: 5px"><i style="width: 18px; height: 5px; border-radius: 3px; background: #16191f"></i><i style="width: 5px; height: 5px; border-radius: 3px; background: #cfcac2"></i><i style="width: 5px; height: 5px; border-radius: 3px; background: #cfcac2"></i></div>
+              <div style="margin-top: 12px; font: 500 21px/1.15 'Playfair Display', serif">Find a home you'll love</div>
+              <div class="mut" style="font-size: 11px; margin-top: 6px">Tours, offers and paperwork in one app.</div>
+              <div style="margin-top: 16px; padding: 10px 0; border-radius: 12px; background: #16191f; color: #fff; font-weight: 700">Get started</div>
+              <div style="margin-top: 8px; font-size: 11px; font-weight: 600">I already have an account</div>
+            </div>
+          </div>
+        </div>
+        <div id="big-wrap" class="squeeze serif"><div id="big"><span id="big-build" class="w">build</span><span id="big-soft" class="w">Software</span></div></div>
+      </div>
+
+      <!-- 5. build / with / us -->
+      <div id="s-cta" class="layer clip" data-start="10.5" data-duration="1.3" data-track-index="5">
+        <div id="cta-wrap" class="squeeze serif">
+          <div id="cta"><span id="c1" class="w">build</span><span id="c2" class="w">with</span><span id="c3" class="w">us</span></div>
+        </div>
+      </div>
+
+      <!-- 6. end card -->
+      <div id="s-end" class="layer clip" data-start="11.8" data-duration="4.2" data-track-index="6">
+        <img id="ec-mark" src="assets/images/tectsoft-mark.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/images/tectsoft-wordmark.png" alt="TECTSOFT" />
+        <div id="ec-rule"></div>
+        <div id="ec-tag" data-var-text="tagline">YOUR VISION. OUR TECHNOLOGY.</div>
+        <div id="ec-url" data-var-text="url">tectsoft.com</div>
+        <div id="ec-mail" data-var-text="email">hello@tectsoft.com</div>
+      </div>
+
+      <audio id="v1" class="clip" src="assets/voice/v1.wav" data-start="0.12" data-track-index="7" data-volume="1"></audio>
+      <audio id="v2" class="clip" src="assets/voice/v2.wav" data-start="1" data-track-index="7" data-volume="1"></audio>
+      <audio id="v3" class="clip" src="assets/voice/v3.wav" data-start="2.3" data-track-index="7" data-volume="1"></audio>
+      <audio id="v4" class="clip" src="assets/voice/v4.wav" data-start="10.5" data-track-index="7" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music/score.wav" data-start="0" data-duration="16" data-track-index="8" data-volume="0.8"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx/sfx.wav" data-start="0" data-duration="16" data-track-index="9" data-volume="0.45"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Cues in seconds, synced to the voice (whisper word times) and to scripts/score.py.
+      const T = { hi: 0.15, we: 1.05, name: 1.4, push: 2.2, and: 2.41, build: 2.65, soft: 3.0, big: 3.15, pile: 3.4, glitch: 9.55, cut: 10.0, c1: 10.61, c2: 10.82, c3: 11.08, end: 11.8 };
+      const ease = "power3.out";
+
+      // 1. hi!
+      tl.from("#hi", { opacity: 0, y: 30, duration: 0.35, ease }, T.hi);
+
+      // 2. we are + photos + name
+      tl.from("#weare", { opacity: 0, y: 24, duration: 0.3, ease }, T.we);
+      gsap.utils.toArray("#we-zoom .ph").forEach((el, i) => {
+        tl.from(el, { opacity: 0, scale: 0.82, y: 30, duration: 0.28, ease }, T.we + 0.04 + i * 0.09);
+      });
+      tl.from("#name", { opacity: 0, y: 30, duration: 0.3, ease }, T.name);
+      tl.to("#we-zoom", { scale: 1.9, opacity: 0, duration: 0.3, ease: "power2.in", transformOrigin: "50% 50%" }, T.push);
+
+      // 3. small stack, word by word on the voice, then it grows into the big title
+      [["#s-and", T.and], ["#s-we2", T.and + 0.1], ["#s-build", T.build], ["#s-soft", T.soft]].forEach(([s, t]) => tl.from(s, { opacity: 0, y: 14, duration: 0.18, ease }, t));
+      tl.to("#stack", { scale: 2.6, opacity: 0, duration: 0.2, ease: "power2.in" }, T.big - 0.05);
+      tl.from("#big", { scale: 0.38, opacity: 0, duration: 0.35, ease: "power4.out" }, T.big);
+
+      // 4. the pile: screens land faster and faster (gaps shrink), PILE_AT feeds scripts/score.py
+      const cards = gsap.utils.toArray("#pile .card");
+      const PILE_AT = cards.map((_, i) => +(T.pile + 5.9 * Math.pow(i / cards.length, 0.75)).toFixed(3));
+      cards.forEach((el, i) => {
+        tl.from(el, { opacity: 0, scale: 0.86, y: 60, duration: 0.24, ease }, PILE_AT[i]);
+      });
+      tl.fromTo("#pile", { scale: 1 }, { scale: 1.07, duration: T.glitch - T.pile, ease: "none" }, T.pile);
+      // glitch shake before the cut: fixed offsets, so every render matches
+      [[-18, 6], [22, -10], [-10, 14], [26, 4], [-24, -8], [8, 10], [0, 0]].forEach(([x, y], k) => {
+        tl.set(["#pile", "#big"], { x, y }, T.glitch + k * 0.06);
+      });
+
+      // 5. build / with / us, one word at a time
+      [["#c1", T.c1, T.c2], ["#c2", T.c2, T.c3], ["#c3", T.c3, T.end - 0.15]].forEach(([s, a, b]) => {
+        tl.set(s, { opacity: 1 }, a);
+        tl.from(s, { y: 18, duration: 0.18, ease }, a);
+        tl.set(s, { opacity: 0 }, b);
+      });
+
+      // 6. end card
+      const E = T.end;
+      tl.from("#ec-mark", { opacity: 0, y: 30, duration: 0.45, ease }, E + 0.05);
+      tl.to("#ec-word", { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.inOut" }, E + 0.35);
+      tl.from("#ec-rule", { scaleX: 0, duration: 0.45, ease }, E + 0.8);
+      tl.from("#ec-tag", { opacity: 0, y: 14, duration: 0.4, ease }, E + 0.95);
+      // URL types in, one key per letter (KEYS feeds the typing clicks in scripts/score.py)
+      const url = document.getElementById("ec-url");
+      url.innerHTML = url.textContent.split("").map((c) => `<span>${c}</span>`).join("");
+      const KEYS = 1.4;
+      url.querySelectorAll("span").forEach((s, i) => tl.set(s, { opacity: 1 }, E + KEYS + i * 0.06));
+      tl.from("#ec-mail", { opacity: 0, y: 12, duration: 0.4, ease }, E + 1.9);
+
+      window.__timelines["main"] = tl;
+      window.__cues = { T, PILE_AT };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+[
+  {
+    "text": "Exactly",
+    "start": 0.04,
+    "end": 0.64,
+    "id": "w0"
+  },
+  {
+    "text": "nobody",
+    "start": 0.64,
+    "end": 1.19,
+    "id": "w1"
+  },
+  {
+    "text": "does.",
+    "start": 1.19,
+    "end": 1.56,
+    "id": "w2"
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "audio": "assets/music/reference.m4a",
+  "beats": [
+    {
+      "time": 0.435,
+      "strength": 0.371
+    },
+    {
+      "time": 0.815,
+      "strength": 0.497
+    },
+    {
+      "time": 1.205,
+      "strength": 0.389
+    },
+    {
+      "time": 1.615,
+      "strength": 0.363
+    },
+    {
+      "time": 2.015,
+      "strength": 0.386
+    },
+    {
+      "time": 2.435,
+      "strength": 0.622
+    },
+    {
+      "time": 2.825,
+      "strength": 0.383
+    },
+    {
+      "time": 3.225,
+      "strength": 0.802
+    },
+    {
+      "time": 3.635,
+      "strength": 0.862
+    },
+    {
+      "time": 4.045,
+      "strength": 1
+    },
+    {
+      "time": 4.445,
+      "strength": 0.951
+    },
+    {
+      "time": 4.855,
+      "strength": 0.938
+    },
+    {
+      "time": 5.255,
+      "strength": 0.936
+    },
+    {
+      "time": 5.665,
+      "strength": 0.908
+    },
+    {
+      "time": 6.065,
+      "strength": 0.803
+    },
+    {
+      "time": 6.465,
+      "strength": 0.293
+    },
+    {
+      "time": 6.875,
+      "strength": 0.23
+    },
+    {
+      "time": 7.275,
+      "strength": 0.24
+    },
+    {
+      "time": 7.685,
+      "strength": 0.259
+    },
+    {
+      "time": 8.095,
+      "strength": 0.181
+    },
+    {
+      "time": 8.495,
+      "strength": 0.225
+    },
+    {
+      "time": 8.895,
+      "strength": 0.233
+    },
+    {
+      "time": 9.305,
+      "strength": 0.232
+    },
+    {
+      "time": 9.715,
+      "strength": 0.348
+    },
+    {
+      "time": 10.115,
+      "strength": 0.402
+    },
+    {
+      "time": 10.515,
+      "strength": 0.408
+    },
+    {
+      "time": 10.925,
+      "strength": 0.334
+    },
+    {
+      "time": 11.345,
+      "strength": 0.28
+    },
+    {
+      "time": 11.765,
+      "strength": 0.248
+    },
+    {
+      "time": 12.175,
+      "strength": 0.329
+    },
+    {
+      "time": 12.575,
+      "strength": 0.304
+    },
+    {
+      "time": 12.975,
+      "strength": 0.701
+    },
+    {
+      "time": 13.395,
+      "strength": 0.82
+    },
+    {
+      "time": 13.795,
+      "strength": 0.827
+    },
+    {
+      "time": 14.205,
+      "strength": 0.752
+    },
+    {
+      "time": 14.605,
+      "strength": 0.724
+    },
+    {
+      "time": 15.015,
+      "strength": 0.774
+    },
+    {
+      "time": 15.415,
+      "strength": 0.789
+    },
+    {
+      "time": 15.835,
+      "strength": 0.621
+    }
+  ]
+}

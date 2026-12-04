@@ -1,0 +1,56 @@
+[
+  {
+    "text": "Page",
+    "start": 0.07,
+    "end": 0.24,
+    "id": "w0"
+  },
+  {
+    "text": "1",
+    "start": 0.26,
+    "end": 0.44,
+    "id": "w1"
+  },
+  {
+    "text": "gets",
+    "start": 0.44,
+    "end": 0.69,
+    "id": "w2"
+  },
+  {
+    "text": "the",
+    "start": 0.69,
+    "end": 0.86,
+    "id": "w3"
+  },
+  {
+    "text": "calls",
+    "start": 0.94,
+    "end": 1.19,
+    "id": "w4"
+  },
+  {
+    "text": "that",
+    "start": 1.19,
+    "end": 1.38,
+    "id": "w5"
+  },
+  {
+    "text": "clicks",
+    "start": 1.46,
+    "end": 1.81,
+    "id": "w6"
+  },
+  {
+    "text": "the",
+    "start": 1.81,
+    "end": 2.01,
+    "id": "w7"
+  },
+  {
+    "text": "customers.",
+    "start": 2.01,
+    "end": 2.6,
+    "id": "w8"
+  }
+]

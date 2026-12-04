@@ -1,6 +1,6 @@
-"""Original calm score + sound effects for the mental-health pitch ("Care doesn't end when the session does"), synthesised from scratch.
+"""Music bed (catalog track) + sound effects for the mental-health pitch ("Care doesn't end when the session does"); the effects are synthesised from scratch.
 
-Deterministic (seeded). No samples, no third-party music. Writes:
+Deterministic (seeded). Music bed: assets/bgm/e736cc00.mp3 (HeyGen catalog). Writes:
   assets/music/score.wav  (music bed, voice ducking baked in)
   assets/sfx/sfx.wav      (soft glass sweeps, taps, keyboard clicks)
 
@@ -231,57 +231,18 @@ def buzz(dur=0.5, amp=0.12):
     return amp * fft_filter(x, hi=900) * env_adsr(n, 0.02, 0.08, 1)
 
 
-BEAT = 60 / 76
+# Bed: an upbeat, feel-good pop track from the HeyGen music catalog ("Astral Generated Music: e736cc00", 120 bpm),
+# chosen over the old calm synth score so the film doesn't read as sad. It is loud from bar one, so no intro trim.
+import subprocess
+
+BED = os.path.join(ROOT, "assets/bgm/e736cc00.mp3")
+raw = subprocess.run(["ffmpeg", "-v", "error", "-i", BED, "-t", str(DUR), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"],
+                     capture_output=True, check=True).stdout
+bed = np.frombuffer(raw, dtype="<f4").reshape(-1, 2).T.astype(float)
+assert bed.shape[1] >= N - SR // 10, f"bed is {bed.shape[1] / SR:.1f}s, film is {DUR}s"
 music = np.zeros((2, N))
-F = lambda *ms: [midi(m) for m in ms]
-
-# --- Hook: 0–8.6. "Psychiatrist? Therapist? Clinic owner?" — a note per role; the city lights up on "a real difference";
-# "But you keep getting stuck": the harmony darkens and the barriers land.
-place(music, strings(F(41, 53, 57, 60, 65), 6.4, amp=0.12, a=0.8, r=1.2, bright=6), 0.0)
-for at, m in [(0.75, 69), (1.8, 72), (2.65, 77)]:
-    place(music, pluck(midi(m), 2.6, 0.08), at, 0.2)
-for k, m in enumerate([65, 69, 72, 77, 81]):
-    place(music, pluck(midi(m), 2.0, 0.05), 3.85 + k * 0.3, (-0.3, 0.3)[k % 2])
-place(music, strings(F(37, 49, 56, 61), 2.8, amp=0.13, a=0.15, r=0.9, bright=5), 6.2)
-place(music, boom(1.6, 55, 32, 0.22), 6.95)
-# --- Where you get stuck: 8.4–14.4. A low pad; the problems pile up.
-place(music, strings(F(34, 46, 53, 62), 6.6, amp=0.13, a=0.8, r=1.4, bright=6), 8.2)
-for at, m in [(8.5, 69), (11.6, 65)]:
-    place(music, pluck(midi(m), 3.0, 0.07), at, 0.2)
-# --- Dawn: 14.4. "TECTSOFT is here to help." The harmony opens to F major as the sun comes up.
-place(music, noise_riser(1.0, 0.08, lo0=200, hi1=5000), 13.45)
-place(music, strings(F(41, 53, 57, 60, 65, 69), 6.6, amp=0.2, a=0.4, r=1.6, bright=8), 14.45)
-place(music, boom(2.4, 50, 30, 0.22), 14.45)
-place(music, pluck(midi(77), 3.0, 0.08), 14.95, 0.3)
-place(music, pluck(midi(81), 3.0, 0.06), 17.0, -0.3)
-
-# --- The app and the practice: 21.0–59.4. Gentle 76 bpm piano arpeggios, F – C – Dm – Bb, a pad per bar.
-prog = [(41, [53, 57, 60, 65]), (36, [52, 55, 60, 64]), (38, [53, 57, 62, 65]), (34, [50, 53, 58, 62])]
-END = 59.4
-at = 21.0
-bar = 0
-while at < END - 1e-6:
-    root, notes = prog[bar % 4]
-    place(music, strings(F(root, root + 12) + F(*notes[:3]), 4 * BEAT + 0.3, amp=0.12, a=0.5, r=0.6, bright=6), at)
-    pattern = [0, 1, 2, 3, 2, 1, 2, 3]
-    for e, ix in enumerate(pattern):
-        t0 = at + e * BEAT / 2
-        if t0 >= END:
-            break
-        place(music, pluck(midi(notes[ix] + 12), 1.6, 0.055 if e % 2 else 0.07), t0, -0.25 if e % 2 else 0.25)
-    if at >= 23.0:
-        for b in range(4):
-            place(music, tick(0.025), at + b * BEAT + BEAT / 2, 0.4)
-    bar += 1
-    at += 4 * BEAT
-# TECTSOFT over the city (54.4–59.4): a slow swell into the end card.
-place(music, strings(F(53, 57, 60, 65, 72), 5.0, amp=0.1, a=3.2, r=0.4, bright=6), 54.4)
-# --- End: 59.4. Resolve on F major and let it ring.
-place(music, strings(F(29, 41, 53, 57, 60, 65, 69), 6.0, amp=0.24, a=0.3, r=3.0, bright=8), END)
-for k, m in enumerate([65, 69, 72, 77]):
-    place(music, pluck(midi(m), 3.5, 0.07), END + 0.05 + k * 0.18, (-0.3, 0.3)[k % 2])
-
-music = np.stack([reverb(music[0], 3.0, 0.38), reverb(music[1], 3.0, 0.38)])
+music[:, : min(N, bed.shape[1])] = bed[:, :N]
+music *= np.clip(t_arr(N) / 0.3, 0, 1)  # 0.3 s fade-in, no click at frame 0
 duck = np.ones(N)
 t = t_arr(N)
 for s, d in VOICE:

@@ -1,0 +1,62 @@
+[
+  {
+    "text": "When",
+    "start": 0.03,
+    "end": 0.25,
+    "id": "w0"
+  },
+  {
+    "text": "did",
+    "start": 0.25,
+    "end": 0.43,
+    "id": "w1"
+  },
+  {
+    "text": "you",
+    "start": 0.43,
+    "end": 0.61,
+    "id": "w2"
+  },
+  {
+    "text": "last",
+    "start": 0.61,
+    "end": 0.86,
+    "id": "w3"
+  },
+  {
+    "text": "go",
+    "start": 0.86,
+    "end": 0.98,
+    "id": "w4"
+  },
+  {
+    "text": "to",
+    "start": 0.98,
+    "end": 1.1,
+    "id": "w5"
+  },
+  {
+    "text": "page",
+    "start": 1.1,
+    "end": 1.35,
+    "id": "w6"
+  },
+  {
+    "text": "2",
+    "start": 1.4,
+    "end": 1.53,
+    "id": "w7"
+  },
+  {
+    "text": "of",
+    "start": 1.53,
+    "end": 1.62,
+    "id": "w8"
+  },
+  {
+    "text": "Google?",
+    "start": 1.7,
+    "end": 2.12,
+    "id": "w9"
+  }
+]

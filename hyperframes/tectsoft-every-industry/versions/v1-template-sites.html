@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #fbf8f3;
+      }
+      #root {
+        /* Light, muted-colourful palette (same as tectsoft-app-idea). -t colours are darker, for text/buttons. */
+        --bg: #fbf8f3;
+        --card: #ffffff;
+        --ink: #1e2230;
+        --ink-2: #5a6072;
+        --line: rgba(30, 34, 48, 0.12);
+        --blue: #2a72cf;
+        --coral: #e9896a;
+        --coral-t: #c25a3c;
+        --sun: #efc15a;
+        --sage: #82bfa0;
+        --sage-t: #3c8665;
+        --lav: #a68fe3;
+        --lav-t: #7457c7;
+        --pink: #efa3b6;
+        --teal: #63b2bf;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle, rgba(30, 34, 48, 0.08) 1.6px, transparent 2px) 0 0 / 54px 54px,
+          var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+      }
+      #blobs {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 2600px;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+      }
+      #brand {
+        position: absolute;
+        left: 50%;
+        top: 96px;
+        width: 300px;
+        margin-left: -150px;
+      }
+
+      /* ---------- Labels (top) ---------- */
+      .label {
+        position: absolute;
+        left: 50px;
+        right: 50px;
+        top: 250px;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 96px;
+        line-height: 1.06;
+        letter-spacing: -0.02em;
+      }
+      .label .w {
+        display: inline-block;
+        opacity: 0;
+      }
+      .ind {
+        top: 268px;
+        font-size: 82px;
+      }
+      .label .w.num {
+        display: block;
+        margin-bottom: 14px;
+        font-family: "Inter", sans-serif;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--ink-2);
+      }
+      .sq {
+        display: block;
+        margin: 10px auto 0;
+        height: 40px;
+        overflow: visible;
+      }
+      .sq path {
+        fill: none;
+        stroke-width: 9;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      .c-lav {
+        color: var(--lav-t);
+      }
+      .c-coral {
+        color: var(--coral-t);
+      }
+
+      /* ---------- 3D stage: website windows are dealt onto a stack ---------- */
+      #stage {
+        position: absolute;
+        left: 0;
+        top: 500px;
+        width: 1080px;
+        height: 1160px;
+        perspective: 2400px;
+        perspective-origin: 50% 30%;
+      }
+      #deck {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+      }
+      .win,
+      #ghost {
+        position: absolute;
+        left: 120px;
+        top: 320px;
+        width: 840px;
+        height: 640px;
+      }
+      .win {
+        border-radius: 22px;
+        background: var(--card);
+        overflow: hidden;
+        box-shadow:
+          0 30px 70px rgba(30, 34, 48, 0.16),
+          0 0 0 2px rgba(30, 34, 48, 0.06);
+        opacity: 0;
+      }
+      #ghost {
+        overflow: visible;
+      }
+      #ghost path,
+      #ghost rect {
+        fill: none;
+        stroke: rgba(30, 34, 48, 0.45);
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      .chrome {
+        position: relative;
+        height: 58px;
+        background: #f3efe8;
+        border-bottom: 2px solid var(--line);
+      }
+      .chrome i {
+        position: absolute;
+        top: 21px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+      }
+      .url {
+        position: absolute;
+        left: 130px;
+        right: 130px;
+        top: 11px;
+        height: 36px;
+        border-radius: 18px;
+        background: var(--card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 19px;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      .url svg {
+        width: 14px;
+        height: 16px;
+      }
+      .site {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 58px;
+        bottom: 0;
+      }
+      .nav {
+        position: absolute;
+        left: 34px;
+        right: 34px;
+        top: 0;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+      }
+      .bname {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 23px;
+        color: var(--ink);
+      }
+      .links {
+        margin-left: auto;
+        display: flex;
+        gap: 22px;
+        align-items: center;
+      }
+      .links b {
+        width: 54px;
+        height: 10px;
+        border-radius: 5px;
+        background: rgba(30, 34, 48, 0.16);
+      }
+      .links em {
+        width: 104px;
+        height: 38px;
+        border-radius: 19px;
+        margin-left: 8px;
+      }
+      .copy {
+        position: absolute;
+        left: 34px;
+        top: 96px;
+        width: 400px;
+      }
+      .eyebrow {
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+      }
+      .head {
+        margin-top: 12px;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 46px;
+        line-height: 1.04;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+      .bars b {
+        display: block;
+        height: 12px;
+        border-radius: 6px;
+        margin-top: 14px;
+        background: rgba(30, 34, 48, 0.12);
+      }
+      .cta {
+        display: inline-block;
+        margin-top: 24px;
+        padding: 14px 26px;
+        border-radius: 28px;
+        font-size: 19px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .panel {
+        position: absolute;
+        left: 470px;
+        top: 86px;
+        width: 336px;
+        height: 300px;
+        border-radius: 26px;
+      }
+      .icon {
+        position: absolute;
+        left: 88px;
+        top: 50px;
+        width: 160px;
+        height: 160px;
+        fill: none;
+        stroke: #fff;
+        stroke-width: 6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .widget {
+        position: absolute;
+        left: -40px;
+        bottom: -30px;
+        width: 250px;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: var(--card);
+        box-shadow: 0 14px 30px rgba(30, 34, 48, 0.16);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .widget i {
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+      }
+      .widget small {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      .widget strong {
+        display: block;
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .feats {
+        position: absolute;
+        left: 34px;
+        right: 34px;
+        top: 428px;
+        height: 110px;
+        display: flex;
+        gap: 18px;
+      }
+      .feats div {
+        flex: 1;
+        border-radius: 18px;
+        background: #faf7f2;
+        border: 2px solid var(--line);
+        padding: 18px;
+      }
+      .feats i {
+        display: block;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+      }
+      .feats b {
+        display: block;
+        height: 10px;
+        border-radius: 5px;
+        margin-top: 12px;
+        background: rgba(30, 34, 48, 0.12);
+      }
+
+      /* ---------- Progress dots ---------- */
+      #prog {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 1660px;
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+      }
+      #prog i {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        opacity: 0;
+      }
+
+      /* ---------- End card (same as tectsoft-app-idea) ---------- */
+      #end {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      #ec-mark {
+        width: 300px;
+        opacity: 0;
+      }
+      #ec-word {
+        width: 640px;
+        margin-top: 56px;
+        clip-path: inset(0 100% 0 0);
+      }
+      #ec-rule {
+        display: flex;
+        gap: 8px;
+        margin-top: 48px;
+      }
+      #ec-rule i {
+        width: 34px;
+        height: 8px;
+        border-radius: 4px;
+        transform: scaleX(0);
+      }
+      #ec-tag {
+        margin-top: 34px;
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: 0.3em;
+        color: var(--ink-2);
+        opacity: 0;
+      }
+      #ec-line {
+        margin-top: 48px;
+        font-family: "Outfit", sans-serif;
+        font-weight: 600;
+        font-size: 50px;
+        color: var(--ink);
+        opacity: 0;
+      }
+      #ec-line .i1 {
+        color: var(--lav-t);
+      }
+      #ec-line .i2 {
+        color: var(--coral-t);
+      }
+      /* the website is plain typed text: no box around it */
+      #ec-url {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 56px;
+        font-weight: 700;
+        font-size: 54px;
+        color: var(--blue);
+        opacity: 0;
+      }
+      #ec-url svg {
+        width: 30px;
+        height: 34px;
+      }
+      #ec-caret {
+        width: 4px;
+        height: 56px;
+        margin-left: -14px;
+        background: var(--coral);
+      }
+      #ec-mail {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 22px;
+        font-weight: 600;
+        font-size: 40px;
+        color: var(--ink-2);
+        opacity: 0;
+      }
+      #ec-mail svg {
+        width: 40px;
+        height: 30px;
+      }
+      #ec-cta {
+        width: 560px;
+        margin-top: 56px;
+        padding: 30px 0;
+        border-radius: 60px;
+        background: var(--blue);
+        box-shadow: 0 18px 40px rgba(42, 114, 207, 0.3);
+        font-weight: 800;
+        font-size: 36px;
+        letter-spacing: 0.12em;
+        color: #ffffff;
+        opacity: 0;
+      }
+      .dot {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 120 bpm grid of scripts/score.py (beat 0.5 s): 0 hook, 3.0 first site, one industry per second, 16.0 mosaic, 20.0 end card. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26" data-width="1080" data-height="1920">
+      <div id="blobs" data-layout-allow-overflow>
+        <div class="blob" style="left: -160px; top: 80px; width: 560px; height: 560px; background: radial-gradient(circle, rgba(166, 143, 227, 0.5), transparent 68%)"></div>
+        <div class="blob" style="left: 700px; top: 380px; width: 520px; height: 520px; background: radial-gradient(circle, rgba(239, 193, 90, 0.5), transparent 68%)"></div>
+        <div class="blob" style="left: -140px; top: 1150px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(99, 178, 191, 0.45), transparent 68%)"></div>
+        <div class="blob" style="left: 640px; top: 1450px; width: 640px; height: 640px; background: radial-gradient(circle, rgba(233, 137, 106, 0.45), transparent 68%)"></div>
+        <div class="blob" style="left: 120px; top: 2000px; width: 560px; height: 560px; background: radial-gradient(circle, rgba(130, 191, 160, 0.5), transparent 68%)"></div>
+      </div>
+
+      <!-- Brand bug: real logo artwork, light-background version. Spelling is fixed: T-E-C-T-S-O-F-T. -->
+      <img id="brand" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+
+      <div id="labels" data-layout-allow-overflow>
+        <div id="lab-a" class="label"><span class="w">Whatever</span><br /><span class="w c-lav">you</span> <span class="w c-lav">do,</span></div>
+        <div id="lab-b" class="label">
+          <span class="w">we</span> <span class="w">build</span><br /><span class="w">its</span> <span class="w c-coral">website.</span>
+          <svg class="sq" style="width: 520px" viewBox="0 0 520 40"><path pathLength="1" stroke="#e9896a" d="M8 22 C70 4 130 40 190 22 S300 4 360 22 S470 40 512 20" /></svg>
+        </div>
+        <div id="lab-g" class="label">
+          <span class="w">13</span> <span class="w">industries.</span><br /><span class="w">One</span> <span class="w c-lav">team.</span>
+          <svg class="sq" style="width: 420px" viewBox="0 0 420 40"><path pathLength="1" stroke="#a68fe3" d="M8 22 C60 4 110 40 160 22 S250 4 300 22 S390 40 412 20" /></svg>
+        </div>
+        <!-- industry labels are built from SITES below -->
+      </div>
+
+      <div id="stage" data-layout-allow-overflow>
+        <svg id="ghost" viewBox="0 0 840 640">
+          <rect pathLength="1" x="2" y="2" width="836" height="636" rx="22" />
+          <path pathLength="1" d="M2 60 H838" />
+          <path pathLength="1" d="M148 15 H692 a15 15 0 0 1 0 30 H148 a15 15 0 0 1 0 -30 Z" />
+          <path pathLength="1" d="M36 100 H140 M560 100 H800" />
+          <path pathLength="1" d="M36 170 H400 M36 220 H340 M36 270 H380" />
+          <rect pathLength="1" x="470" y="146" width="336" height="300" rx="26" />
+          <rect pathLength="1" x="36" y="488" width="242" height="110" rx="18" />
+          <rect pathLength="1" x="298" y="488" width="242" height="110" rx="18" />
+          <rect pathLength="1" x="560" y="488" width="244" height="110" rx="18" />
+        </svg>
+        <div id="deck"></div>
+      </div>
+
+      <div id="prog"></div>
+
+      <!-- End card -->
+      <div id="end" class="clip" data-start="20" data-duration="6" data-track-index="2" data-layout-allow-overflow>
+        <i class="dot" style="left: 230px; top: 330px; width: 34px; height: 34px; background: var(--coral)"></i>
+        <i class="dot" style="left: 820px; top: 290px; width: 26px; height: 26px; background: var(--sun)"></i>
+        <i class="dot" style="left: 870px; top: 560px; width: 40px; height: 40px; background: var(--lav)"></i>
+        <i class="dot" style="left: 170px; top: 610px; width: 24px; height: 24px; background: var(--sage)"></i>
+        <i class="dot" style="left: 300px; top: 180px; width: 18px; height: 18px; background: var(--teal)"></i>
+        <i class="dot" style="left: 760px; top: 170px; width: 20px; height: 20px; background: var(--pink)"></i>
+        <img id="ec-mark" src="assets/images/tectsoft-mark-light.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+        <div id="ec-rule"><i style="background: var(--coral)"></i><i style="background: var(--sun)"></i><i style="background: var(--sage)"></i><i style="background: var(--lav)"></i><i style="background: var(--blue)"></i></div>
+        <div id="ec-tag">YOUR VISION. OUR TECHNOLOGY.</div>
+        <div id="ec-line">Websites for <span class="i1">every</span> <span class="i2">industry.</span></div>
+        <div id="ec-url">
+          <svg viewBox="0 0 30 34"><rect x="2" y="14" width="26" height="18" rx="4" fill="#2a72cf" /><path d="M8 14 V10 a7 7 0 0 1 14 0 V14" fill="none" stroke="#2a72cf" stroke-width="4" /></svg>
+          <span id="ec-urltxt"></span><span id="ec-caret"></span>
+        </div>
+        <div id="ec-mail">
+          <svg viewBox="0 0 40 30"><rect x="2" y="2" width="36" height="26" rx="4" fill="none" stroke="#c25a3c" stroke-width="3" /><path d="M4 5 L20 17 L36 5" fill="none" stroke="#c25a3c" stroke-width="3" /></svg>
+          <span>hello@tectsoft.com</span>
+        </div>
+        <div id="ec-cta">TALK TO US TODAY</div>
+      </div>
+
+      <audio id="music" class="clip" src="assets/music/score.wav" data-start="0" data-duration="26" data-track-index="7" data-volume="0.9"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx/sfx.wav" data-start="0" data-duration="26" data-track-index="8" data-volume="0.8"></audio>
+    </div>
+    <script>
+      // ---------- The 13 case-study industries (from the TECTSOFT site). Each gets an illustrative website. ----------
+      // [base colour, darker text/button colour]
+      const C = {
+        lav: ["#a68fe3", "#7457c7"],
+        blue: ["#6f9fe0", "#2a72cf"],
+        coral: ["#e9896a", "#c25a3c"],
+        sage: ["#82bfa0", "#3c8665"],
+        teal: ["#63b2bf", "#2f7f8c"],
+        sun: ["#efc15a", "#8f6810"],
+        pink: ["#efa3b6", "#c0567a"],
+      };
+      const ICON = {
+        saas: '<path d="M14 22h92v62H14z M44 102h32 M60 84v18 M28 70l18-18 14 10 26-24" />',
+        edu: '<path d="M60 24L8 48l52 24 52-24z M30 60v22c0 10 60 10 60 0V60 M106 50v32" />',
+        car: '<path d="M16 80V64l14-24h60l14 24v16z M16 64h88 M22 80v12h16V80 M82 80v12h16V80" /><circle cx="36" cy="72" r="4" /><circle cx="84" cy="72" r="4" />',
+        home: '<path d="M14 58L60 22l46 36 M26 50v50h68V50" /><path d="M76 66a14 14 0 0 0-18 18L42 100 M76 66l-8 8 2 6 6 2 8-8a14 14 0 0 1-22 10" />',
+        truck: '<path d="M6 32h64v48H6z M70 48h24l18 20v12H70z" /><circle cx="28" cy="86" r="10" /><circle cx="92" cy="86" r="10" />',
+        brief: '<path d="M14 40h92v58H14z M44 40V28h32v12 M14 64h92 M54 64v10h12V64" />',
+        bag: '<path d="M24 40h72l-6 64H30z M44 52V36a16 16 0 0 1 32 0v16" />',
+        gym: '<path d="M32 60h56 M24 38v44 M96 38v44 M12 48v24 M108 48v24" />',
+        food: '<path d="M12 50h96l-12 50H24z M34 50l16-28 M86 50L70 22 M44 64v22 M60 64v22 M76 64v22" />',
+        house: '<path d="M12 60L60 20l48 40 M26 50v52h68V50 M50 102V76h20v26" /><circle cx="60" cy="56" r="8" />',
+        card: '<path d="M10 30h100v62H10z M10 48h100 M24 76h26 M84 76h12" />',
+        health: '<path d="M60 100C22 74 10 56 14 40a22 22 0 0 1 46-6 22 22 0 0 1 46 6c4 16-8 34-46 60z M22 60h20l8-14 12 26 8-12h28" />',
+        paw: '<ellipse cx="60" cy="82" rx="24" ry="20" fill="#fff" /><circle cx="30" cy="52" r="10" fill="#fff" /><circle cx="48" cy="32" r="10" fill="#fff" /><circle cx="72" cy="32" r="10" fill="#fff" /><circle cx="90" cy="52" r="10" fill="#fff" />',
+      };
+      const SITES = [
+        { name: "Software, IT & SaaS", c: "lav", icon: "saas", url: "your-saas.com", brand: "Your SaaS", eye: "SAAS PLATFORM", head: "One dashboard for your whole team", cta: "Start free trial", wt: "Active users", wv: "12,480" },
+        { name: "Education & EdTech", c: "blue", icon: "edu", url: "your-academy.com", brand: "Your Academy", eye: "ONLINE LEARNING", head: "Learn anything, anywhere", cta: "Browse courses", wt: "Course progress", wv: "Lesson 4 of 6" },
+        { name: "Automotive & Auto Care", c: "coral", icon: "car", url: "your-autocare.com", brand: "Your AutoCare", eye: "AUTO SERVICE", head: "Book your car service in a minute", cta: "Book service", wt: "Next free slot", wv: "Today, 3:30 PM" },
+        { name: "Home Services & Maintenance", c: "sage", icon: "home", url: "your-homefix.com", brand: "Your HomeFix", eye: "HOME SERVICES", head: "Fix it today, not someday", cta: "Get a quote", wt: "Plumber on the way", wv: "ETA 25 min" },
+        { name: "Logistics & Transportation", c: "teal", icon: "truck", url: "your-logistics.com", brand: "Your Logistics", eye: "FREIGHT & DELIVERY", head: "Track every shipment, live", cta: "Track parcel", wt: "In transit", wv: "2 stops away" },
+        { name: "Consulting, Staffing & Immigration", c: "sun", icon: "brief", url: "your-consultancy.com", brand: "Your Consultancy", eye: "CONSULTING & VISAS", head: "Talent, visas and advice in one place", cta: "Book a consult", wt: "Visa application", wv: "Step 3 of 4" },
+        { name: "E-Commerce & Retail", c: "pink", icon: "bag", url: "your-store.com", brand: "Your Store", eye: "NEW COLLECTION", head: "New season, now in store", cta: "Shop now", wt: "Added to cart", wv: "2 items" },
+        { name: "Sports & Fitness", c: "coral", icon: "gym", url: "your-gym.com", brand: "Your Gym", eye: "FITNESS CLUB", head: "Train harder. Track everything.", cta: "Join today", wt: "Today’s workout", wv: "45 min HIIT" },
+        { name: "Food Delivery & Grocery", c: "sun", icon: "food", url: "your-grocer.com", brand: "Your Grocer", eye: "FRESH DELIVERY", head: "Fresh groceries at your door", cta: "Order now", wt: "Arriving in", wv: "18 min" },
+        { name: "Real Estate & Property", c: "teal", icon: "house", url: "your-realty.com", brand: "Your Realty", eye: "HOMES FOR SALE", head: "Find the home that fits", cta: "View listings", wt: "New listing", wv: "3 bed, 2 bath" },
+        { name: "Fintech & Financial Services", c: "blue", icon: "card", url: "your-fintech.com", brand: "Your Fintech", eye: "DIGITAL BANKING", head: "Money, moved in seconds", cta: "Open account", wt: "Transfer sent", wv: "Instantly" },
+        { name: "Healthcare & Wellness", c: "sage", icon: "health", url: "your-clinic.com", brand: "Your Clinic", eye: "CARE & WELLNESS", head: "Care that fits your day", cta: "Book a doctor", wt: "Appointment", wv: "Tue, 10:00 AM" },
+        { name: "Pet Care & Veterinary", c: "pink", icon: "paw", url: "your-vet.com", brand: "Your Vet", eye: "PET CARE", head: "Happy pets, healthy pets", cta: "Book a vet", wt: "Grooming", wv: "Sat, 11:00 AM" },
+      ];
+      console.assert(SITES.length === 13 && SITES.every((s, i) => i === 0 || s.c !== SITES[i - 1].c), "13 sites, neighbours differ in colour");
+
+      const deck = document.querySelector("#deck");
+      const labels = document.querySelector("#labels");
+      const prog = document.querySelector("#prog");
+      const n2 = (i) => String(i + 1).padStart(2, "0");
+      SITES.forEach((s, i) => {
+        const [base, dark] = C[s.c];
+        const tint = base + "33";
+        deck.insertAdjacentHTML(
+          "beforeend",
+          `<div class="win" id="win${i}" data-layout-ignore>
+            <div class="chrome"><i style="left:22px;background:#e9896a"></i><i style="left:48px;background:#efc15a"></i><i style="left:74px;background:#82bfa0"></i>
+              <div class="url"><svg viewBox="0 0 14 16"><rect x="1" y="7" width="12" height="8" rx="2" fill="#5a6072"/><path d="M4 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#5a6072" stroke-width="2"/></svg>${s.url}</div></div>
+            <div class="site">
+              <div class="nav"><i class="logo" style="background:${base}"></i><span class="bname">${s.brand}</span>
+                <span class="links"><b></b><b></b><b></b><em style="background:${dark}"></em></span></div>
+              <div class="copy"><div class="eyebrow" style="color:${dark}">${s.eye}</div><div class="head">${s.head}</div>
+                <div class="bars"><b style="width:340px"></b><b style="width:260px"></b></div><span class="cta" style="background:${dark}">${s.cta}</span></div>
+              <div class="panel" style="background:linear-gradient(150deg, ${base}, ${dark})"><svg class="icon" viewBox="0 0 120 120">${ICON[s.icon]}</svg>
+                <div class="widget"><i style="background:${tint}"></i><span><small>${s.wt}</small><strong>${s.wv}</strong></span></div></div>
+              <div class="feats">${[0, 1, 2].map(() => `<div><i style="background:${tint}"></i><b style="width:80%"></b><b style="width:55%"></b></div>`).join("")}</div>
+            </div></div>`,
+        );
+        const words = s.name.split(" ").map((w) => `<span class="w"${w === "&" ? ` style="color:${dark}"` : ""}>${w}</span>`).join(" ");
+        labels.insertAdjacentHTML("beforeend", `<div class="label ind" id="lab${i}"><span class="num w"><span style="color:${dark}">${n2(i)}</span> / 13</span>${words}</div>`);
+        prog.insertAdjacentHTML("beforeend", `<i style="background:${dark}"></i>`);
+      });
+
+      // ---------- Timeline ----------
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => gsap.utils.toArray(s);
+      // Cue times. Keep in sync with T / STEP / TYPE_AT / GAPS in scripts/score.py.
+      const T = { b: 1.5, stack: 3.0, grid: 16.0, end: 20.0 };
+      const STEP = 1.0;
+      const TYPE_AT = T.end + 1.6;
+      const GAPS = [0.09, 0.07, 0.1, 0.08, 0.11, 0.07, 0.09, 0.13, 0.08, 0.07, 0.1, 0.08];
+      const at = (i) => T.stack + i * STEP;
+      const wins = q(".win");
+      const dots = q("#prog i");
+
+      // Camera drifts up through the colour blobs at each section change.
+      [T.b, T.stack, T.grid, T.end].forEach((s, i) => tl.to("#blobs", { y: -150 * (i + 1), duration: 0.6, ease: "power4.inOut" }, s - 0.3));
+
+      // Labels: words rise in, leave upward.
+      const enter = (sel, t, d = 0.42) => {
+        tl.fromTo(q(sel + " .w"), { y: 180, opacity: 0 }, { y: 0, opacity: 1, duration: d, ease: "power4.out", stagger: 0.05, immediateRender: false }, t);
+        if (q(sel + " .sq").length) tl.to(q(sel + " .sq path"), { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, t + 0.35);
+      };
+      const leave = (sel, t) => {
+        tl.to(q(sel + " .w"), { y: -180, opacity: 0, duration: 0.25, ease: "power4.in", stagger: 0.02 }, t);
+        if (q(sel + " .sq").length) tl.to(q(sel + " .sq"), { y: -180, opacity: 0, duration: 0.25, ease: "power4.in" }, t);
+      };
+      tl.fromTo("#brand", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.1);
+      enter("#lab-a", 0.25, 0.6);
+      leave("#lab-a", T.b - 0.28);
+      enter("#lab-b", T.b);
+      leave("#lab-b", T.stack - 0.28);
+
+      // Hook: an empty browser window draws itself, waiting for a site.
+      q("#ghost rect, #ghost path").forEach((p, i) => tl.to(p, { strokeDashoffset: 0, duration: i ? 0.35 : 0.9, ease: "power1.inOut" }, i ? 0.7 + i * 0.12 : 0.2));
+      tl.to("#ghost", { opacity: 0, duration: 0.25 }, T.stack + 0.15);
+
+      // Stack: each industry's site is dealt in from alternating sides; the older sites step back and up.
+      tl.set("#deck", { rotationX: 12, rotationY: -14, transformOrigin: "50% 60%" }, 0);
+      tl.to("#deck", { rotationY: -6, duration: T.grid - T.stack, ease: "none" }, T.stack);
+      wins.forEach((w, i) => {
+        const side = i % 2 ? 1 : -1;
+        const t = at(i) - 0.1;
+        tl.fromTo(w, { x: 1250 * side, y: 160, z: 220, rotationY: -55 * side, rotationZ: 8 * side, opacity: 1 }, { x: 0, y: 0, z: 0, rotationY: 0, rotationZ: 0, duration: 0.55, ease: "power3.out", immediateRender: false }, t);
+        for (let j = 0; j < i; j++) {
+          const d = i - j;
+          if (d > 5) continue;
+          tl.to(wins[j], { y: -92 * d, z: -170 * d, opacity: d > 4 ? 0 : 1, duration: 0.5, ease: "power3.inOut" }, t);
+        }
+        tl.fromTo(w.querySelector(".widget"), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)", immediateRender: false }, t + 0.4);
+        // label + progress dot
+        enter("#lab" + i, at(i) - 0.08, 0.36);
+        leave("#lab" + i, i === SITES.length - 1 ? T.grid - 0.28 : at(i + 1) - 0.18);
+        tl.to(dots[i], { opacity: 1, scale: 1.6, duration: 0.25, ease: "back.out(2)" }, at(i));
+        tl.to(dots[i], { scale: 1, duration: 0.25, ease: "power2.out" }, at(i) + STEP - 0.1);
+      });
+      tl.set(dots, { opacity: 0.0 }, 0);
+      tl.to("#prog", { y: 60, opacity: 0, duration: 0.3, ease: "power3.in" }, T.grid - 0.2);
+
+      // Mosaic: the stack opens into a wall of all 13 sites (rows of 3-2-3-2-3).
+      const ROWS = [3, 2, 3, 2, 3];
+      let k = 0;
+      tl.to("#deck", { rotationX: 0, rotationY: 0, duration: 0.9, ease: "power3.inOut" }, T.grid);
+      ROWS.forEach((n, r) => {
+        for (let c = 0; c < n; c++, k++) {
+          const x = (c - (n - 1) / 2) * 276;
+          const y = -40 + (r - 2) * 214;
+          tl.to(wins[k], { x, y, z: 0, scale: 0.3, opacity: 1, duration: 0.9, ease: "power3.inOut" }, T.grid + 0.03 * k);
+        }
+      });
+      enter("#lab-g", T.grid + 0.4);
+      leave("#lab-g", T.end - 0.32);
+      tl.to(wins, { y: "-=2300", opacity: 0, duration: 0.4, ease: "power4.in", stagger: 0.015 }, T.end - 0.4);
+      tl.to("#brand", { y: -200, opacity: 0, duration: 0.3, ease: "power4.in" }, T.end - 0.3);
+
+      // End card rises in.
+      tl.fromTo("#ec-mark", { opacity: 0, y: 230 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" }, T.end);
+      tl.fromTo("#ec-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power3.inOut" }, T.end + 0.25);
+      tl.fromTo(".dot", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)", stagger: 0.06 }, T.end + 0.3);
+      tl.set("#ec-rule i", { scaleX: 0 }, 0);
+      tl.to("#ec-rule i", { scaleX: 1, duration: 0.35, ease: "power3.out", stagger: 0.06 }, T.end + 0.75);
+      tl.fromTo("#ec-tag", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T.end + 0.85);
+      tl.fromTo("#ec-line", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T.end + 1.05);
+      tl.fromTo("#ec-url", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, TYPE_AT - 0.3);
+      const urlEl = document.querySelector("#ec-urltxt");
+      const keyAt = GAPS.map((_, i) => TYPE_AT + GAPS.slice(0, i).reduce((a, b) => a + b, 0));
+      const clock = { t: 0 };
+      const typeRender = () => (urlEl.textContent = "tectsoft.com".slice(0, keyAt.filter((x) => clock.t >= x).length));
+      tl.fromTo(clock, { t: 0 }, { t: 26, duration: 26, ease: "none", onUpdate: typeRender }, 0);
+      typeRender();
+      tl.fromTo("#ec-caret", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "steps(1)", yoyo: true, repeat: 9 }, TYPE_AT - 0.3);
+      tl.fromTo("#ec-mail", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, T.end + 3.0);
+      tl.fromTo("#ec-cta", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, T.end + 3.3);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

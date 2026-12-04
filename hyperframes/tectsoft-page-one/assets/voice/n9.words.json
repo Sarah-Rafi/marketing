@@ -1,0 +1,68 @@
+[
+  {
+    "text": "The",
+    "start": 0.05,
+    "end": 0.17,
+    "id": "w0"
+  },
+  {
+    "text": "businesses",
+    "start": 0.17,
+    "end": 0.69,
+    "id": "w1"
+  },
+  {
+    "text": "above",
+    "start": 0.75,
+    "end": 1.04,
+    "id": "w2"
+  },
+  {
+    "text": "you",
+    "start": 1.04,
+    "end": 1.18,
+    "id": "w3"
+  },
+  {
+    "text": "aren't",
+    "start": 1.26,
+    "end": 1.55,
+    "id": "w4"
+  },
+  {
+    "text": "better,",
+    "start": 1.55,
+    "end": 2.03,
+    "id": "w5"
+  },
+  {
+    "text": "they're",
+    "start": 2.03,
+    "end": 2.41,
+    "id": "w6"
+  },
+  {
+    "text": "just",
+    "start": 2.41,
+    "end": 2.63,
+    "id": "w7"
+  },
+  {
+    "text": "easier",
+    "start": 2.63,
+    "end": 2.96,
+    "id": "w8"
+  },
+  {
+    "text": "to",
+    "start": 2.96,
+    "end": 3.07,
+    "id": "w9"
+  },
+  {
+    "text": "find.",
+    "start": 3.07,
+    "end": 3.34,
+    "id": "w10"
+  }
+]

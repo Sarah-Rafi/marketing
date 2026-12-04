@@ -1,0 +1,26 @@
+# Photo credits (all CC0 / public domain, via Openverse)
+
+- house.jpg: "Suburban housing, real estate" by None (CC0), https://www.rawpixel.com/image/6023013/photo-image-public-domain-house-free
+- cottage.jpg: "Mammoth Hot Springs Hotel, front of cabin (1)" by YellowstoneNPS (PDM), https://www.flickr.com/photos/80223459@N05/9396302514
+- kitchen.jpg: "Kitchen Interior design" by None (CC0), https://www.rawpixel.com/image/6043001/photo-image-public-domain-house-kitchen
+- living.jpg: "Free living room interior design" by None (CC0), https://www.rawpixel.com/image/5917348/image-frame-light-public-domain
+- cabin.jpg: "Vintage unique modern car" by Markus Spiske (CC0), https://www.rawpixel.com/image/600049/steering-wheel
+- charge.jpg: "Electric Car Charging Station" by Open Grid Scheduler / Grid Engine (CC0), https://www.flickr.com/photos/29155878@N03/28116443138
+- avocado.jpg: "Avocado: Anthracnose" by Plant pests and diseases (CC0), https://www.flickr.com/photos/62295966@N07/13976016288
+- strawberries.jpg: "strawberries" by Fried Dough (PDM), https://www.flickr.com/photos/42787780@N04/7130593189
+- tomatoes.jpg: "Tomatoes" by Open Grid Scheduler / Grid Engine (CC0), https://www.flickr.com/photos/29155878@N03/18248192205
+- lemons.jpg: "Lemons" by Thad Zajdowicz (CC0), https://www.flickr.com/photos/40632439@N00/24579753002
+- bread.jpg: "Sourdough bread topped with 'Everything but the Bagel' sesame seasoning" by Nutrition, Food Safety & Health (CC0), https://www.flickr.com/photos/93936679@N05/51329072609
+- headphones.jpg: "Headphones (with bokeh background)" by Michael Burridge (CC0), https://wordpress.org/photos/photo/55861f0042/
+- notebook.jpg: "Notebook Desk" by Artsy Crafty (CC0), https://stocksnap.io/photo/notebook-desk-GRGCZJ7CNE
+- bag.jpg: "Leather Bag" by Pawel Kadysz (CC0), https://stocksnap.io/photo/leather-bag-TWZY88E7YH
+- dumbbells.jpg: "Fitness Weights" by Kristin Hardwick (CC0), https://stocksnap.io/photo/fitness-weights-FVUO0YIMKH
+- kettlebell.jpg: "Closeup gym kettlebell gym floor" by None (CC0), https://www.rawpixel.com/image/6016552/photo-image-public-domain-free-sport
+- dog.jpg: "Free golden retriever dog image" by None (CC0), https://www.rawpixel.com/image/5925560/photo-image-background-white-public-domain
+- puppy.jpg: "Cute white puppy" by Wallboat (CC0), https://www.flickr.com/photos/151415985@N06/23503731148
+- cat.jpg: "Cat portrait by iezalel williams IMG_2980-004 - Canon EOS 700D" by iezalel7williams (CC0), https://www.flickr.com/photos/181765699@N08/48051761348
+- stetho.jpg: "Stethoscope Medical" by Negative Space (CC0), https://stocksnap.io/photo/stethoscope-medical-RAW1RLRTM7
+- code.jpg: "“The Photographer's Playbook” desk next" by None (CC0), https://www.rawpixel.com/image/3293614/free-photo-image-book-box-cc0
+- journal.jpg: "Research" by neil conway (PDM), https://www.flickr.com/photos/30934989@N06/5625707813
+- wrench.jpg: "Plumbing bathroom" by None (CC0), https://www.rawpixel.com/image/5904346/photo-image-public-domain-kitchen-free
+- ship.jpg: "Rio Madeira Container ship." by Bernard Spragg (PDM), https://www.flickr.com/photos/88123769@N02/50543577432

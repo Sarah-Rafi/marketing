@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #0a0b0d;
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 70% 30% at 50% 100%, rgba(60, 148, 221, 0.16) 0%, transparent 70%),
+          #0a0b0d;
+        font-family: "Inter", sans-serif;
+        color: #f2f4f7;
+      }
+
+      /* ---------- Incoming call (rebuilt from the reference, 720p coords x1.5) ---------- */
+      #call {
+        position: absolute;
+        inset: 0;
+      }
+      #caller {
+        position: absolute;
+        top: 300px;
+        left: 0;
+        right: 0;
+        text-align: center;
+      }
+      #avatar {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        margin: 0 auto 30px;
+        background: #06162b;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+      }
+      #avatar img {
+        width: 92px;
+      }
+      #name-wrap {
+        position: relative;
+        height: 96px;
+      }
+      .name {
+        position: absolute;
+        left: 0;
+        right: 0;
+        font-weight: 800;
+        font-size: 72px;
+        line-height: 96px;
+      }
+      #name-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+      }
+      #name-brand img {
+        width: 440px;
+      }
+      #status-wrap {
+        position: relative;
+        height: 70px;
+        margin-top: 8px;
+      }
+      .status {
+        position: absolute;
+        left: 0;
+        right: 0;
+        font-weight: 500;
+        font-size: 50px;
+        line-height: 70px;
+        color: #c3cad8;
+      }
+      #timer {
+        font-variant-numeric: tabular-nums;
+        opacity: 0;
+      }
+      #actions {
+        position: absolute;
+        top: 1095px;
+        left: 0;
+        right: 0;
+      }
+      .action {
+        position: absolute;
+        width: 260px;
+        text-align: center;
+        font-weight: 500;
+        font-size: 33px;
+        color: #f2f4f7;
+      }
+      .action svg {
+        display: block;
+        width: 54px;
+        height: 54px;
+        margin: 0 auto 14px;
+      }
+      #remind {
+        left: 170px;
+      }
+      #message {
+        left: 650px;
+      }
+      #slider {
+        position: absolute;
+        left: 195px;
+        top: 1368px;
+        width: 690px;
+        height: 234px;
+        border-radius: 117px;
+        background: rgba(242, 244, 247, 0.1);
+        border: 2px solid rgba(60, 148, 221, 0.25);
+      }
+      #slide-text {
+        position: absolute;
+        left: 260px;
+        right: 50px;
+        top: 0;
+        line-height: 230px;
+        font-size: 50px;
+        font-weight: 400;
+        /* iOS-style light sweep across the hint text */
+        background: linear-gradient(90deg, #5d6472 0%, #5d6472 35%, #ffffff 50%, #5d6472 65%, #5d6472 100%);
+        background-size: 300% 100%;
+        background-position: 100% 0;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      #thumb {
+        position: absolute;
+        left: 9px;
+        top: 9px;
+        width: 212px;
+        height: 212px;
+        border-radius: 50%;
+        background: #f2f4f7;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 40px rgba(60, 148, 221, 0.35);
+      }
+      #thumb svg {
+        width: 92px;
+        height: 92px;
+      }
+
+      /* ---------- End card: flat logo navy, real logo artwork, no glows ---------- */
+      #end {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: linear-gradient(180deg, #0b2547 0%, #06162b 55%, #040d1c 100%);
+      }
+      #ec-mark {
+        width: 300px;
+        opacity: 0;
+      }
+      #ec-word {
+        width: 640px;
+        margin-top: 56px;
+        clip-path: inset(0 100% 0 0);
+      }
+      #ec-rule {
+        width: 80px;
+        height: 3px;
+        margin-top: 48px;
+        background: linear-gradient(90deg, #3c94dd, #0a6fce);
+        transform: scaleX(0);
+      }
+      #ec-tag {
+        margin-top: 34px;
+        font-weight: 600;
+        font-size: 28px;
+        letter-spacing: 0.3em;
+        color: #afc3da;
+        opacity: 0;
+      }
+      #ec-url {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        width: 560px;
+        height: 96px;
+        margin-top: 110px;
+        justify-content: center;
+        font-weight: 500;
+        font-size: 42px;
+        color: #ffffff;
+        opacity: 0;
+      }
+      #ec-url svg {
+        width: 26px;
+        height: 30px;
+      }
+      #ec-caret {
+        width: 3px;
+        height: 46px;
+        margin-left: -14px;
+        background: #3c94dd;
+      }
+      #ec-mail {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 26px;
+        font-weight: 500;
+        font-size: 38px;
+        color: #d5e2f1;
+        opacity: 0;
+      }
+      #ec-mail svg {
+        width: 38px;
+        height: 28px;
+      }
+      #ec-cta {
+        width: 560px;
+        margin-top: 56px;
+        padding: 30px 0;
+        border-radius: 14px;
+        background: #0a6fce;
+        font-weight: 700;
+        font-size: 34px;
+        letter-spacing: 0.14em;
+        color: #ffffff;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Timing copied from the reference: ringing 0–6.17, slide 6.17–6.67, connected 6.67–8.4, logo at 8.83.
+         The end card is held longer than the reference so the website and email can be read. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.5" data-width="1080" data-height="1920">
+      <div id="call" class="clip" data-start="0" data-duration="8.83" data-track-index="1">
+        <div id="caller">
+          <div id="avatar"><img src="assets/images/tectsoft-mark.png" alt="TECTSOFT logo mark" /></div>
+          <div id="name-wrap">
+            <div id="name-hook" class="name">Your Brand’s Growth</div>
+            <!-- Spelling is fixed: T-E-C-T-S-O-F-T. -->
+            <div id="name-brand" class="name"><img src="assets/images/tectsoft-wordmark.png" alt="TECTSOFT" /></div>
+          </div>
+          <div id="status-wrap">
+            <div id="calling" class="status">Calling…</div>
+            <div id="timer" class="status">00:01</div>
+          </div>
+        </div>
+        <div id="actions">
+          <div id="remind" class="action">
+            <svg viewBox="0 0 54 54"><circle cx="27" cy="30" r="19" fill="#f2f4f7" /><path d="M27 19 V31 H35" fill="none" stroke="#0a0b0d" stroke-width="4" stroke-linecap="round" /><path d="M6 13 L14 6 M48 13 L40 6" stroke="#f2f4f7" stroke-width="5" stroke-linecap="round" /></svg>
+            Remind Me
+          </div>
+          <div id="message" class="action">
+            <svg viewBox="0 0 54 54"><ellipse cx="28" cy="24" rx="23" ry="18" fill="#f2f4f7" /><path d="M10 34 L5 48 L22 39 Z" fill="#f2f4f7" /></svg>
+            Message
+          </div>
+        </div>
+        <div id="slider">
+          <div id="slide-text">slide to answer</div>
+          <div id="thumb">
+            <svg viewBox="0 0 24 24"><path fill="#3c94dd" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" /></svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="end" class="clip" data-start="8.83" data-duration="4.67" data-track-index="2">
+        <!-- Logo artwork cut from the brand logo file (Logo (14).png); spelling is fixed: T-E-C-T-S-O-F-T. -->
+        <img id="ec-mark" src="assets/images/tectsoft-mark.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/images/tectsoft-wordmark.png" alt="TECTSOFT" />
+        <div id="ec-rule"></div>
+        <div id="ec-tag">YOUR VISION. OUR TECHNOLOGY.</div>
+        <div id="ec-url">
+          <svg viewBox="0 0 30 34"><rect x="2" y="14" width="26" height="18" rx="4" fill="rgba(255,255,255,0.6)" /><path d="M8 14 V10 a7 7 0 0 1 14 0 V14" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="4" /></svg>
+          <span id="ec-urltxt"></span><span id="ec-caret"></span>
+        </div>
+        <div id="ec-mail">
+          <svg viewBox="0 0 40 30"><rect x="2" y="2" width="36" height="26" rx="4" fill="none" stroke="#3c94dd" stroke-width="3" /><path d="M4 5 L20 17 L36 5" fill="none" stroke="#3c94dd" stroke-width="3" /></svg>
+          <span>hello@tectsoft.com</span>
+        </div>
+        <div id="ec-cta">TALK TO US TODAY</div>
+      </div>
+
+      <audio id="ref-audio" class="clip" src="assets/audio/reference.m4a" data-start="0" data-duration="10.03" data-track-index="3" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="assets/audio/sfx.wav" data-start="0" data-duration="13.5" data-track-index="4" data-volume="0.8"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Ringing: light sweeps across "slide to answer", caller line breathes like iOS "Calling…".
+      tl.fromTo("#slide-text", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.5, ease: "none", repeat: 3 }, 0.2);
+      tl.fromTo("#calling", { opacity: 1 }, { opacity: 0.55, duration: 0.75, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+
+      // Answer: thumb slides across, hint fades.
+      const SLIDE_AT = 6.17, ANSWER_AT = 6.67;
+      tl.to("#thumb", { x: 460, duration: ANSWER_AT - SLIDE_AT, ease: "power2.inOut" }, SLIDE_AT);
+      tl.to("#slide-text", { opacity: 0, duration: 0.25 }, SLIDE_AT);
+
+      // Connected: "Your Brand's Growth" becomes TECTSOFT, call timer starts.
+      tl.to(["#name-hook", "#calling"], { opacity: 0, duration: 0.15 }, ANSWER_AT - 0.05);
+      tl.fromTo("#name-brand", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, ANSWER_AT);
+      tl.fromTo("#avatar", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, ANSWER_AT);
+      tl.set("#timer", { opacity: 1 }, ANSWER_AT);
+      tl.set("#timer", { textContent: "00:02" }, 7.33);
+      tl.set("#timer", { textContent: "00:03" }, 8.33);
+      tl.to("#call", { opacity: 0, duration: 0.4, ease: "power1.in" }, 8.4);
+
+      // End card. Key times must match END_AT / TYPE_AT / GAPS in scripts/sfx.py.
+      const END_AT = 8.83, TYPE_AT = END_AT + 1.0, URL_TEXT = "tectsoft.com";
+      const GAPS = [0.09, 0.07, 0.1, 0.08, 0.11, 0.07, 0.09, 0.13, 0.08, 0.07, 0.1, 0.08];
+      tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, END_AT - 0.2);
+      tl.fromTo("#ec-mark", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, END_AT);
+      tl.fromTo("#ec-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power3.inOut" }, END_AT + 0.25);
+      tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, END_AT + 0.75);
+      tl.fromTo("#ec-tag", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, END_AT + 0.85);
+      tl.fromTo("#ec-url", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, TYPE_AT - 0.3);
+      const urlEl = document.querySelector("#ec-urltxt");
+      const keyAt = GAPS.map((_, i) => TYPE_AT + GAPS.slice(0, i).reduce((a, b) => a + b, 0));
+      const clock = { t: 0 };
+      const typeRender = () => (urlEl.textContent = URL_TEXT.slice(0, keyAt.filter((k) => clock.t >= k).length));
+      tl.fromTo(clock, { t: 0 }, { t: 13.5, duration: 13.5, ease: "none", onUpdate: typeRender }, 0);
+      typeRender();
+      tl.fromTo("#ec-caret", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "steps(1)", yoyo: true, repeat: 7 }, TYPE_AT - 0.3);
+      tl.fromTo("#ec-mail", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, END_AT + 2.2);
+      tl.fromTo("#ec-cta", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, END_AT + 2.45);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #fff;
+      }
+      /* Purple-on-white theme: white ground, lavender + violet accents, plum ink. Logo keeps its own blue. */
+      #root {
+        --white: #ffffff;
+        --lilac: #f1ebff;
+        --lav: #c9b6ff;
+        --violet: #5b34d6;
+        --plum: #2a1752;
+        --ink: #1b1233;
+        --muted: #6c6385;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        font-family: "Montserrat", sans-serif;
+        color: var(--ink);
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .bg-white {
+        background: var(--white);
+      }
+      .bg-lilac {
+        background: var(--lilac);
+      }
+      .bg-plum {
+        background: var(--plum);
+        color: #fff;
+      }
+      .bg-violet {
+        background: var(--violet);
+        color: #fff;
+      }
+
+      /* ---------- intro: what do / we build? ---------- */
+      #q-bg {
+        position: absolute;
+        inset: 0;
+        background: var(--plum);
+        opacity: 0;
+      }
+      #q {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 760px;
+        text-align: center;
+        font-weight: 900;
+        font-size: 136px;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+      }
+      #q .w {
+        display: inline-block;
+      }
+      #q-build {
+        color: var(--violet);
+      }
+
+      /* ---------- service cards: icon, WE BUILD, highlighted word ---------- */
+      .card .in {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 660px;
+        text-align: center;
+      }
+      .ico {
+        display: block;
+        margin: 0 auto 46px;
+        width: 190px;
+        height: 190px;
+        color: var(--violet);
+      }
+      .ico * {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+      }
+      .bg-plum .ico,
+      .bg-violet .ico {
+        color: var(--lav);
+      }
+      .bg-violet .ico {
+        color: #fff;
+      }
+      .wb {
+        font-weight: 900;
+        font-size: 80px;
+        letter-spacing: 0.04em;
+        line-height: 1;
+      }
+      .hl {
+        position: relative;
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 32px 18px;
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 82px;
+        line-height: 1;
+        color: #fff;
+      }
+      .hl s {
+        position: absolute;
+        inset: 0;
+        background: var(--violet);
+        border-radius: 10px;
+        transform-origin: 0% 50%;
+        z-index: 0;
+        text-decoration: none;
+      }
+      .hl b {
+        position: relative;
+        z-index: 1;
+        font-weight: 700;
+        display: inline-block;
+      }
+      .bg-plum .hl,
+      .bg-violet .hl {
+        color: var(--plum);
+      }
+      .bg-plum .hl s,
+      .bg-violet .hl s {
+        background: var(--lav);
+      }
+      .bg-violet .hl s {
+        background: #fff;
+      }
+      .ct {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 420px;
+        text-align: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        letter-spacing: 0.2em;
+        color: var(--violet);
+        opacity: 0.7;
+      }
+      .bg-plum .ct,
+      .bg-violet .ct {
+        color: #fff;
+      }
+
+      /* ---------- others pitch it / we ship it / this is ---------- */
+      .big {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 760px;
+        text-align: center;
+        font-weight: 900;
+        font-size: 128px;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+      }
+      .big .w {
+        display: block;
+      }
+      #o-txt {
+        color: #a59cbd;
+      }
+      #o-strike {
+        position: absolute;
+        left: 270px;
+        top: 940px;
+        width: 540px;
+        height: 14px;
+        border-radius: 7px;
+        background: var(--violet);
+        transform-origin: 0% 50%;
+      }
+      #ship-txt .w2 {
+        color: var(--lav);
+      }
+      #this {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 920px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 58px;
+        letter-spacing: 0.3em;
+        color: var(--ink);
+      }
+
+      /* ---------- end card ---------- */
+      #ec-mark {
+        position: absolute;
+        left: 450px;
+        top: 400px;
+        width: 180px;
+      }
+      #ec-word {
+        position: absolute;
+        left: 210px;
+        top: 650px;
+        width: 660px;
+      }
+      #ec-rule {
+        position: absolute;
+        left: 480px;
+        top: 790px;
+        width: 120px;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--violet);
+      }
+      #ec-tag {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 826px;
+        text-align: center;
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: 0.16em;
+        color: var(--muted);
+      }
+      #ec-url {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 950px;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 70px;
+        color: var(--ink);
+      }
+      #ec-url {
+        width: 432px; /* full "tectsoft.com" + caret, so typing grows rightward from a fixed, centred start */
+        margin: 0 auto;
+        text-align: left;
+        white-space: nowrap;
+      }
+      #ec-caret {
+        display: inline-block;
+        width: 6px;
+        height: 64px;
+        margin-left: 6px;
+        vertical-align: -8px;
+        background: var(--violet);
+      }
+      #ec-mail {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 1065px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 38px;
+        color: var(--muted);
+      }
+      #ec-mail svg {
+        width: 40px;
+        height: 40px;
+        vertical-align: -9px;
+        margin-right: 14px;
+        fill: none;
+        stroke: var(--violet);
+        stroke-width: 2.4;
+        stroke-linejoin: round;
+      }
+      #ec-cta {
+        position: absolute;
+        left: 290px;
+        top: 1170px;
+        width: 500px;
+        height: 104px;
+        border-radius: 14px;
+        background: var(--violet);
+        color: #fff;
+        font-weight: 800;
+        font-size: 34px;
+        letter-spacing: 0.12em;
+        line-height: 104px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <!-- 1. What do we build? (word by word on the beat; flips to plum on beat 4) -->
+      <div id="s-q" class="layer bg-white clip" data-start="0" data-duration="1.5" data-track-index="1">
+        <div id="q-bg"></div>
+        <div id="q">
+          <span class="w" id="q-l1">WHAT DO</span><br />
+          <span class="w" id="q-l2">WE <span id="q-build">BUILD?</span></span>
+        </div>
+      </div>
+
+      <!-- 2. WE BUILD + one service per half bar (cards start at FIRST, every STEP; scripts/score.py reads these) -->
+      <div id="c1" class="layer card bg-white clip" data-start="1.5" data-duration="0.75" data-track-index="2">
+        <div class="in">
+          <svg class="ico" viewBox="0 0 120 120"><rect x="12" y="22" width="96" height="76" rx="9" pathLength="1" /><line x1="12" y1="42" x2="108" y2="42" pathLength="1" /><line x1="24" y1="32" x2="44" y2="32" pathLength="1" /><line x1="30" y1="62" x2="72" y2="62" pathLength="1" /><line x1="30" y1="78" x2="58" y2="78" pathLength="1" /></svg>
+          <div class="wb">WE BUILD</div>
+          <div class="hl"><s></s><b>Web Apps</b></div>
+        </div>
+        <div class="ct">01 / 09</div>
+      </div>
+      <div id="c2" class="layer card bg-lilac clip" data-start="2.25" data-duration="0.75" data-track-index="2">
+        <div class="in">
+          <svg class="ico" viewBox="0 0 120 120"><rect x="36" y="8" width="48" height="104" rx="11" pathLength="1" /><line x1="53" y1="98" x2="67" y2="98" pathLength="1" /><line x1="50" y1="20" x2="70" y2="20" pathLength="1" /></svg>
+          <div class="wb">WE BUILD</div>
+          <div class="hl"><s></s><b>Mobile Apps</b></div>
+        </div>
+        <div class="ct">02 / 09</div>
+      </div>
+      <div id="c3" class="layer card bg-white clip" data-start="3" data-duration="0.75" data-track-index="2">
+        <div class="in">
+          <svg class="ico" viewBox="0 0 120 120"><path d="M54 16 L62 48 L94 56 L62 64 L54 96 L46 64 L14 56 L46 48 Z" pathLength="1" /><path d="M92 10 L95 21 L106 24 L95 27 L92 38 L89 27 L78 24 L89 21 Z" pathLength="1" /></svg>
+          <div class="wb">WE BUILD</div>
+          <div class="hl"><s></s><b>AI Agents</b></div>
+        </div>
+        <div class="ct">03 / 09</div>
+      </div>
+      <div id="c4" class="layer card bg-plum clip" data-start="3.75" data-duration="0.75" data-track-index="2">
+        <div class="in">
+          <svg class="ico" viewBox="0 0 120 120"><circle cx="22" cy="60" r="12" pathLength="1" /><rect x="48" y="46" width="28" height="28" rx="6" pathLength="1" /><circle cx="100" cy="28" r="11" pathLength="1" /><circle cx="100" cy="92" r="11" pathLength="1" /><path d="M34 60 H48 M76 60 H84 V28 H89 M84 60 V92 H89" pathLength="1" /></svg>
+          <div class="wb">WE BUILD</div>
+          <div class="hl"><s></s><b>Automations</b></div>
+        </div>
+        <div class="ct">04 / 09</div>
+      </div>
+      <div id="c5" class="layer card bg-white clip" data-start="4.5" data-duration="0.75" data-track-index="2">
+        <div class="in">
+          <svg class="ico" viewBox="0 0 120 120"><path d="M60 18 L104 40 L60 62 L16 40 Z" pathLength="1" /><path d="M16 60 L60 82 L104 60" pathLength="1" /><path d="M16 80 L60 102 L104 80" pathLength="1" /></svg>
+          <div class="wb">WE BUILD</div>
+          <div class="hl"><s></s><b>SaaS Products</b></div>
+        </div>
+        <div class="ct">05 / 09</div>
+      </div>
+      <div id="c6" class="layer card bg-lilac clip" data-start="5.25" data-duration="0.75" data-track-index="2">
+        <div class="in">
+          <svg class="ico" viewBox="0 0 120 120"><path d="M14 104 H106" pathLength="1" /><path d="M28 92 V72" pathLength="1" /><path d="M50 92 V50" pathLength="1" /><path d="M72 92 V62" pathLength="1" /><path d="M94 92 V24" pathLength="1" /></svg>
+          <div class="wb">WE BUILD</div>
+          <div class="hl"><s></s><b>Dashboards</b></div>
+        </div>
+        <div class="ct">06 / 09</div>
+      </div>
+      <div id="c7" class="layer card bg-white clip" data-start="6" data-duration="0.75" data-track-index="2">
+        <div class="in">
+          <svg class="ico" viewBox="0 0 120 120"><path d="M34 90 H88 A20 20 0 0 0 88 50 A28 28 0 0 0 34 52 A19 19 0 0 0 34 90 Z" pathLength="1" /><path d="M60 82 V62 M50 70 L60 60 L70 70" pathLength="1" /></svg>
+          <div class="wb">WE BUILD</div>
+          <div class="hl"><s></s><b>Cloud &amp; DevOps</b></div>
+        </div>
+        <div class="ct">07 / 09</div>
+      </div>
+      <div id="c8" class="layer card bg-plum clip" data-start="6.75" data-duration="0.75" data-track-index="2">
+        <div class="in">
+          <svg class="ico" viewBox="0 0 120 120"><path d="M22 40 H98 L91 106 H29 Z" pathLength="1" /><path d="M44 52 V32 A16 16 0 0 1 76 32 V52" pathLength="1" /></svg>
+          <div class="wb">WE BUILD</div>
+          <div class="hl"><s></s><b>E-commerce</b></div>
+        </div>
+        <div class="ct">08 / 09</div>
+      </div>
+      <div id="c9" class="layer card bg-white clip" data-start="7.5" data-duration="0.75" data-track-index="2">
+        <div class="in">
+          <svg class="ico" viewBox="0 0 120 120"><path d="M40 34 L14 60 L40 86" pathLength="1" /><path d="M80 34 L106 60 L80 86" pathLength="1" /><path d="M68 24 L52 96" pathLength="1" /></svg>
+          <div class="wb">WE BUILD</div>
+          <div class="hl"><s></s><b>Custom Software</b></div>
+        </div>
+        <div class="ct">09 / 09</div>
+      </div>
+
+      <!-- 3. Others pitch it. -->
+      <div id="s-others" class="layer bg-white clip" data-start="8.25" data-duration="0.75" data-track-index="3">
+        <div id="o-txt" class="big"><span class="w">OTHERS</span><span class="w">PITCH IT.</span></div>
+        <div id="o-strike"></div>
+      </div>
+      <!-- 4. We ship it. -->
+      <div id="s-ship" class="layer bg-violet clip" data-start="9" data-duration="0.75" data-track-index="3">
+        <div id="ship-txt" class="big"><span class="w w1">WE</span><span class="w w2">SHIP IT.</span></div>
+      </div>
+      <!-- 5. This is -->
+      <div id="s-this" class="layer bg-white clip" data-start="9.75" data-duration="0.75" data-track-index="3">
+        <div id="this">THIS IS</div>
+      </div>
+
+      <!-- 6. End card -->
+      <div id="s-end" class="layer bg-white clip" data-start="10.5" data-duration="4.5" data-track-index="4">
+        <img id="ec-mark" src="assets/images/tectsoft-mark-light.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+        <div id="ec-rule"></div>
+        <div id="ec-tag">YOUR VISION. OUR TECHNOLOGY.</div>
+        <div id="ec-url">tectsoft.com<i id="ec-caret"></i></div>
+        <div id="ec-mail">
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M3 6.5 L12 13 L21 6.5" /></svg>hello@tectsoft.com
+        </div>
+        <div id="ec-cta">TALK TO US TODAY</div>
+      </div>
+
+      <audio id="music" class="clip" src="assets/music/score.wav" data-start="0" data-duration="15" data-track-index="8" data-volume="0.85"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx/sfx.wav" data-start="0" data-duration="15" data-track-index="9" data-volume="0.5"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // Cues in seconds, 160 bpm (BEAT 0.375): must match scripts/score.py.
+      const BEAT = 0.375;
+      const FIRST = 1.5, STEP = 0.75, OTHERS = 8.25, SHIP = 9, THIS = 9.75, END = 10.5;
+      const ease = "power3.out";
+
+      // 1. question, one word per beat; plum flip on beat 4
+      // line 1 is on screen from frame 0 (thumbnail); line 2 lands on beat 3
+      tl.fromTo("#q-l1", { scale: 1.12 }, { scale: 1, duration: 0.3, ease }, 0);
+      tl.fromTo("#q-l2", { opacity: 0, y: 40, scale: 1.15 }, { opacity: 1, y: 0, scale: 1, duration: 0.2, ease }, 2 * BEAT);
+      tl.set("#q-bg", { opacity: 1 }, 3 * BEAT);
+      tl.set("#q", { color: "#ffffff" }, 3 * BEAT);
+      tl.set("#q-build", { color: "#c9b6ff" }, 3 * BEAT);
+      tl.fromTo("#q", { scale: 1 }, { scale: 1.08, duration: BEAT, ease: "power2.in" }, 3 * BEAT);
+
+      // 2. service cards: icon draws, WE BUILD drops, highlight swipes, word lands
+      gsap.utils.toArray(".card").forEach((card, i) => {
+        const t = FIRST + i * STEP;
+        tl.fromTo(card.querySelectorAll(".ico *"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.32, ease: "power2.out", stagger: 0.03 }, t);
+        tl.fromTo(card.querySelector(".ico"), { scale: 0.7, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2)" }, t);
+        tl.fromTo(card.querySelector(".wb"), { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.16, ease }, t);
+        tl.fromTo(card.querySelector(".hl s"), { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power3.inOut" }, t + 0.05);
+        tl.fromTo(card.querySelector(".hl b"), { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.18, ease }, t + 0.13);
+        tl.fromTo(card.querySelector(".hl"), { rotation: 0 }, { rotation: i % 2 ? 2 : -2, duration: 0.6, ease: "power2.out" }, t + 0.1);
+        tl.fromTo(card.querySelector(".in"), { scale: 1 }, { scale: 1.05, duration: STEP, ease: "none" }, t);
+      });
+
+      // 3. others pitch it (struck through), 4. we ship it (punch), 5. this is
+      tl.fromTo("#o-txt .w", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.18, ease, stagger: 0.12 }, OTHERS);
+      tl.fromTo("#o-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power3.inOut" }, OTHERS + 0.42);
+      tl.fromTo("#ship-txt", { scale: 1.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power4.out" }, SHIP);
+      tl.fromTo("#ship-txt", { y: 0 }, { y: -10, duration: 0.5, ease: "none" }, SHIP + 0.22);
+      tl.fromTo("#this", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.4, ease }, THIS + 0.05);
+
+      // 6. end card
+      tl.fromTo("#ec-mark", { opacity: 0, y: 140, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power4.out" }, END);
+      tl.fromTo("#ec-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, END + 0.25);
+      tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease }, END + 0.75);
+      tl.fromTo("#ec-tag", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease }, END + 0.85);
+      const url = document.getElementById("ec-url");
+      const TYPE_AT = END + 1.35;
+      const letters = "tectsoft.com".split("");
+      url.firstChild.remove(); // replace the plain text node with per-letter spans, caret stays last
+      letters.forEach((c, i) => {
+        const s = document.createElement("span");
+        s.textContent = c;
+        url.insertBefore(s, document.getElementById("ec-caret"));
+        tl.set(s, { display: "none" }, 0);
+        tl.set(s, { display: "inline" }, TYPE_AT + i * 0.065);
+      });
+      // caret: solid while typing, then blinks (0.4 s on / off) until the end
+      tl.set("#ec-caret", { opacity: 0 }, 0);
+      tl.set("#ec-caret", { opacity: 1 }, TYPE_AT);
+      for (let k = 0; k < 8; k++) tl.set("#ec-caret", { opacity: k % 2 ? 1 : 0 }, TYPE_AT + letters.length * 0.065 + 0.3 + k * 0.4);
+      tl.fromTo("#ec-mail", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease }, END + 1.95);
+      tl.fromTo("#ec-cta", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease }, END + 2.15);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

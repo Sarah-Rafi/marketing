@@ -42,3 +42,13 @@
 - "But you keep getting stuck." is followed by "And the problems keep coming your way." over one card listing five illustrated problems, lit in turn and all kept on screen. Nobody explains the problems one by one any more.
 - Cut: the week grid and the two problem voice lines. The scene is in versions/72s/week.html.
 - `check`: 0 errors and 2 glance warnings. Rendered at 65.4 s, −14.2 LUFS, peak −1.0 dBFS. Nobody has listened to the new line yet.
+
+## Round 6: daylight pastel and upbeat music (65.4 s), 2026-11-26
+- Feedback: too dark; use bright, pastel colours suited to a mental-health audience; music should not sound sad, and no sad scenes.
+- Palette research: sources agree on soft blues and greens for calm, lavender and warm neutrals as support, and avoiding red and high saturation. The evidence is mostly design practice, not clinical trials.
+- Hook, office, dawn, city and end card moved from night teal to a pastel daytime sky. Buildings are sky, mint, lavender and peach. Text is slate blue.
+- "But you keep getting stuck": the barriers are lavender and white instead of orange-and-black hazard tape, and the windows no longer go dark.
+- The office is daytime, with a window onto a bright day. The dawn scene starts in daylight (no night overlay or moon).
+- Captions are a white box with slate text.
+- Music: the synthesised calm score is replaced by a feel-good pop track from the HeyGen catalog (e736cc00, 120 bpm), ducked under the voice. The sound effects are unchanged.
+- `check`: 0 errors, 26/26 text checks pass WCAG AA, and the same 2 glance warnings as before. Music loudness was measured (−21.6 LUFS bed, close to the old bed's −22.7), but nobody has listened to it yet. Not rendered yet.

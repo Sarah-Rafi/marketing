@@ -6,12 +6,12 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {
-        --night: #142225;
-        --teal: #1e3236;
-        --ink: #e8eee9;
+        --night: #EEF6FB;
+        --teal: #2E4A5E;
+        --ink: #2E4A5E;
         --apricot: #f2a97e;
         --sage: #8fb09a;
-        --sand: #efe4d4;
+        --sand: #EAF3F8;
       }
       * {
         margin: 0;
@@ -37,7 +37,7 @@
         inset: 0;
         z-index: 40;
         pointer-events: none;
-        background: radial-gradient(ellipse 80% 75% at 50% 48%, transparent 62%, rgba(0, 0, 0, 0.32) 100%);
+        background: radial-gradient(ellipse 80% 75% at 50% 48%, transparent 62%, rgba(46, 74, 94, 0.08) 100%);
       }
       #fx-grain {
         position: absolute;
@@ -85,8 +85,8 @@
       <audio id="vo-v9" src="assets/voice2/v9.wav" data-start="45" data-duration="4.37" data-track-index="10" data-volume="1.5"></audio>
       <audio id="vo-v10" src="assets/voice2/v10.wav" data-start="50.3" data-duration="5.40" data-track-index="10" data-volume="1.5"></audio>
       <audio id="vo-v11" src="assets/voice2/v11.wav" data-start="56" data-duration="2.75" data-track-index="10" data-volume="1.5"></audio>
-      <!-- Original score + effects, synthesised by scripts/score.py -->
-      <audio id="music" src="assets/music/score.wav" data-start="0" data-duration="65.4" data-volume="1" data-track-index="11"></audio>
+      <!-- Music bed (HeyGen catalog e736cc00, ducked under the voice) + synthesised effects: scripts/score.py -->
+      <audio id="music" src="assets/music/score.wav" data-start="0" data-duration="65.4" data-volume="0.85" data-track-index="11"></audio>
       <audio id="sfx" src="assets/sfx/sfx.wav" data-start="0" data-duration="65.4" data-volume="0.7" data-track-index="12"></audio>
     </div>
     <script>

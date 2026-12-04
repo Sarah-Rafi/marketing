@@ -5,8 +5,11 @@ GOAL:    Psychiatrists, psychologists, therapists, counsellors and clinics see t
          replacing the person at the centre. TECTSOFT builds it. Structure: call-out → stuck → one problems list → TECTSOFT is here to help →
          solution → benefits → TECTSOFT.
 OUTPUT:  HyperFrames, 1920 x 1080, 30 fps, MP4. 65.4 s. Earlier cuts: versions/72s/, versions/87s/ (psychiatrist), versions/76s/.
-VOICE:   One narrator, Kokoro `bf_emma`, assets/voice2/. Script: scripts/narration.tsv. Score: original, calm, 76 bpm from 21 s.
-LOOK:    Night teal (between sessions) → dawn apricot (the app); sage, sand. Faceless paper-cut people. Nunito 900 titles.
+VOICE:   One narrator, Kokoro `bf_emma`, assets/voice2/. Script: scripts/narration.tsv. Music: HeyGen catalog track e736cc00, feel-good light pop, 120 bpm, ducked under the voice (scripts/score.py).
+LOOK:    Daylight pastel throughout, no night scenes. Sky #CFE6F6→#F4F9FC, ground #EEF6FB/#EAF3F8, buildings sky #BFDCEF,
+         mint #CDE8D8, lavender #D8D2F0, peach #F5D9C8, lit windows/sun butter #FBE3A1. Text slate #2E4A5E, secondary #4A6378,
+         accent calm blue #3F7CAC. Sage #8fb09a, lavender #b9a9d6, peach #f2a97e kept for UI. No near-black, no red, no alarm stripes.
+         Faceless paper-cut people. Nunito 900 titles.
 
 SHOTS:
 1. 0–8.4 Hook: night skyline. "PSYCHIATRIST? THERAPIST? CLINIC OWNER?" from frame 0, each role lights as named →

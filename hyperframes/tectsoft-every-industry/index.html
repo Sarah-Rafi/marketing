@@ -1,0 +1,2620 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[{"id":"tagline","type":"string","label":"Tagline","default":"YOUR VISION. OUR TECHNOLOGY."},{"id":"email","type":"string","label":"Email","default":"hello@tectsoft.com"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #f2eee8;
+      }
+      #root {
+        /* Corporate neutral: warm white, ink, taupe hairlines. Brand blue only for TECTSOFT itself. */
+        --ink: #1c1b19;
+        --ink-2: #5f584f;
+        --taupe: #8a7d6e;
+        --hair: rgba(28, 27, 25, 0.14);
+        --blue: #0a6fce;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background: #f2eee8;
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .scene img {
+        display: block;
+        object-fit: cover;
+      }
+
+      /* ---------- Shared chrome: brand bug + industry header ---------- */
+      #bug {
+        position: absolute;
+        z-index: 20;
+        left: 90px;
+        top: 86px;
+        width: 210px;
+      }
+      .hd {
+        position: absolute;
+        left: 90px;
+        right: 90px;
+        top: 180px;
+      }
+      .hd .no {
+        font: 700 28px "IBM Plex Mono", monospace;
+        letter-spacing: 0.12em;
+        color: var(--taupe);
+      }
+      .hd h2 {
+        margin-top: 14px;
+        font: 700 66px/1.05 "Inter", sans-serif;
+        letter-spacing: -0.025em;
+      }
+      .hd .kind {
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 2px solid var(--hair);
+        font: 500 30px "Inter", sans-serif;
+        color: var(--ink-2);
+      }
+      .dev {
+        position: absolute;
+      }
+      .shadow-lg {
+        box-shadow:
+          0 60px 120px rgba(48, 38, 26, 0.22),
+          0 18px 40px rgba(48, 38, 26, 0.12);
+      }
+
+      /* ---------- Device frames ---------- */
+      .macwin {
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+        outline: 1px solid rgba(0, 0, 0, 0.1);
+      }
+      .titlebar {
+        position: relative;
+        height: 46px;
+        background: #ecebea;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      }
+      .titlebar i {
+        position: absolute;
+        top: 16px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+      }
+      .titlebar i:nth-child(1) {
+        left: 18px;
+        background: #ec6a5e;
+      }
+      .titlebar i:nth-child(2) {
+        left: 40px;
+        background: #f4bf4f;
+      }
+      .titlebar i:nth-child(3) {
+        left: 62px;
+        background: #61c554;
+      }
+      .titlebar span {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 12px;
+        text-align: center;
+        font: 600 17px "Inter", sans-serif;
+        color: #6b6862;
+      }
+      .ipad {
+        background: #1d1d1f;
+        border-radius: 52px;
+        padding: 26px;
+      }
+      .ipad .scr {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 26px;
+        overflow: hidden;
+      }
+      .iphone {
+        background: #141416;
+        border-radius: 82px;
+        padding: 18px;
+      }
+      .iphone .scr,
+      .android .scr {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      .iphone .scr {
+        border-radius: 66px;
+      }
+      .island {
+        position: absolute;
+        left: calc(50% - 76px);
+        top: 20px;
+        width: 152px;
+        height: 44px;
+        border-radius: 22px;
+        background: #000;
+        z-index: 5;
+      }
+      .sbar {
+        position: relative;
+        height: 84px;
+        font: 600 24px "Inter", sans-serif;
+      }
+      .sbar b {
+        position: absolute;
+        left: 58px;
+        top: 30px;
+      }
+      .sbar i {
+        position: absolute;
+        right: 54px;
+        top: 34px;
+        width: 64px;
+        height: 18px;
+        border-radius: 5px;
+        border: 2.5px solid currentColor;
+        opacity: 0.85;
+      }
+      .sbar i::after {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 2px;
+        bottom: 2px;
+        width: 70%;
+        border-radius: 2px;
+        background: currentColor;
+      }
+      .android {
+        background: #2b2d30;
+        border-radius: 56px;
+        padding: 12px;
+      }
+      .android .scr {
+        border-radius: 46px;
+      }
+      .punch {
+        position: absolute;
+        left: calc(50% - 14px);
+        top: 22px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #000;
+        z-index: 5;
+      }
+      .chrome-tabs {
+        position: relative;
+        height: 50px;
+        background: #dfe1e5;
+      }
+      .chrome-tabs .tab {
+        position: absolute;
+        left: 92px;
+        bottom: 0;
+        width: 300px;
+        height: 40px;
+        border-radius: 12px 12px 0 0;
+        background: #fff;
+        font: 500 17px/40px "Inter", sans-serif;
+        color: #3c4043;
+        padding-left: 46px;
+      }
+      .chrome-tabs .tab::before {
+        content: "";
+        position: absolute;
+        left: 16px;
+        top: 11px;
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        background: var(--fav, #999);
+      }
+      .chrome-tabs .dots i {
+        position: absolute;
+        top: 19px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #c4c7cc;
+      }
+      .omni {
+        position: relative;
+        height: 52px;
+        background: #fff;
+        border-bottom: 1px solid #e3e3e3;
+      }
+      .omni span {
+        position: absolute;
+        left: 110px;
+        right: 60px;
+        top: 9px;
+        height: 34px;
+        border-radius: 17px;
+        background: #f1f3f4;
+        font: 400 18px/34px "Inter", sans-serif;
+        color: #202124;
+        padding-left: 44px;
+      }
+      .omni span::before {
+        content: "";
+        position: absolute;
+        left: 18px;
+        top: 11px;
+        width: 10px;
+        height: 12px;
+        border-radius: 2px;
+        background: #5f6368;
+      }
+      .omni i {
+        position: absolute;
+        top: 19px;
+        width: 14px;
+        height: 14px;
+        border: 2.5px solid #5f6368;
+        border-radius: 50%;
+      }
+      .safari-bar {
+        position: relative;
+        height: 64px;
+        background: #f6f5f3;
+        border-bottom: 1px solid #e2e0dc;
+      }
+      .safari-bar span {
+        position: absolute;
+        left: calc(50% - 210px);
+        width: 420px;
+        top: 14px;
+        height: 36px;
+        border-radius: 10px;
+        background: #e9e7e3;
+        text-align: center;
+        font: 500 18px/36px "Inter", sans-serif;
+        color: #3a3936;
+      }
+
+      /* ---------- Intro ---------- */
+      #intro .big {
+        position: absolute;
+        left: 90px;
+        right: 90px;
+        font: 700 112px/1.02 "Inter", sans-serif;
+        letter-spacing: -0.035em;
+      }
+      #intro .ln {
+        display: block;
+        overflow: hidden;
+      }
+      #intro .ln > span {
+        display: inline-block;
+      }
+      #in-rule {
+        position: absolute;
+        left: 90px;
+        top: 1130px;
+        width: 900px;
+        height: 2px;
+        background: var(--hair);
+        transform-origin: 0 50%;
+      }
+      #in-sub {
+        position: absolute;
+        left: 90px;
+        top: 1180px;
+        font: 500 40px "Inter", sans-serif;
+        color: var(--ink-2);
+      }
+      #in-sub b {
+        color: var(--blue);
+        font-weight: 700;
+      }
+
+      /* ---------- 01 SaaS: macOS analytics app ---------- */
+      #s1 .dev {
+        left: 60px;
+        top: 760px;
+        width: 960px;
+        height: 720px;
+      }
+      #s1 .app {
+        position: absolute;
+        top: 46px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        font-family: "Inter", sans-serif;
+      }
+      #s1 .side {
+        width: 210px;
+        background: #1f2430;
+        padding: 26px 20px;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 18px;
+        font-weight: 500;
+      }
+      #s1 .side .lg {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        font-weight: 800;
+        font-size: 21px;
+        margin-bottom: 30px;
+      }
+      #s1 .side .lg i {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background: linear-gradient(135deg, #7c8cf8, #4b5bd6);
+      }
+      #s1 .side p {
+        padding: 11px 12px;
+        border-radius: 8px;
+        margin-bottom: 4px;
+      }
+      #s1 .side p.on {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      #s1 .main {
+        flex: 1;
+        background: #f7f8fa;
+        padding: 26px 28px;
+        position: relative;
+      }
+      #s1 .top {
+        display: flex;
+        align-items: center;
+      }
+      #s1 .top h3 {
+        font-size: 30px;
+        font-weight: 800;
+        color: #161a23;
+      }
+      #s1 .pill {
+        margin-left: auto;
+        padding: 8px 14px;
+        border: 1px solid #dfe2e8;
+        border-radius: 8px;
+        background: #fff;
+        font-size: 16px;
+        color: #4a5060;
+      }
+      #s1 .av {
+        margin-left: 12px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #d9dcf7;
+        color: #3d48a8;
+        font: 700 15px/38px "Inter";
+        text-align: center;
+      }
+      #s1 .kpis {
+        display: flex;
+        gap: 16px;
+        margin-top: 22px;
+      }
+      #s1 .kpi {
+        flex: 1;
+        background: #fff;
+        border: 1px solid #e6e8ee;
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+      #s1 .kpi small {
+        display: block;
+        font-size: 15px;
+        color: #6b7080;
+        font-weight: 600;
+      }
+      #s1 .kpi strong {
+        display: block;
+        margin-top: 6px;
+        font-size: 30px;
+        font-weight: 800;
+        color: #161a23;
+      }
+      #s1 .kpi em {
+        font-style: normal;
+        font-size: 14px;
+        font-weight: 700;
+        color: #2e8b57;
+      }
+      #s1 .chart {
+        margin-top: 16px;
+        background: #fff;
+        border: 1px solid #e6e8ee;
+        border-radius: 12px;
+        padding: 14px 18px 6px;
+      }
+      #s1 .chart h4 {
+        font-size: 17px;
+        font-weight: 700;
+        color: #161a23;
+      }
+      #s1 .rows {
+        margin-top: 14px;
+        background: #fff;
+        border: 1px solid #e6e8ee;
+        border-radius: 12px;
+        font-size: 16px;
+        color: #2a2f3a;
+      }
+      #s1 .rows div {
+        display: flex;
+        padding: 11px 18px;
+        border-top: 1px solid #eef0f3;
+      }
+      #s1 .rows div:first-child {
+        border-top: 0;
+        color: #8a8f9c;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+      }
+      #s1 .rows span {
+        flex: 1;
+      }
+      #s1 .rows b {
+        font-size: 13px;
+        padding: 3px 10px;
+        border-radius: 10px;
+        background: #e3f3ea;
+        color: #2e7d4f;
+      }
+
+      /* ---------- 02 EdTech: iPad course player ---------- */
+      #s2 .dev {
+        left: 35px;
+        top: 755px;
+        width: 1010px;
+        height: 730px;
+      }
+      #s2 .scr {
+        background: #fbfaf8;
+        font-family: "Nunito", sans-serif;
+        color: #22262b;
+      }
+      #s2 .nav {
+        height: 66px;
+        display: flex;
+        align-items: center;
+        padding: 0 28px;
+        border-bottom: 1px solid #ebe7e1;
+        font-weight: 800;
+        font-size: 24px;
+        gap: 10px;
+      }
+      #s2 .nav i {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #2f6f6a;
+      }
+      #s2 .nav span {
+        margin-left: auto;
+        width: 250px;
+        height: 36px;
+        border-radius: 18px;
+        background: #f0ede8;
+        font: 600 16px/36px "Nunito";
+        color: #8a857c;
+        padding-left: 18px;
+      }
+      #s2 .player {
+        position: absolute;
+        left: 24px;
+        top: 86px;
+        width: 600px;
+        height: 338px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #111;
+      }
+      #s2 .player img {
+        width: 100%;
+        height: 100%;
+        opacity: 0.78;
+      }
+      #s2 .play {
+        position: absolute;
+        left: calc(50% - 38px);
+        top: calc(50% - 50px);
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+      }
+      #s2 .play::after {
+        content: "";
+        position: absolute;
+        left: 30px;
+        top: 23px;
+        border-left: 24px solid #1d1d1f;
+        border-top: 15px solid transparent;
+        border-bottom: 15px solid transparent;
+      }
+      #s2 .ctrl {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 54px;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+        color: #fff;
+        font: 700 15px "Nunito";
+      }
+      #s2 .ctrl .track {
+        position: absolute;
+        left: 20px;
+        right: 150px;
+        top: 26px;
+        height: 5px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.3);
+      }
+      #s2 .ctrl .track i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        border-radius: 3px;
+        background: #5fb3a9;
+        transform-origin: 0 50%;
+      }
+      #s2 .ctrl span {
+        position: absolute;
+        right: 20px;
+        top: 18px;
+      }
+      #s2 .meta {
+        position: absolute;
+        left: 24px;
+        top: 444px;
+        width: 600px;
+      }
+      #s2 .meta small {
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: 0.1em;
+        color: #2f6f6a;
+      }
+      #s2 .meta h3 {
+        margin-top: 6px;
+        font-size: 30px;
+        font-weight: 800;
+      }
+      #s2 .meta p {
+        margin-top: 8px;
+        font-size: 17px;
+        color: #6f6a62;
+      }
+      #s2 .note {
+        margin-top: 18px;
+        display: flex;
+        gap: 12px;
+      }
+      #s2 .note div {
+        flex: 1;
+        border: 1px solid #ebe7e1;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 15px;
+        color: #4b4740;
+        background: #fff;
+      }
+      #s2 .note b {
+        display: block;
+        font-size: 20px;
+        color: #22262b;
+      }
+      #s2 .list {
+        position: absolute;
+        right: 22px;
+        top: 86px;
+        width: 310px;
+        bottom: 22px;
+        border: 1px solid #ebe7e1;
+        border-radius: 14px;
+        background: #fff;
+        padding: 16px 16px;
+      }
+      #s2 .list h4 {
+        font-size: 19px;
+        font-weight: 800;
+      }
+      #s2 .list .bar {
+        margin: 10px 0 12px;
+        height: 6px;
+        border-radius: 3px;
+        background: #ece9e4;
+        overflow: hidden;
+      }
+      #s2 .list .bar i {
+        display: block;
+        height: 100%;
+        width: 58%;
+        background: #2f6f6a;
+      }
+      #s2 .les {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 6px;
+        border-top: 1px solid #f0ede8;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      #s2 .les u {
+        flex: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid #c9c4bb;
+        text-decoration: none;
+        position: relative;
+      }
+      #s2 .les.done u {
+        background: #2f6f6a;
+        border-color: #2f6f6a;
+      }
+      #s2 .les.done u::after,
+      #s2 .les u.tick::after {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 3px;
+        width: 6px;
+        height: 11px;
+        border: solid #fff;
+        border-width: 0 2.5px 2.5px 0;
+        transform: rotate(45deg);
+      }
+      #s2 .les.cur {
+        background: #eef5f3;
+        border-radius: 10px;
+        color: #1f4f4b;
+      }
+      #s2 .les em {
+        margin-left: auto;
+        font-style: normal;
+        font-size: 14px;
+        color: #9a948a;
+      }
+
+      /* ---------- 04 Home services: iPhone, live technician tracking ---------- */
+      #s4 .dev {
+        left: 270px;
+        top: 540px;
+        width: 540px;
+        height: 1110px;
+      }
+      #s4 .scr {
+        background: #e9e5dd;
+        font-family: "Poppins", sans-serif;
+        color: #1d2420;
+      }
+      #s4 .map {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 504px;
+        height: 700px;
+      }
+      #s4 .sbar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        z-index: 3;
+      }
+      #s4 .sheet {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 500px;
+        background: #fff;
+        border-radius: 34px 34px 0 0;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+        padding: 16px 30px;
+      }
+      #s4 .handle {
+        width: 60px;
+        height: 6px;
+        border-radius: 3px;
+        background: #d9d6d0;
+        margin: 0 auto 18px;
+      }
+      #s4 .eta {
+        font-size: 36px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      #s4 .sub {
+        margin-top: 4px;
+        font-size: 18px;
+        color: #6a706c;
+      }
+      #s4 .prog {
+        display: flex;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      #s4 .prog i {
+        flex: 1;
+        height: 6px;
+        border-radius: 3px;
+        background: #e4e2dd;
+        overflow: hidden;
+        position: relative;
+      }
+      #s4 .prog i.f::after,
+      #s4 #s4p3::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #1f6f5c;
+      }
+      #s4 #s4p3::after {
+        transform-origin: 0 50%;
+        transform: scaleX(var(--p, 0.4));
+      }
+      #s4 .tech {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 22px;
+        padding: 14px 0;
+        border-top: 1px solid #efede9;
+        border-bottom: 1px solid #efede9;
+      }
+      #s4 .tech .ini {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #dfe9e4;
+        color: #1f6f5c;
+        font: 700 21px/58px "Poppins";
+        text-align: center;
+      }
+      #s4 .tech p {
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+      #s4 .tech p small {
+        display: block;
+        font-size: 15px;
+        font-weight: 500;
+        color: #6a706c;
+      }
+      #s4 .tech u {
+        margin-left: auto;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: #1f6f5c;
+        text-decoration: none;
+      }
+      #s4 .job {
+        display: flex;
+        gap: 14px;
+        margin-top: 16px;
+        align-items: center;
+      }
+      #s4 .job img {
+        width: 96px;
+        height: 78px;
+        border-radius: 12px;
+      }
+      #s4 .job p {
+        font-size: 17px;
+        font-weight: 600;
+      }
+      #s4 .job p small {
+        display: block;
+        font-weight: 500;
+        color: #6a706c;
+        font-size: 15px;
+      }
+      #s4 .job b {
+        margin-left: auto;
+        font-size: 20px;
+      }
+
+      /* ---------- 07 E-commerce: Android product page ---------- */
+      #s7 .dev {
+        left: 270px;
+        top: 540px;
+        width: 540px;
+        height: 1110px;
+      }
+      #s7 .scr {
+        background: #fff;
+        font-family: "Montserrat", sans-serif;
+        color: #191919;
+      }
+      #s7 .sbar {
+        height: 64px;
+      }
+      #s7 .sbar b {
+        left: 40px;
+        top: 20px;
+        font-size: 20px;
+      }
+      #s7 .sbar i {
+        right: 40px;
+        top: 24px;
+      }
+      #s7 .bar {
+        display: flex;
+        align-items: center;
+        padding: 0 28px;
+        height: 64px;
+        font: 700 22px "Montserrat";
+        letter-spacing: 0.04em;
+      }
+      #s7 .bar span {
+        flex: 1;
+        text-align: center;
+      }
+      #s7 .bag {
+        position: relative;
+        width: 30px;
+        height: 30px;
+        border: 3px solid #191919;
+        border-radius: 4px 4px 8px 8px;
+      }
+      #s7 #s7n {
+        position: absolute;
+        right: -14px;
+        top: -12px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #191919;
+        color: #fff;
+        font: 700 13px/24px "Montserrat";
+        text-align: center;
+      }
+      #s7 .back {
+        width: 16px;
+        height: 16px;
+        border: solid #191919;
+        border-width: 0 0 3px 3px;
+        transform: rotate(45deg);
+      }
+      #s7 .pic {
+        position: relative;
+        margin: 6px 14px 0;
+        height: 470px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #efece7;
+      }
+      #s7 .pic img {
+        width: 100%;
+        height: 100%;
+      }
+      #s7 .dots {
+        position: absolute;
+        bottom: 16px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+      }
+      #s7 .dots i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.6);
+      }
+      #s7 .dots i:first-child {
+        width: 22px;
+        border-radius: 4px;
+        background: #fff;
+      }
+      #s7 .info {
+        padding: 22px 30px 0;
+      }
+      #s7 .info small {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #8a8378;
+      }
+      #s7 .info h3 {
+        margin-top: 6px;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      #s7 .rate {
+        margin-top: 8px;
+        font-size: 16px;
+        color: #6f6a62;
+      }
+      #s7 .rate b {
+        color: #b88a2e;
+        letter-spacing: 2px;
+      }
+      #s7 .price {
+        margin-top: 12px;
+        font-size: 32px;
+        font-weight: 700;
+      }
+      #s7 .price s {
+        font-size: 20px;
+        color: #9a948a;
+        font-weight: 500;
+        margin-left: 10px;
+      }
+      #s7 .sw {
+        display: flex;
+        gap: 14px;
+        margin-top: 16px;
+        align-items: center;
+        font-size: 15px;
+        color: #6f6a62;
+      }
+      #s7 .sw i {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+      }
+      #s7 .sw i.on {
+        box-shadow:
+          0 0 0 3px #fff,
+          0 0 0 5px #191919;
+      }
+      #s7 .buy {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        bottom: 30px;
+        display: flex;
+        gap: 14px;
+      }
+      #s7 .buy .btn {
+        flex: 1;
+        height: 66px;
+        border-radius: 33px;
+        background: #191919;
+        color: #fff;
+        font: 700 19px/66px "Montserrat";
+        text-align: center;
+        letter-spacing: 0.04em;
+      }
+      #s7 .buy u {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        border: 2px solid #dcd8d0;
+      }
+      #s7 .toast {
+        position: absolute;
+        left: 24px;
+        right: 24px;
+        top: 70px;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 18px;
+        border-radius: 16px;
+        background: #191919;
+        color: #fff;
+        font: 600 17px "Montserrat";
+      }
+      #s7 .toast img {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+      }
+      #s7 .toast em {
+        margin-left: auto;
+        font-style: normal;
+        color: #d9c9a3;
+      }
+
+      /* ---------- 08 Fitness: iPhone plan + watch ---------- */
+      #s8 .ph {
+        left: 110px;
+        top: 560px;
+        width: 500px;
+        height: 1030px;
+      }
+      #s8 .scr {
+        background: #f6f4f1;
+        font-family: "Inter", sans-serif;
+        color: #151515;
+      }
+      #s8 .hdr {
+        padding: 0 32px;
+      }
+      #s8 .hdr small {
+        font-size: 16px;
+        font-weight: 700;
+        color: #8a8378;
+        letter-spacing: 0.1em;
+      }
+      #s8 .hdr h3 {
+        font: 400 36px "Archivo Black", sans-serif;
+        margin-top: 2px;
+      }
+      #s8 .cover {
+        position: relative;
+        margin: 18px 22px 0;
+        height: 270px;
+        border-radius: 22px;
+        overflow: hidden;
+      }
+      #s8 .cover img {
+        width: 100%;
+        height: 100%;
+      }
+      #s8 .cover::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 35%, rgba(0, 0, 0, 0.75));
+      }
+      #s8 .cover div {
+        position: absolute;
+        left: 22px;
+        bottom: 18px;
+        z-index: 2;
+        color: #fff;
+      }
+      #s8 .cover b {
+        display: block;
+        font: 400 30px "Archivo Black";
+      }
+      #s8 .cover span {
+        font-size: 16px;
+        font-weight: 600;
+        opacity: 0.85;
+      }
+      #s8 .ex {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: 0 22px;
+        padding: 15px 4px;
+        border-bottom: 1px solid #e6e2dc;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      #s8 .ex:nth-of-type(1) {
+        margin-top: 12px;
+      }
+      #s8 .ex u {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2.5px solid #cfc9c0;
+        text-decoration: none;
+        position: relative;
+        flex: none;
+      }
+      #s8 .ex u.d {
+        background: #a8482c;
+        border-color: #a8482c;
+      }
+      #s8 .ex u.d::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 3px;
+        width: 7px;
+        height: 13px;
+        border: solid #fff;
+        border-width: 0 3px 3px 0;
+        transform: rotate(45deg);
+      }
+      #s8 .ex em {
+        margin-left: auto;
+        font-style: normal;
+        font-size: 16px;
+        color: #8a8378;
+        font-weight: 600;
+      }
+      #s8 .go {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        bottom: 34px;
+        height: 64px;
+        border-radius: 18px;
+        background: #151515;
+        color: #fff;
+        text-align: center;
+        font: 700 19px/64px "Inter";
+      }
+      #s8 .watch {
+        left: 650px;
+        top: 860px;
+        width: 330px;
+        height: 560px;
+      }
+      #s8 .strap {
+        position: absolute;
+        left: 70px;
+        width: 190px;
+        height: 150px;
+        background: linear-gradient(90deg, #3d4148, #555a62 50%, #3d4148);
+      }
+      #s8 .case {
+        position: absolute;
+        left: 0;
+        top: 110px;
+        width: 330px;
+        height: 340px;
+        border-radius: 92px;
+        background: linear-gradient(145deg, #5a5e66, #2b2e33);
+        padding: 16px;
+      }
+      #s8 .case::after {
+        content: "";
+        position: absolute;
+        right: -14px;
+        top: 96px;
+        width: 18px;
+        height: 64px;
+        border-radius: 8px;
+        background: #4a4e55;
+      }
+      #s8 .face {
+        width: 100%;
+        height: 100%;
+        border-radius: 76px;
+        background: #000;
+        position: relative;
+        color: #fff;
+        font-family: "Inter", sans-serif;
+        text-align: center;
+      }
+      #s8 .face svg {
+        position: absolute;
+        left: 54px;
+        top: 26px;
+        width: 190px;
+        height: 190px;
+      }
+      #s8 .face .bpm {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 86px;
+        font-size: 52px;
+        font-weight: 700;
+      }
+      #s8 .face .bpm small {
+        display: block;
+        font-size: 15px;
+        color: #e28a74;
+        letter-spacing: 0.12em;
+        font-weight: 700;
+        margin-top: -4px;
+      }
+      #s8 .face .set {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 26px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #b9b9b9;
+      }
+
+      /* ---------- 09 Grocery: iPhone shop + cart ---------- */
+      #s9 .dev {
+        left: 270px;
+        top: 540px;
+        width: 540px;
+        height: 1110px;
+      }
+      #s9 .scr {
+        background: #fbfaf6;
+        font-family: "Nunito", sans-serif;
+        color: #1f2a22;
+      }
+      #s9 .to {
+        padding: 0 30px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #7d857e;
+        letter-spacing: 0.08em;
+      }
+      #s9 .to b {
+        display: block;
+        font-size: 24px;
+        color: #1f2a22;
+        letter-spacing: 0;
+        font-weight: 800;
+      }
+      #s9 .search {
+        margin: 14px 24px 0;
+        height: 50px;
+        border-radius: 14px;
+        background: #efede6;
+        font: 600 17px/50px "Nunito";
+        color: #8d918a;
+        padding-left: 20px;
+      }
+      #s9 .chips {
+        display: flex;
+        gap: 10px;
+        margin: 14px 24px 0;
+      }
+      #s9 .chips i {
+        font-style: normal;
+        padding: 8px 18px;
+        border-radius: 18px;
+        border: 1.5px solid #dedbd2;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      #s9 .chips i.on {
+        background: #2f5a3b;
+        border-color: #2f5a3b;
+        color: #fff;
+      }
+      #s9 .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin: 16px 24px 0;
+      }
+      #s9 .it {
+        position: relative;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #ece9e1;
+        overflow: hidden;
+      }
+      #s9 .it img {
+        width: 100%;
+        height: 230px;
+      }
+      #s9 .it p {
+        padding: 8px 12px 10px;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+      #s9 .it p small {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #7d857e;
+      }
+      #s9 .it u {
+        position: absolute;
+        right: 10px;
+        bottom: 12px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #2f5a3b;
+        text-decoration: none;
+        color: #fff;
+        font: 700 24px/34px "Nunito";
+        text-align: center;
+      }
+      #s9 .cart {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 28px;
+        height: 76px;
+        border-radius: 22px;
+        background: #2f5a3b;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        font: 800 19px "Nunito";
+      }
+      #s9 .cart small {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        opacity: 0.75;
+      }
+      #s9 .cart b {
+        margin-left: auto;
+        padding: 10px 18px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.16);
+      }
+
+      /* ---------- 10 Real estate: browser, listings + map ---------- */
+      #s10 .dev {
+        left: 40px;
+        top: 740px;
+        width: 1000px;
+        height: 760px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #fff;
+      }
+      #s10 .page {
+        position: absolute;
+        top: 102px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        font-family: "Lato", sans-serif;
+        color: #23201c;
+      }
+      #s10 .snav {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        padding: 0 28px;
+        gap: 12px;
+        border-bottom: 1px solid #ece8e2;
+      }
+      #s10 .snav b {
+        font: 600 26px "EB Garamond", serif;
+        margin-right: 18px;
+      }
+      #s10 .snav i {
+        font-style: normal;
+        padding: 7px 14px;
+        border: 1px solid #ddd7ce;
+        border-radius: 18px;
+        font-size: 15px;
+        color: #4d4740;
+      }
+      #s10 .list {
+        position: absolute;
+        left: 0;
+        top: 64px;
+        bottom: 0;
+        width: 440px;
+        padding: 14px 18px;
+      }
+      #s10 .list h4 {
+        font-size: 15px;
+        color: #7a7268;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      #s10 .card {
+        display: flex;
+        gap: 14px;
+        padding: 12px;
+        margin-top: 10px;
+        border-radius: 12px;
+        border: 1.5px solid #ece8e2;
+      }
+      #s10 .card img {
+        width: 160px;
+        height: 118px;
+        border-radius: 8px;
+      }
+      #s10 .card b {
+        display: block;
+        font: 600 28px "EB Garamond", serif;
+      }
+      #s10 .card p {
+        font-size: 15px;
+        color: #5f574e;
+        line-height: 1.45;
+      }
+      #s10 .card em {
+        display: inline-block;
+        margin-top: 4px;
+        font-style: normal;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #5b6b4f;
+        background: #eef1e8;
+        padding: 3px 8px;
+        border-radius: 4px;
+      }
+      #s10 #s10hi {
+        position: absolute;
+        left: 18px;
+        width: 404px;
+        height: 144px;
+        border: 2px solid #23201c;
+        border-radius: 12px;
+      }
+      #s10 .map {
+        position: absolute;
+        left: 440px;
+        top: 64px;
+        right: 0;
+        bottom: 0;
+        background: #ebe8e1;
+        overflow: hidden;
+      }
+      #s10 .pin {
+        position: absolute;
+        padding: 6px 12px;
+        border-radius: 16px;
+        background: #fff;
+        font: 700 15px "Lato";
+        color: #23201c;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      }
+      #s10 .pin.on {
+        background: #23201c;
+        color: #fff;
+      }
+
+      /* ---------- 11 Fintech: dark banking app ---------- */
+      #s11 .dev {
+        left: 270px;
+        top: 540px;
+        width: 540px;
+        height: 1110px;
+        background: #2e3034;
+      }
+      #s11 .scr {
+        background: #0f1114;
+        font-family: "Inter", sans-serif;
+        color: #f2f2f2;
+      }
+      #s11 .sbar {
+        color: #f2f2f2;
+      }
+      #s11 .hi {
+        display: flex;
+        align-items: center;
+        padding: 0 30px;
+        font-size: 18px;
+        color: #9aa0a8;
+      }
+      #s11 .hi i {
+        margin-left: auto;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: #2a2e35;
+        font: 700 16px/46px "Inter";
+        text-align: center;
+        font-style: normal;
+        color: #d7dbe0;
+      }
+      #s11 .bal {
+        padding: 16px 30px 0;
+        font-size: 16px;
+        color: #9aa0a8;
+        font-weight: 600;
+      }
+      #s11 .bal b {
+        display: block;
+        margin-top: 4px;
+        font-size: 50px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.02em;
+      }
+      #s11 .card {
+        position: relative;
+        margin: 22px 26px 0;
+        height: 280px;
+        border-radius: 26px;
+        background: linear-gradient(135deg, #4b5058, #23262b 60%, #34383f);
+        padding: 26px;
+        overflow: hidden;
+      }
+      #s11 .card::before {
+        content: "";
+        position: absolute;
+        right: -80px;
+        top: -80px;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        border: 40px solid rgba(255, 255, 255, 0.04);
+      }
+      #s11 .card .chip {
+        width: 56px;
+        height: 42px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #cdbb8e, #9c8a5c);
+      }
+      #s11 .card .num {
+        position: absolute;
+        left: 26px;
+        bottom: 60px;
+        font: 600 22px "IBM Plex Mono", monospace;
+        letter-spacing: 0.12em;
+        color: #e3e3e3;
+      }
+      #s11 .card .nm {
+        position: absolute;
+        left: 26px;
+        bottom: 26px;
+        font-size: 15px;
+        color: #a8acb2;
+        font-weight: 600;
+      }
+      #s11 .card .lg {
+        position: absolute;
+        right: 26px;
+        top: 26px;
+        font: 800 22px "Inter";
+        letter-spacing: 0.2em;
+        color: #e8e8e8;
+      }
+      #s11 .acts {
+        display: flex;
+        justify-content: space-between;
+        padding: 24px 40px 0;
+        font-size: 14px;
+        color: #b5bac1;
+        text-align: center;
+        font-weight: 600;
+      }
+      #s11 .acts u {
+        display: block;
+        width: 62px;
+        height: 62px;
+        margin: 0 auto 8px;
+        border-radius: 50%;
+        background: #1f2329;
+        border: 1px solid #2c3139;
+      }
+      #s11 .acts u.on {
+        background: #d9c9a3;
+        border-color: #d9c9a3;
+      }
+      #s11 .tx {
+        margin: 24px 26px 0;
+      }
+      #s11 .tx h4 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      #s11 .tx div {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 0;
+        border-bottom: 1px solid #1f2329;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      #s11 .tx i {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: #1f2329;
+      }
+      #s11 .tx small {
+        display: block;
+        font-size: 13px;
+        color: #7f858d;
+        font-weight: 500;
+      }
+      #s11 .tx b {
+        margin-left: auto;
+      }
+      #s11 .tx b.in {
+        color: #8cc49c;
+      }
+      #s11 .sent {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 330px;
+        border-radius: 34px 34px 0 0;
+        background: #1b1e23;
+        text-align: center;
+        padding-top: 34px;
+        z-index: 4;
+      }
+      #s11 .sent .okc {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        background: #8cc49c;
+        margin: 0 auto;
+        position: relative;
+      }
+      #s11 .sent .okc::after {
+        content: "";
+        position: absolute;
+        left: 28px;
+        top: 14px;
+        width: 16px;
+        height: 32px;
+        border: solid #0f1114;
+        border-width: 0 6px 6px 0;
+        transform: rotate(45deg);
+      }
+      #s11 .sent b {
+        display: block;
+        margin-top: 18px;
+        font-size: 34px;
+      }
+      #s11 .sent p {
+        margin-top: 6px;
+        font-size: 17px;
+        color: #9aa0a8;
+      }
+
+      /* ---------- 12 Healthcare: iPad portrait patient portal ---------- */
+      #s12 .dev {
+        left: 160px;
+        top: 540px;
+        width: 760px;
+        height: 1090px;
+      }
+      #s12 .scr {
+        background: #f4f6f6;
+        font-family: "Open Sans", sans-serif;
+        color: #1c2b2e;
+      }
+      #s12 .top {
+        display: flex;
+        align-items: center;
+        padding: 26px 30px 6px;
+      }
+      #s12 .top b {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2f6f73;
+      }
+      #s12 .top i {
+        margin-left: auto;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #dfe8e8;
+      }
+      #s12 h3 {
+        padding: 10px 30px 0;
+        font-size: 32px;
+        font-weight: 700;
+      }
+      #s12 .appt {
+        margin: 18px 30px 0;
+        display: flex;
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid #e3e9e9;
+      }
+      #s12 .appt img {
+        width: 230px;
+        height: 190px;
+      }
+      #s12 .appt div {
+        padding: 18px 22px;
+        flex: 1;
+      }
+      #s12 .appt small {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #2f6f73;
+      }
+      #s12 .appt p {
+        margin-top: 6px;
+        font-size: 21px;
+        font-weight: 700;
+      }
+      #s12 .appt p span {
+        display: block;
+        font-size: 16px;
+        font-weight: 400;
+        color: #5c6b6e;
+        margin-top: 2px;
+      }
+      #s12 .appt .btn {
+        display: inline-block;
+        margin-top: 14px;
+        padding: 10px 22px;
+        border-radius: 22px;
+        background: #2f6f73;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      #s12 .week {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        margin: 22px 30px 0;
+        padding: 14px 10px;
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid #e3e9e9;
+        font-size: 14px;
+        font-weight: 600;
+        color: #7b8a8d;
+        text-align: center;
+      }
+      #s12 .week div {
+        position: relative;
+        z-index: 2;
+        width: 72px;
+      }
+      #s12 .week b {
+        display: block;
+        margin-top: 4px;
+        font-size: 22px;
+        color: #1c2b2e;
+      }
+      #s12 .week div.on,
+      #s12 .week div.on b {
+        color: #fff;
+      }
+      #s12 #s12d {
+        position: absolute;
+        top: 8px;
+        bottom: 8px;
+        width: 72px;
+        border-radius: 12px;
+        background: #2f6f73;
+      }
+      #s12 .vit {
+        display: flex;
+        gap: 16px;
+        margin: 16px 30px 0;
+      }
+      #s12 .vit > div {
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid #e3e9e9;
+        padding: 16px 18px;
+      }
+      #s12 .vit .hr {
+        flex: 1.6;
+      }
+      #s12 .vit small {
+        font-size: 14px;
+        font-weight: 700;
+        color: #5c6b6e;
+      }
+      #s12 .vit b {
+        display: block;
+        font-size: 30px;
+        margin-top: 2px;
+      }
+      #s12 .vit b span {
+        font-size: 15px;
+        color: #7b8a8d;
+        font-weight: 600;
+      }
+      #s12 .meds {
+        margin: 16px 30px 0;
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid #e3e9e9;
+        padding: 6px 20px;
+      }
+      #s12 .med {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 0;
+        border-top: 1px solid #eef2f2;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      #s12 .med:first-child {
+        border-top: 0;
+      }
+      #s12 .med i {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #e8f0ef;
+      }
+      #s12 .med small {
+        display: block;
+        font-size: 14px;
+        color: #7b8a8d;
+        font-weight: 500;
+      }
+      #s12 .med u {
+        margin-left: auto;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2.5px solid #c9d4d4;
+        position: relative;
+      }
+      #s12 .med u.d {
+        background: #2f6f73;
+        border-color: #2f6f73;
+      }
+      #s12 .med u.d::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 3px;
+        width: 7px;
+        height: 13px;
+        border: solid #fff;
+        border-width: 0 3px 3px 0;
+        transform: rotate(45deg);
+      }
+
+      /* ---------- 13 Pet care: iPhone (silver) vet app + reminder ---------- */
+      #s13 .dev {
+        left: 200px;
+        top: 540px;
+        width: 540px;
+        height: 1110px;
+        background: #c9c6c0;
+      }
+      #s13 .scr {
+        background: #fbf8f4;
+        font-family: "Poppins", sans-serif;
+        color: #2a2420;
+      }
+      #s13 .hero {
+        position: relative;
+        height: 420px;
+        overflow: hidden;
+      }
+      #s13 .hero img {
+        width: 100%;
+        height: 100%;
+        object-position: 50% 30%;
+      }
+      #s13 .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(rgba(0, 0, 0, 0.15), transparent 30%, transparent 55%, rgba(30, 20, 10, 0.72));
+      }
+      #s13 .hero .sbar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        z-index: 2;
+        color: #fff;
+      }
+      #s13 .hero div {
+        position: absolute;
+        left: 30px;
+        bottom: 22px;
+        z-index: 2;
+        color: #fff;
+      }
+      #s13 .hero .sbar b {
+        font-size: 24px;
+      }
+      #s13 .hero div > b {
+        font-size: 46px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      #s13 .hero p {
+        font-size: 17px;
+        opacity: 0.9;
+        margin-top: 6px;
+      }
+      #s13 .tabs {
+        display: flex;
+        gap: 26px;
+        padding: 16px 30px 0;
+        font-size: 17px;
+        font-weight: 600;
+        color: #9a8f84;
+        border-bottom: 1px solid #ece6de;
+      }
+      #s13 .tabs span {
+        padding-bottom: 12px;
+      }
+      #s13 .tabs span.on {
+        color: #2a2420;
+        border-bottom: 3px solid #7a5a3a;
+      }
+      #s13 .vac {
+        padding: 6px 30px 0;
+      }
+      #s13 .v {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0ebe4;
+        font-size: 17px;
+        font-weight: 600;
+      }
+      #s13 .v small {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #8c8178;
+      }
+      #s13 .v em {
+        margin-left: auto;
+        font-style: normal;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 10px;
+        background: #e8efe6;
+        color: #4b6b45;
+      }
+      #s13 .v em.due {
+        background: #f6ead7;
+        color: #8a5f1e;
+      }
+      #s13 .bk {
+        padding: 14px 30px 0;
+      }
+      #s13 .bk h4 {
+        font-size: 18px;
+        font-weight: 700;
+      }
+      #s13 .sl {
+        position: relative;
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      #s13 .sl i {
+        position: relative;
+        z-index: 2;
+        flex: 1;
+        font-style: normal;
+        text-align: center;
+        padding: 12px 0;
+        border-radius: 12px;
+        border: 1.5px solid #e2dbd2;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      #s13 #s13sel {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        border-radius: 12px;
+        background: #7a5a3a;
+      }
+      #s13 .cta {
+        position: absolute;
+        left: 26px;
+        right: 26px;
+        bottom: 30px;
+        height: 64px;
+        border-radius: 18px;
+        background: #2a2420;
+        color: #fff;
+        text-align: center;
+        font: 600 19px/64px "Poppins";
+      }
+      #s13 .rem {
+        position: absolute;
+        left: 590px;
+        top: 1290px;
+        width: 420px;
+        padding: 20px;
+        border-radius: 24px;
+        background: #fff;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        font-family: "Poppins", sans-serif;
+      }
+      #s13 .rem img {
+        width: 92px;
+        height: 92px;
+        border-radius: 50%;
+      }
+      #s13 .rem small {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #9a8f84;
+      }
+      #s13 .rem p {
+        font-size: 21px;
+        font-weight: 700;
+        color: #2a2420;
+        line-height: 1.25;
+      }
+      #s13 .rem p span {
+        display: block;
+        font-size: 16px;
+        font-weight: 500;
+        color: #6f655c;
+      }
+
+      /* ---------- End card ---------- */
+      #end {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      #ec-mark {
+        width: 250px;
+      }
+      #ec-word {
+        width: 620px;
+        margin-top: 52px;
+        clip-path: inset(0 100% 0 0);
+      }
+      #ec-rule {
+        width: 120px;
+        height: 4px;
+        margin-top: 44px;
+        background: var(--blue);
+        transform-origin: 50% 50%;
+      }
+      #ec-tag {
+        margin-top: 32px;
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: 0.28em;
+        color: var(--ink-2);
+      }
+      #ec-line {
+        margin-top: 64px;
+        font-weight: 600;
+        font-size: 50px;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+      #ec-url {
+        display: flex;
+        align-items: center;
+        margin-top: 46px;
+        font-weight: 700;
+        font-size: 56px;
+        color: var(--blue);
+      }
+      #ec-caret {
+        width: 4px;
+        height: 58px;
+        margin-left: 6px;
+        background: var(--ink);
+      }
+      #ec-mail {
+        margin-top: 20px;
+        font-weight: 500;
+        font-size: 40px;
+        color: var(--ink-2);
+      }
+      #ec-cta {
+        width: 540px;
+        margin-top: 60px;
+        padding: 30px 0;
+        border-radius: 10px;
+        background: var(--blue);
+        font-weight: 800;
+        font-size: 34px;
+        letter-spacing: 0.12em;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 80 bpm grid (beat 0.75 s, see scripts/score.py): 0 intro, 2.25 first industry, one industry per 1.5 s (10 industries), 17.25 end card. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.5" data-width="1080" data-height="1920">
+      <!-- Brand bug: real logo artwork, light-background version. Spelling is fixed: T-E-C-T-S-O-F-T. -->
+      <img id="bug" class="clip" data-start="2.25" data-duration="15" data-track-index="1" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+
+      <!-- ===== Intro ===== -->
+      <div id="intro" class="scene clip" data-start="0" data-duration="2.25" data-track-index="2" data-track-kind="graphics">
+        <div class="big" style="top: 640px">
+          <span class="ln"><span>Every industry</span></span><span class="ln"><span>runs on software.</span></span>
+        </div>
+        <i id="in-rule"></i>
+        <div id="in-sub">Here’s what we build for <b>10 of them.</b></div>
+      </div>
+
+      <!-- ===== 01 SaaS ===== -->
+      <div id="s1" class="scene clip" data-start="2.25" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="background: #efede9">
+        <div class="hd"><div class="no">01 / 10</div><h2>Software, IT &amp; SaaS</h2><div class="kind">Analytics dashboard · desktop app</div></div>
+        <div class="dev macwin shadow-lg" data-layout-ignore>
+          <div class="titlebar"><i></i><i></i><i></i><span>Northbeam</span></div>
+          <div class="app">
+            <div class="side">
+              <div class="lg"><i></i>Northbeam</div>
+              <p class="on">Overview</p>
+              <p>Revenue</p>
+              <p>Customers</p>
+              <p>Reports</p>
+              <p>Integrations</p>
+              <p>Settings</p>
+            </div>
+            <div class="main">
+              <div class="top"><h3>Overview</h3><span class="pill">Last 30 days ▾</span><span class="av">AK</span></div>
+              <div class="kpis">
+                <div class="kpi"><small>MRR</small><strong id="s1mrr">$84,210</strong><em>▲ 12.4%</em></div>
+                <div class="kpi"><small>Active users</small><strong>12,480</strong><em>▲ 8.1%</em></div>
+                <div class="kpi"><small>Churn</small><strong>1.8%</strong><em>▼ 0.3%</em></div>
+              </div>
+              <div class="chart">
+                <h4>Revenue</h4>
+                <svg width="682" height="190" viewBox="0 0 682 190">
+                  <defs>
+                    <linearGradient id="s1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6bd9" stop-opacity="0.22" /><stop offset="1" stop-color="#5b6bd9" stop-opacity="0" /></linearGradient>
+                  </defs>
+                  <g stroke="#eef0f3" stroke-width="1.5"><path d="M0 40H682M0 90H682M0 140H682" /></g>
+                  <path id="s1area" d="M0 160 L60 150 L120 154 L180 128 L240 132 L300 108 L360 114 L420 88 L480 92 L540 62 L600 58 L682 30 L682 190 L0 190 Z" fill="url(#s1g)" />
+                  <path id="s1line" pathLength="1" d="M0 160 L60 150 L120 154 L180 128 L240 132 L300 108 L360 114 L420 88 L480 92 L540 62 L600 58 L682 30" fill="none" stroke="#4b5bd6" stroke-width="4" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1" />
+                  <circle id="s1dot" cx="682" cy="30" r="7" fill="#4b5bd6" stroke="#fff" stroke-width="3" />
+                </svg>
+              </div>
+              <div class="rows">
+                <div><span>ACCOUNT</span><span>PLAN</span><span>MRR</span><span>STATUS</span></div>
+                <div><span>Harbor Foods</span><span>Enterprise</span><span>$4,200</span><span><b>Active</b></span></div>
+                <div><span>Kite Labs</span><span>Growth</span><span>$1,150</span><span><b>Active</b></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 02 EdTech ===== -->
+      <div id="s2" class="scene clip" data-start="3.75" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="background: #eceee9">
+        <div class="hd"><div class="no">02 / 10</div><h2>Education &amp; EdTech</h2><div class="kind">Online course player · iPad app</div></div>
+        <div class="dev ipad shadow-lg" data-layout-ignore>
+          <div class="scr">
+            <div class="nav"><i></i>Lumen Academy<span>Search courses</span></div>
+            <div class="player">
+              <img src="assets/images/photos/code.jpg" alt="" />
+              <div class="play"></div>
+              <div class="ctrl"><div class="track"><i id="s2bar"></i></div><span>08:42 / 21:10</span></div>
+            </div>
+            <div class="meta">
+              <small>MODULE 3 · LESSON 4</small>
+              <h3>Building your first REST API</h3>
+              <p>Backend Development · 12 lessons · 3 h 40 min</p>
+              <div class="note">
+                <div><b>Quiz</b>5 questions</div>
+                <div><b>Notes</b>Download PDF</div>
+                <div><b>Q&amp;A</b>18 answers</div>
+              </div>
+            </div>
+            <div class="list">
+              <h4>Course content</h4>
+              <div class="bar"><i id="s2prog"></i></div>
+              <div class="les done"><u></u>Setting up Node<em>12:04</em></div>
+              <div class="les done"><u></u>Routes &amp; requests<em>14:30</em></div>
+              <div class="les done"><u></u>Working with JSON<em>09:12</em></div>
+              <div class="les cur"><u id="s2tick"></u>Your first REST API<em>21:10</em></div>
+              <div class="les"><u></u>Databases 101<em>18:45</em></div>
+              <div class="les"><u></u>Authentication<em>16:20</em></div>
+              <div class="les"><u></u>Deploying your app<em>11:05</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 04 Home services ===== -->
+      <div id="s4" class="scene clip" data-start="5.25" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="background: #ebece6">
+        <div class="hd"><div class="no">03 / 10</div><h2>Home Services &amp; Maintenance</h2><div class="kind">Live technician tracking · iPhone app</div></div>
+        <div class="dev iphone shadow-lg" data-layout-ignore>
+          <div class="scr">
+            <div class="island"></div>
+            <svg class="map" viewBox="0 0 504 700">
+              <rect width="504" height="700" fill="#e9e5dd" />
+              <path d="M0 0H504V700H0Z" fill="none" />
+              <rect x="300" y="80" width="190" height="150" rx="18" fill="#d5e0cc" />
+              <path d="M-20 520 C120 470 220 560 380 500 S560 430 560 430" stroke="#c9dae3" stroke-width="40" fill="none" />
+              <g stroke="#fff" stroke-linecap="round" fill="none">
+                <path d="M0 140H504M0 330H504M0 440H504M110 0V700M260 0V700M400 0V700" stroke-width="16" />
+                <path d="M0 240H504M180 0V700M340 0V330M40 0V700" stroke-width="8" />
+              </g>
+              <path id="s4route" d="M110 600 V440 H260 V330 H400 V160" stroke="#1f6f5c" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="400" cy="160" r="22" fill="#1f6f5c" opacity="0.2" />
+              <circle cx="400" cy="160" r="12" fill="#1f6f5c" />
+              <g id="s4van"><circle r="22" fill="#fff" stroke="#1f6f5c" stroke-width="4" /><rect x="-11" y="-7" width="22" height="14" rx="3" fill="#1f6f5c" /></g>
+            </svg>
+            <div class="sbar"><b>9:41</b><i></i></div>
+            <div class="sheet">
+              <div class="handle"></div>
+              <div class="eta">Arriving in <span id="s4eta">14</span> min</div>
+              <div class="sub">Kitchen leak repair · Today, 3:30 PM</div>
+              <div class="prog"><i class="f"></i><i class="f"></i><i id="s4p3"></i><i></i></div>
+              <div class="tech">
+                <div class="ini">RS</div>
+                <p>Ravi S. · Licensed plumber<small>★ 4.9 · 320 jobs · Van KJ-204</small></p>
+                <u></u>
+              </div>
+              <div class="job">
+                <img src="assets/images/photos/wrench.jpg" alt="" />
+                <p>Tools &amp; parts included<small>Fixed quote, pay after the job</small></p>
+                <b>$120</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 07 E-commerce ===== -->
+      <div id="s7" class="scene clip" data-start="6.75" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="background: #eeebe5">
+        <div class="hd"><div class="no">04 / 10</div><h2>E-Commerce &amp; Retail</h2><div class="kind">Online store · Android app</div></div>
+        <div class="dev android shadow-lg" data-layout-ignore>
+          <div class="scr">
+            <div class="punch"></div>
+            <div class="sbar"><b>09:41</b><i></i></div>
+            <div class="bar"><i class="back"></i><span>KESTREL &amp; CO.</span><span class="bag"><b id="s7n">0</b></span></div>
+            <div class="pic">
+              <img src="assets/images/photos/headphones.jpg" alt="" />
+              <div class="dots"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="info">
+              <small>AUDIO</small>
+              <h3>Studio Wireless Headphones</h3>
+              <div class="rate"><b>★★★★★</b> 4.8 · 2,140 reviews</div>
+              <div class="price">$189<s>$229</s></div>
+              <div class="sw"><i class="on" style="background: #2f3133"></i><i style="background: #cbbfa9"></i><i style="background: #6b7258"></i>Graphite</div>
+            </div>
+            <div class="buy"><div class="btn" id="s7btn">Add to bag</div><u></u></div>
+            <div class="toast" id="s7toast"><img src="assets/images/photos/headphones.jpg" alt="" />Added to bag<em>View</em></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 08 Fitness ===== -->
+      <div id="s8" class="scene clip" data-start="8.25" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="background: #edeae6">
+        <div class="hd"><div class="no">05 / 10</div><h2>Sports &amp; Fitness</h2><div class="kind">Training app · iPhone + smartwatch</div></div>
+        <div class="dev ph iphone shadow-lg" data-layout-ignore>
+          <div class="scr">
+            <div class="island"></div>
+            <div class="sbar"><b>9:41</b><i></i></div>
+            <div class="hdr"><small>TUESDAY · WEEK 6</small><h3>Today’s plan</h3></div>
+            <div class="cover">
+              <img src="assets/images/photos/kettlebell.jpg" alt="" />
+              <div><b>Full-body strength</b><span>45 min · 4 exercises · Intermediate</span></div>
+            </div>
+            <div class="ex"><u class="d"></u>Kettlebell swing<em>4 × 12</em></div>
+            <div class="ex"><u id="s8c2"></u>Goblet squat<em>4 × 10</em></div>
+            <div class="ex"><u></u>Push press<em>3 × 8</em></div>
+            <div class="ex"><u></u>Farmer carry<em>3 × 40 m</em></div>
+            <div class="go">Resume workout</div>
+          </div>
+        </div>
+        <div class="dev watch" data-layout-ignore>
+          <div class="strap" style="top: 0; border-radius: 30px 30px 0 0"></div>
+          <div class="strap" style="top: 410px; border-radius: 0 0 30px 30px"></div>
+          <div class="case" style="box-shadow: 0 40px 80px rgba(48, 38, 26, 0.3)">
+            <div class="face">
+              <svg viewBox="0 0 190 190">
+                <circle cx="95" cy="95" r="84" fill="none" stroke="#3a1e18" stroke-width="14" />
+                <circle id="s8ring" cx="95" cy="95" r="84" fill="none" stroke="#e0765c" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0.6" transform="rotate(-90 95 95)" />
+              </svg>
+              <div class="bpm"><span id="s8bpm">128</span><small>♥ BPM</small></div>
+              <div class="set">Set 2 of 4</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 09 Grocery ===== -->
+      <div id="s9" class="scene clip" data-start="9.75" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="background: #ebede6">
+        <div class="hd"><div class="no">06 / 10</div><h2>Food Delivery &amp; Grocery</h2><div class="kind">Grocery delivery · iPhone app</div></div>
+        <div class="dev iphone shadow-lg" data-layout-ignore>
+          <div class="scr">
+            <div class="island"></div>
+            <div class="sbar"><b>9:41</b><i></i></div>
+            <div class="to">DELIVER TO<b>Home · 22 Garden Road ▾</b></div>
+            <div class="search">Search 4,000+ products</div>
+            <div class="chips"><i class="on">Fruit</i><i>Vegetables</i><i>Bakery</i><i>Dairy</i></div>
+            <div class="grid">
+              <div class="it"><img src="assets/images/photos/avocado.jpg" alt="" /><p>Hass avocados<small>4 pcs · $3.40</small></p><u id="s9u1">+</u></div>
+              <div class="it"><img src="assets/images/photos/strawberries.jpg" alt="" /><p>Strawberries<small>400 g · $4.20</small></p><u id="s9u2">+</u></div>
+              <div class="it"><img src="assets/images/photos/tomatoes.jpg" alt="" /><p>Vine tomatoes<small>500 g · $2.60</small></p><u id="s9u3">+</u></div>
+              <div class="it"><img src="assets/images/photos/lemons.jpg" alt="" /><p>Lemons<small>6 pcs · $2.10</small></p><u>+</u></div>
+            </div>
+            <div class="cart"><p><span id="s9n">2 items</span><small>Arriving in 18 min</small></p><b id="s9t">$7.60 · Checkout</b></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 10 Real estate ===== -->
+      <div id="s10" class="scene clip" data-start="11.25" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="background: #ece9e4">
+        <div class="hd"><div class="no">07 / 10</div><h2>Real Estate &amp; Property</h2><div class="kind">Property search website · Chrome</div></div>
+        <div class="dev shadow-lg" data-layout-ignore>
+          <div class="chrome-tabs" style="--fav: #23201c">
+            <div class="dots"><i style="left: 20px"></i><i style="left: 42px"></i><i style="left: 64px"></i></div>
+            <div class="tab">Haven Homes · Homes for sale</div>
+          </div>
+          <div class="omni"><i style="left: 26px"></i><i style="left: 62px"></i><span>havenhomes.com/buy?beds=3</span></div>
+          <div class="page">
+            <div class="snav"><b>Haven</b><i>Buy</i><i>3+ beds</i><i>$400k – $700k</i><i>Garden</i></div>
+            <div class="list">
+              <h4>148 homes · Sorted by newest</h4>
+              <i id="s10hi" style="top: 40px"></i>
+              <div class="card"><img src="assets/images/photos/house.jpg" alt="" /><div><b>$612,000</b><p>3 bd · 2 ba · 1,840 sq ft<br />14 Alder Lane</p><em>NEW</em></div></div>
+              <div class="card"><img src="assets/images/photos/cottage.jpg" alt="" /><div><b>$489,500</b><p>3 bd · 1 ba · 1,320 sq ft<br />7 Willow Court</p><em>OPEN SAT</em></div></div>
+              <div class="card"><img src="assets/images/photos/kitchen.jpg" alt="" /><div><b>$675,000</b><p>4 bd · 3 ba · 2,210 sq ft<br />31 Cedar Park</p><em>REDUCED</em></div></div>
+            </div>
+            <div class="map">
+              <svg width="560" height="600" viewBox="0 0 560 600" style="position: absolute; left: 0; top: 0">
+                <rect x="40" y="300" width="200" height="140" rx="16" fill="#dbe3d2" />
+                <path d="M380 0 C340 120 420 220 380 360 S420 560 400 640" stroke="#cfdde4" stroke-width="36" fill="none" />
+                <g stroke="#fff" fill="none" stroke-linecap="round"><path d="M0 120H560M0 260H560M0 470H560M120 0V600M300 0V600M470 0V600" stroke-width="14" /><path d="M0 190H560M0 380H560M200 0V600" stroke-width="7" /></g>
+              </svg>
+              <span class="pin on" id="s10p1" style="left: 150px; top: 150px">$612k</span>
+              <span class="pin" id="s10p2" style="left: 330px; top: 300px">$489k</span>
+              <span class="pin" id="s10p3" style="left: 90px; top: 410px">$675k</span>
+              <span class="pin" id="s10p4" style="left: 420px; top: 110px">$540k</span>
+              <span class="pin" id="s10p5" style="left: 250px; top: 520px">$598k</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 11 Fintech ===== -->
+      <div id="s11" class="scene clip" data-start="12.75" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="background: #e9e8e6">
+        <div class="hd"><div class="no">08 / 10</div><h2>Fintech &amp; Financial Services</h2><div class="kind">Mobile banking · iPhone app</div></div>
+        <div class="dev iphone shadow-lg" data-layout-ignore>
+          <div class="scr">
+            <div class="island"></div>
+            <div class="sbar"><b>9:41</b><i></i></div>
+            <div class="hi">Good morning<i>JD</i></div>
+            <div class="bal">Total balance<b id="s11bal">$24,860.12</b></div>
+            <div class="card"><div class="chip"></div><div class="lg">VAULT</div><div class="num">•••• •••• •••• 4821</div><div class="nm">Debit · Expires 09/29</div></div>
+            <div class="acts"><span><u id="s11send"></u>Send</span><span><u></u>Request</span><span><u></u>Pay bills</span><span><u></u>Invest</span></div>
+            <div class="tx">
+              <h4>Recent</h4>
+              <div><i></i><p>Salary<small>Today</small></p><b class="in">+$5,200.00</b></div>
+              <div><i></i><p>Coffee roasters<small>Yesterday</small></p><b>−$4.80</b></div>
+              <div><i></i><p>Electricity bill<small>Mon</small></p><b>−$86.40</b></div>
+            </div>
+            <div class="sent" id="s11sent"><div class="okc"></div><b>$1,200.00 sent</b><p>To Savings · Arrives instantly</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 12 Healthcare ===== -->
+      <div id="s12" class="scene clip" data-start="14.25" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="background: #e8ecea">
+        <div class="hd"><div class="no">09 / 10</div><h2>Healthcare &amp; Wellness</h2><div class="kind">Patient portal · iPad app</div></div>
+        <div class="dev ipad shadow-lg" data-layout-ignore>
+          <div class="scr">
+            <div class="top"><b>Clearwell Health</b><i></i></div>
+            <h3>Hello, Sam</h3>
+            <div class="appt">
+              <img src="assets/images/photos/stetho.jpg" alt="" />
+              <div><small>VIDEO CONSULTATION</small><p>Dr. Amina Rao, GP<span>Tue 15 Dec · 10:00 – 10:20</span></p><span class="btn">Join call</span></div>
+            </div>
+            <div class="week">
+              <i id="s12d" style="left: 10px"></i>
+              <div>Mon<b>14</b></div>
+              <div id="s12tue">Tue<b>15</b></div>
+              <div>Wed<b>16</b></div>
+              <div>Thu<b>17</b></div>
+              <div>Fri<b>18</b></div>
+              <div>Sat<b>19</b></div>
+              <div>Sun<b>20</b></div>
+            </div>
+            <div class="vit">
+              <div class="hr">
+                <small>Heart rate</small><b>72 <span>bpm resting</span></b>
+                <svg width="330" height="90" viewBox="0 0 330 90"><path id="s12line" pathLength="1" d="M0 60 L40 55 L70 62 L95 58 L110 20 L122 78 L138 50 L180 56 L220 50 L250 58 L270 24 L282 74 L296 52 L330 54" fill="none" stroke="#c0605a" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1" /></svg>
+              </div>
+              <div><small>Blood pressure</small><b>118/76</b><small style="color: #4b6b45">Normal</small></div>
+            </div>
+            <div class="meds">
+              <div class="med"><i></i><p>Vitamin D<small>1 tablet · 09:00</small></p><u class="d"></u></div>
+              <div class="med"><i></i><p>Iron supplement<small>1 tablet · 13:00</small></p><u id="s12m2"></u></div>
+              <div class="med"><i></i><p>Evening walk<small>30 min · 19:00</small></p><u></u></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 13 Pet care ===== -->
+      <div id="s13" class="scene clip" data-start="15.75" data-duration="1.5" data-track-index="3" data-track-kind="graphics" style="background: #eeebe6">
+        <div class="hd"><div class="no">10 / 10</div><h2>Pet Care &amp; Veterinary</h2><div class="kind">Vet booking · iPhone app</div></div>
+        <div class="dev iphone shadow-lg" data-layout-ignore>
+          <div class="scr">
+            <div class="island"></div>
+            <div class="hero">
+              <img src="assets/images/photos/dog.jpg" alt="" />
+              <div class="sbar"><b>9:41</b><i></i></div>
+              <div><b>Milo</b><p>Golden Retriever · 3 yrs · 31 kg</p></div>
+            </div>
+            <div class="tabs"><span class="on">Health</span><span>Visits</span><span>Food</span><span>Documents</span></div>
+            <div class="vac">
+              <div class="v"><p>Rabies<small>Given 12 Mar 2026</small></p><em>Done</em></div>
+              <div class="v"><p>DHPP booster<small>Given 4 Jun 2026</small></p><em>Done</em></div>
+              <div class="v"><p>Annual check-up<small>Due 19 Dec</small></p><em class="due">Due soon</em></div>
+            </div>
+            <div class="bk">
+              <h4>Book a check-up · Sat 19 Dec</h4>
+              <div class="sl"><span id="s13sel" style="left: 0; width: 0"></span><i id="s13a">10:00</i><i id="s13b">11:30</i><i id="s13c">14:00</i><i>16:30</i></div>
+            </div>
+            <div class="cta">Confirm visit</div>
+          </div>
+        </div>
+        <div class="rem shadow-lg" data-layout-ignore>
+          <img src="assets/images/photos/cat.jpg" alt="" />
+          <div><small>REMINDER</small><p>Luna · Grooming<span>Sat 19 Dec, 11:30 ✓</span></p></div>
+        </div>
+      </div>
+
+      <!-- ===== End card ===== -->
+      <div id="end" class="clip" data-start="17.25" data-duration="5.25" data-track-index="4" data-track-kind="graphics" data-layout-allow-overflow>
+        <img id="ec-mark" src="assets/images/tectsoft-mark-light.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+        <i id="ec-rule"></i>
+        <div id="ec-tag" data-var-text="tagline">YOUR VISION. OUR TECHNOLOGY.</div>
+        <div id="ec-line">Software for every industry.</div>
+        <div id="ec-url"><span id="ec-urltxt"></span><span id="ec-caret"></span></div>
+        <div id="ec-mail" data-var-text="email">hello@tectsoft.com</div>
+        <div id="ec-cta">TALK TO US TODAY</div>
+      </div>
+
+      <!-- Music: user-supplied "Bang Bang" title track, instrumental only: 0:00-0:20.03, then the 4 bars before it repeat
+           to cover the rest, because the singing starts at ~0:21. Made by scripts/bang_bang_music.py.
+           The original synthesized score (scripts/score.py -> score.wav) is kept but unused. -->
+      <audio id="music" class="clip" src="assets/music/bang-bang.wav" data-start="0" data-duration="22.5" data-track-index="7" data-volume="0.9"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx/sfx.wav" data-start="0" data-duration="22.5" data-track-index="8" data-volume="0.8"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Cue times. Keep in sync with scripts/score.py (it asserts these strings).
+      const FIRST = 2.25; // first industry
+      const STEP = 1.5; // one industry per two beats at 80 bpm
+      const END = 17.25; // end card
+      const TYPE_AT = END + 1.6;
+      const GAPS = [0.09, 0.07, 0.1, 0.08, 0.11, 0.07, 0.09, 0.13, 0.08, 0.07, 0.1, 0.08];
+      const at = (i) => FIRST + i * STEP; // scene i (0-based) start
+      const num = (el, from, to, t, d, fmt) => {
+        const o = { v: from };
+        const node = document.querySelector(el);
+        tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => (node.textContent = fmt(o.v)) }, t);
+      };
+      const usd = (v) => "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      // ---------- Intro ----------
+      tl.from("#intro .ln > span", { yPercent: 105, duration: 0.6, ease: "power4.out", stagger: 0.14 }, 0.1);
+      tl.from("#in-rule", { scaleX: 0, duration: 0.6, ease: "power3.inOut" }, 0.3);
+      tl.from("#in-sub", { y: 24, opacity: 0, duration: 0.45, ease: "power3.out" }, 0.45);
+
+      // ---------- Each industry: hard cut on the beat, device settles in, header follows ----------
+      // Scene ids keep their original numbers; #s3 automotive, #s5 logistics and #s6 consulting/immigration were removed at the user's request.
+      [1, 2, 4, 7, 8, 9, 10, 11, 12, 13].forEach((n, i) => {
+        const s = "#s" + n;
+        tl.from(s + " .dev", { y: 70, opacity: 0, duration: 0.5, ease: "power3.out", stagger: 0.08 }, at(i));
+        tl.from(s + " .hd > *", { y: 26, opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.05 }, at(i) + 0.02);
+      });
+      tl.from("#bug", { opacity: 0, duration: 0.3 }, FIRST);
+
+      // 01 SaaS: revenue line draws, MRR counts up
+      tl.to("#s1line", { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, at(0) + 0.25);
+      tl.from("#s1area", { opacity: 0, duration: 0.6 }, at(0) + 0.5);
+      tl.from("#s1dot", { scale: 0, transformOrigin: "50% 50%", duration: 0.3, ease: "back.out(2)" }, at(0) + 1.1);
+      num("#s1mrr", 71400, 84210, at(0) + 0.25, 0.9, (v) => "$" + Math.round(v).toLocaleString("en-US"));
+
+      // 02 EdTech: video plays on, lesson progress grows
+      tl.fromTo("#s2bar", { scaleX: 0.36 }, { scaleX: 0.44, duration: 1.2, ease: "none" }, at(1) + 0.2);
+      tl.fromTo("#s2prog", { width: "50%" }, { width: "58%", duration: 0.6, ease: "power2.out" }, at(1) + 0.7);
+
+      // 04 Home services: van drives the route, ETA drops
+      const route = [
+        [110, 600],
+        [110, 440],
+        [260, 440],
+        [260, 330],
+      ];
+      gsap.set("#s4van", { x: route[0][0], y: route[0][1] });
+      route.slice(1).forEach((p, k) => tl.to("#s4van", { x: p[0], y: p[1], duration: 0.4, ease: "none" }, at(2) + 0.15 + k * 0.4));
+      num("#s4eta", 14, 12, at(2) + 0.4, 0.8, (v) => Math.round(v));
+      tl.fromTo("#s4p3", { "--p": 0.25 }, { "--p": 0.6, duration: 1.2, ease: "none" }, at(2) + 0.15);
+
+      // 07 E-commerce: add to bag
+      tl.to("#s7btn", { scale: 0.95, duration: 0.1, ease: "power2.out" }, at(3) + 0.55);
+      tl.to("#s7btn", { scale: 1, duration: 0.2, ease: "power2.out" }, at(3) + 0.65);
+      tl.set("#s7n", { textContent: "1" }, at(3) + 0.7);
+      tl.from("#s7n", { scale: 0, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, at(3) + 0.7);
+      tl.fromTo("#s7toast", { y: -140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, at(3) + 0.75);
+
+      // 08 Fitness: set ticks off, ring fills, heart rate climbs
+      tl.to("#s8ring", { strokeDashoffset: 0.28, duration: 1.0, ease: "power2.out" }, at(4) + 0.3);
+      num("#s8bpm", 128, 142, at(4) + 0.3, 1.0, (v) => Math.round(v));
+      tl.set("#s8c2", { className: "d" }, at(4) + 0.85);
+      tl.from("#s8c2", { scale: 0.5, duration: 0.25, ease: "back.out(2)", immediateRender: false }, at(4) + 0.85);
+
+      // 09 Grocery: two taps add to the cart
+      [
+        ["#s9u2", "3 items", "$11.80 · Checkout", 0.5],
+        ["#s9u3", "4 items", "$14.40 · Checkout", 0.85],
+      ].forEach(([b, n, t, d]) => {
+        tl.to(b, { scale: 0.8, duration: 0.08 }, at(5) + d);
+        tl.to(b, { scale: 1, duration: 0.18, ease: "back.out(2)" }, at(5) + d + 0.08);
+        tl.set("#s9n", { textContent: n }, at(5) + d + 0.06);
+        tl.set("#s9t", { textContent: t }, at(5) + d + 0.06);
+      });
+
+      // 10 Real estate: pins drop, the first listing is selected
+      tl.from("#s10 .pin", { y: -30, opacity: 0, duration: 0.35, ease: "power3.out", stagger: 0.06 }, at(6) + 0.25);
+      tl.fromTo("#s10hi", { opacity: 0 }, { opacity: 1, duration: 0.25 }, at(6) + 0.75);
+      tl.to("#s10p1", { scale: 1.18, duration: 0.25, ease: "back.out(2)" }, at(6) + 0.75);
+
+      // 11 Fintech: Send, then the confirmation sheet
+      tl.to("#s11send", { scale: 0.88, duration: 0.1 }, at(7) + 0.45);
+      tl.to("#s11send", { scale: 1, duration: 0.2 }, at(7) + 0.55);
+      tl.set("#s11send", { className: "on" }, at(7) + 0.5);
+      tl.fromTo("#s11sent", { yPercent: 100 }, { yPercent: 0, duration: 0.45, ease: "power3.out" }, at(7) + 0.6);
+      tl.from("#s11sent .okc", { scale: 0, duration: 0.35, ease: "back.out(2)" }, at(7) + 0.9);
+      num("#s11bal", 24860.12, 23660.12, at(7) + 0.65, 0.6, usd);
+
+      // 12 Healthcare: pick Tuesday, heart-rate line draws, a reminder ticks
+      tl.to("#s12d", { x: 96, duration: 0.35, ease: "power3.inOut" }, at(8) + 0.4);
+      tl.set("#s12tue", { className: "on" }, at(8) + 0.6);
+      tl.to("#s12line", { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, at(8) + 0.2);
+      tl.set("#s12m2", { className: "d" }, at(8) + 1.0);
+
+      // 13 Pet care: choose 11:30, the reminder card appears
+      const sl = (id) => document.querySelector(id);
+      gsap.set("#s13sel", { x: sl("#s13a").offsetLeft, width: sl("#s13a").offsetWidth, opacity: 0 });
+      tl.to("#s13sel", { opacity: 1, duration: 0.2 }, at(9) + 0.4);
+      tl.to("#s13sel", { x: sl("#s13b").offsetLeft, duration: 0.3, ease: "power3.inOut" }, at(9) + 0.55);
+      tl.set("#s13b", { color: "#fff" }, at(9) + 0.75);
+      tl.from("#s13 .rem", { x: 120, opacity: 0, duration: 0.5, ease: "power3.out", immediateRender: false }, at(9) + 0.8);
+
+      // ---------- End card ----------
+      tl.fromTo("#ec-mark", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, END);
+      tl.fromTo("#ec-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power3.inOut" }, END + 0.25);
+      tl.from("#ec-rule", { scaleX: 0, duration: 0.5, ease: "power3.out" }, END + 0.75);
+      tl.from("#ec-tag", { opacity: 0, y: 10, duration: 0.5, ease: "power3.out" }, END + 0.85);
+      tl.from("#ec-line", { opacity: 0, y: 10, duration: 0.5, ease: "power3.out" }, END + 1.05);
+      tl.from("#ec-url", { y: 16, opacity: 0, duration: 0.3, ease: "power3.out" }, TYPE_AT - 0.3);
+      const urlEl = document.querySelector("#ec-urltxt");
+      const keyAt = GAPS.map((_, i) => TYPE_AT + GAPS.slice(0, i).reduce((a, b) => a + b, 0));
+      const clock = { t: 0 };
+      const typeRender = () => (urlEl.textContent = "tectsoft.com".slice(0, keyAt.filter((x) => clock.t >= x).length));
+      tl.fromTo(clock, { t: 0 }, { t: 22.5, duration: 22.5, ease: "none", onUpdate: typeRender }, 0);
+      typeRender();
+      tl.fromTo("#ec-caret", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "steps(1)", yoyo: true, repeat: 7 }, TYPE_AT - 0.3);
+      tl.from("#ec-mail", { y: 12, opacity: 0, duration: 0.35, ease: "power3.out" }, END + 2.6);
+      tl.from("#ec-cta", { opacity: 0, y: 12, duration: 0.4, ease: "power3.out" }, END + 2.85);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Now",
+    "start": 0.03,
+    "end": 0.2,
+    "id": "w0"
+  },
+  {
+    "text": "picture",
+    "start": 0.2,
+    "end": 0.66,
+    "id": "w1"
+  },
+  {
+    "text": "your",
+    "start": 0.66,
+    "end": 0.92,
+    "id": "w2"
+  },
+  {
+    "text": "business",
+    "start": 0.92,
+    "end": 1.45,
+    "id": "w3"
+  },
+  {
+    "text": "on",
+    "start": 1.45,
+    "end": 1.57,
+    "id": "w4"
+  },
+  {
+    "text": "page",
+    "start": 1.61,
+    "end": 1.84,
+    "id": "w5"
+  },
+  {
+    "text": "2.",
+    "start": 1.84,
+    "end": 2.08,
+    "id": "w6"
+  }
+]

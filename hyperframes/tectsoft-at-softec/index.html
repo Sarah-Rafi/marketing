@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #f3efe9;
+      }
+      #root {
+        /* Neutral, grown-up palette: warm white, nudes, ink. Brand blue only in the logo. */
+        --bg: #f3efe9;
+        --ink: #1c1b19;
+        --ink-2: #57524b;
+        --sand: #d9cbb8;
+        --taupe: #8a7d6e;
+        --line: rgba(28, 27, 25, 0.22);
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .art {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: visible;
+      }
+      .art .d {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      .art .f {
+        stroke: var(--line);
+        stroke-width: 2;
+      }
+
+      /* ---------- 1. Letter juggle: text only, rolls in place ---------- */
+      .row {
+        position: absolute;
+        left: 68px;
+        height: 180px;
+        display: flex;
+      }
+      #r1 {
+        top: 640px;
+      }
+      #r2 {
+        top: 850px;
+        /* the fade mask clips to this box; pad it so AT (slides left) and SOFTEC (slides right) keep their outer edges */
+        left: 8px;
+        padding: 0 60px;
+        opacity: 0;
+        --a: 0.55;
+        --b: 0;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, var(--a)), rgba(0, 0, 0, var(--b)));
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, var(--a)), rgba(0, 0, 0, var(--b)));
+      }
+      .col {
+        width: 118px;
+        height: 180px;
+        clip-path: inset(0 -60px); /* clip the roll top and bottom only, never a wide glyph */
+      }
+      .strip span {
+        display: block;
+        height: 180px;
+        line-height: 180px;
+        text-align: center;
+        font-weight: 900;
+        font-size: 168px;
+        letter-spacing: -0.02em;
+      }
+      #waterline {
+        position: absolute;
+        left: 68px;
+        top: 834px;
+        width: 944px;
+        height: 2px;
+        background: var(--ink);
+        transform-origin: 0 50%;
+      }
+      #i-top,
+      #i-bot {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 30px;
+        color: var(--ink-2);
+        opacity: 0;
+      }
+      #i-top {
+        top: 560px;
+      }
+      #i-bot {
+        top: 1090px;
+      }
+
+      /* ---------- Full-bleed photos ---------- */
+      .ph {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        opacity: 0;
+      }
+      .ph img {
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+      /* merch scene: the mug alone on the paper ground */
+      #table {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .mugimg {
+        position: absolute;
+        display: block;
+      }
+      .shadow {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(28, 27, 25, 0.32), rgba(28, 27, 25, 0));
+        opacity: 0;
+      }
+      /* the diaries thrown onto the cup */
+      .throw {
+        position: absolute;
+        filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45));
+        opacity: 0;
+      }
+      #hands {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        z-index: 4;
+      }
+
+      /* ---------- End card ---------- */
+      #end {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-bottom: 220px;
+        background: var(--bg);
+      }
+      #ec-mark {
+        width: 210px;
+        opacity: 0;
+      }
+      #ec-word {
+        width: 560px;
+        margin-top: 44px;
+        clip-path: inset(0 100% 0 0);
+      }
+      #ec-rule {
+        width: 120px;
+        height: 2px;
+        margin-top: 44px;
+        background: var(--ink);
+      }
+      #ec-thx {
+        margin-top: 34px;
+        font-size: 26px;
+        color: var(--taupe);
+        opacity: 0;
+      }
+      #ec-url {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 60px;
+        font-weight: 700;
+        font-size: 54px;
+        color: var(--ink);
+        opacity: 0;
+      }
+      #ec-caret {
+        width: 3px;
+        height: 54px;
+        margin-left: -14px;
+        background: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TECTSOFT AT SOFTEC Orientation 2027: merch sponsorship reel, 9:16. Photos from the event Drive folder (scripts/prep.py, muted grade). -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+      <!-- 1. Hook: TECTSOFT juggles in place; its reflection rolls into AT SOFTEC. Spelling is fixed: T-E-C-T-S-O-F-T. -->
+      <div id="intro" class="layer clip" data-start="0" data-duration="4" data-track-index="1" data-layout-allow-overflow data-layout-allow-overlap data-layout-allow-occlusion>
+        <svg class="art" viewBox="0 0 1080 1920">
+          <circle class="d f" pathLength="1" cx="540" cy="835" r="470" />
+          <circle class="d f" pathLength="1" cx="540" cy="835" r="400" />
+          <path class="d f" pathLength="1" d="M540 260 V330 M540 1340 V1410 M70 835 H0 M1010 835 H1080" />
+          <path class="d" pathLength="1" d="M90 300 H130 M110 280 V320 M950 300 H990 M970 280 V320 M90 1370 H130 M110 1350 V1390 M950 1370 H990 M970 1350 V1390" />
+        </svg>
+        <div id="i-top" class="mono">Orientation partner</div>
+        <div class="row" id="r1"></div>
+        <div id="waterline"></div>
+        <div class="row" id="r2"></div>
+        <div id="i-bot" class="mono">2027</div>
+      </div>
+
+      <!-- 2. Merch: the sponsor-table photo, as it is; TECTSOFT mugs and diaries are thrown onto it until they cover
+           the screen (diary, gallery mug: scripts/kit_cutout.py; table mug: scripts/mug_cutout.py + backdrop.py sharpen). -->
+      <div id="merch" class="layer clip" data-start="4" data-duration="2.25" data-track-index="2" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="stage" class="layer">
+          <img id="table" src="assets/images/photos/f_mugs.jpg" alt="Sponsor merch table" />
+        </div>
+        <div id="pile" class="layer"></div>
+      </div>
+      <div id="drop" class="layer clip" data-start="6" data-duration="1" data-track-index="3">
+        <div class="ph" style="opacity: 1"><img src="assets/images/photos/f_handover2.jpg" alt="TECTSOFT mug handover" /></div>
+      </div>
+
+      <!-- 3. Photo dump: full-bleed hard cuts on the beat, getting faster (after the reference reel) -->
+      <div id="dump" class="layer clip" data-start="7" data-duration="4.25" data-track-index="4">
+        <div class="ph"><img src="assets/images/photos/f_speaker.jpg" alt="" /></div>
+        <div class="ph"><img src="assets/images/photos/f_crew.jpg" alt="" /></div>
+        <div class="ph"><img src="assets/images/photos/f_podium.jpg" alt="" /></div>
+        <div class="ph"><img src="assets/images/photos/f_clap.jpg" alt="" /></div>
+        <div class="ph"><img src="assets/images/photos/f_crew2.jpg" alt="" /></div>
+        <div class="ph"><img src="assets/images/photos/f_crowd.jpg" alt="" /></div>
+        <div class="ph"><img src="assets/images/photos/f_jam.jpg" alt="" /></div>
+        <div class="ph"><img src="assets/images/photos/f_crowd2.jpg" alt="" /></div>
+        <div class="ph"><img src="assets/images/photos/f_speaker.jpg" alt="" /></div>
+        <div class="ph"><img src="assets/images/photos/f_clap.jpg" alt="" /></div>
+        <div class="ph"><img src="assets/images/photos/f_podium.jpg" alt="" /></div>
+        <div class="ph"><img src="assets/images/photos/f_crew.jpg" alt="" /></div>
+      </div>
+
+      <!-- 4. The room, live: hands up (kept as in v1) -->
+      <video id="hands" class="clip" src="assets/video/hands.mp4" data-start="11.25" data-duration="3.25" data-track-index="5" muted playsinline></video>
+
+      <!-- 5. Hero hold -->
+      <div id="hero" class="layer clip" data-start="14.5" data-duration="1.5" data-track-index="7" style="z-index: 6">
+        <div class="ph" style="opacity: 1"><img src="assets/images/photos/f_handover.jpg" alt="TECTSOFT mug handed over at SOFTEC orientation" /></div>
+      </div>
+
+      <!-- 6. End card -->
+      <div id="end" class="clip" data-start="16" data-duration="6" data-track-index="8" style="z-index: 7" data-layout-allow-overflow>
+        <svg class="art" viewBox="0 0 1080 1920" style="z-index: 0">
+          <path class="d" pathLength="1" d="M90 300 H130 M110 280 V320 M950 300 H990 M970 280 V320 M90 1370 H130 M110 1350 V1390 M950 1370 H990 M970 1350 V1390" />
+        </svg>
+        <img id="ec-mark" src="assets/images/tectsoft-mark-light.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+        <div id="ec-rule"></div>
+        <div id="ec-thx" class="mono">Orientation partner · SOFTEC 2027</div>
+        <div id="ec-url">
+          <span id="ec-urltxt"></span><span id="ec-caret"></span>
+        </div>
+      </div>
+
+      <audio id="music" class="clip" src="assets/music/song.wav" data-start="0" data-duration="22" data-track-index="9" data-volume="1"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx/sfx.wav" data-start="0" data-duration="22" data-track-index="10" data-volume="0.35"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => gsap.utils.toArray(s);
+
+      // Cue times (120 bpm, beat = 0.5 s). Keep in sync with T and CUTS in scripts/score.py.
+      const T = { roll: 0.35, refl: 1.6, flip: 2.0, label: 2.9, merch: 4.0, pile: 4.7, drop: 6.25, dump: 7.0, clip: 11.25, hero: 14.5, end: 16.0 };
+      const CUTS = [7.0, 7.375, 7.75, 8.125, 8.5, 8.875, 9.25, 9.5, 9.75, 10.25, 10.5, 10.75];
+      const TYPE_AT = T.end + 2.3; // URL typing
+      const GAPS = [0.09, 0.07, 0.1, 0.08, 0.11, 0.07, 0.09, 0.13, 0.08, 0.07, 0.1, 0.08];
+
+      // ---------- 1. Letter juggle (slot-roll in place) ----------
+      // Each letter is a column whose strip of glyphs rolls and stops on the target letter.
+      const H = 180;
+      const POOL = "TECSOFA";
+      const WORD = "TECTSOFT";
+      const TARGET = "ATSOFTEC"; // reflection resolves to AT + SOFTEC (8 letters, like TECTSOFT)
+      const build = (row, first, last, n) =>
+        [...first].forEach((ch, i) => {
+          const col = document.createElement("div");
+          col.className = "col";
+          const strip = document.createElement("div");
+          strip.className = "strip";
+          const glyphs = [ch];
+          for (let k = 0; k < n + (i % 3); k++) glyphs.push(POOL[(i * 3 + k * 5 + 1) % POOL.length]);
+          glyphs.push(last[i]);
+          strip.innerHTML = glyphs.map((g) => `<span>${g}</span>`).join("");
+          col.appendChild(strip);
+          row.appendChild(col);
+        });
+      build(document.getElementById("r1"), WORD, WORD, 7);
+      build(document.getElementById("r2"), WORD, TARGET, 6);
+      const roll = (sel, at, d, stagger) =>
+        q(sel + " .strip").forEach((s, i) => {
+          const n = s.children.length - 1;
+          tl.fromTo(s, { y: 0 }, { y: -n * H, duration: d, ease: "power3.inOut" }, at + i * stagger);
+        });
+
+      tl.fromTo("#intro .art .d", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut", stagger: 0.12 }, 0.1);
+      tl.fromTo("#waterline", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 0.2);
+      tl.fromTo("#i-top", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 0.5);
+      roll("#r1", T.roll, 1.0, 0.06);
+      // the reflection appears under the line, mirrored and faded...
+      tl.set("#r2", { scaleY: -1, transformOrigin: "50% 50%" }, 0);
+      tl.fromTo("#r2", { opacity: 0 }, { opacity: 1, duration: 0.35 }, T.refl);
+      // ...then flips upright and rolls into AT SOFTEC
+      tl.to("#r2", { scaleY: 1, duration: 0.55, ease: "power3.inOut" }, T.flip);
+      tl.to("#r2", { "--a": 1, "--b": 1, duration: 0.55 }, T.flip);
+      roll("#r2", T.flip, 0.9, 0.05);
+      const cols2 = q("#r2 .col");
+      tl.to(cols2.slice(0, 2), { x: -20, color: "#8a7d6e", duration: 0.4, ease: "power3.out" }, T.flip + 0.95);
+      tl.to(q("#r2 .col:nth-child(-n+2) span"), { fontWeight: 400, duration: 0.01 }, T.flip + 0.95);
+      tl.to(cols2.slice(2), { x: 12, duration: 0.4, ease: "power3.out" }, T.flip + 0.95);
+      tl.fromTo("#i-bot", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, T.label);
+      tl.to("#intro .art", { rotation: 8, transformOrigin: "540px 835px", duration: 4, ease: "none" }, 0);
+
+      // ---------- 2. Merch ----------
+      // The sponsor-table photo stays as it is; mugs and diaries are thrown onto it.
+      // Mugs and diaries are thrown onto the cup: they drop in from above the camera (big -> table size), the first right on
+      // the cup, then outward and faster, until they cover the frame. Land times: PILE_LAND(i), mirrored in scripts/score.py.
+      const PILE_N = 26;
+      const PILE_LAND = (i) => T.pile + 0.3 + 0.95 * Math.pow(i / (PILE_N - 1), 0.8);
+      const jit = (i, k) => Math.sin(i * 12.9898 + k * 78.233) * 0.5 + Math.sin(i * 4.1 + k * 1.7) * 0.5; // deterministic, -1..1
+      // [src, width, height] — diary, sponsor-table mug, gallery mug
+      const ITEMS = [
+        ["assets/images/kit_diary.png", 430, 599],
+        ["assets/images/mug_sharp.png", 420, 464],
+        ["assets/images/kit_mug.png", 410, 469],
+      ];
+      const KIND = (i) => [0, 1, 0, 2, 0, 0, 2, 0, 1, 0][i % 10]; // 4 in 10 are mugs, both kinds
+      const spots = [];
+      for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) spots.push([c * 330 + (r % 2) * 165 - 60, r * 390 - 60]);
+      spots.sort((a, b) => Math.hypot(a[0] - 540, a[1] - 960) - Math.hypot(b[0] - 540, b[1] - 960));
+      const pile = document.getElementById("pile");
+      for (let i = 0; i < PILE_N; i++) {
+        const [cx, cy] = i === 0 ? [540, 960] : spots[(i - 1) % spots.length];
+        const [src, w, h] = ITEMS[i === 0 ? 0 : KIND(i)];
+        const mug = src !== ITEMS[0][0];
+        const d = document.createElement("img");
+        d.className = "throw";
+        d.src = src;
+        d.alt = "";
+        d.style.width = w + "px";
+        d.style.left = cx - w / 2 + jit(i, 1) * 50 + "px";
+        d.style.top = cy - h / 2 + jit(i, 2) * 50 + "px";
+        d.style.zIndex = i;
+        pile.appendChild(d);
+        const rot = jit(i, 3) * (mug ? 40 : 24);
+        const spin = (jit(i, 4) < 0 ? -1 : 1) * (mug ? 110 : 35); // mugs tumble more than flat diaries
+        const land = PILE_LAND(i);
+        tl.set(d, { opacity: 1 }, land - 0.3); // solid at once: thrown, not faded in
+        tl.fromTo(d, { scale: 1.9, rotation: rot + spin, x: jit(i, 5) * 160, y: -220 },
+          { scale: 1, rotation: rot, x: 0, y: 0, duration: 0.3, ease: "power2.in", transformOrigin: "50% 50%" }, land - 0.3);
+        tl.to(d, { scale: 1.025, duration: 0.06, ease: "power1.out", yoyo: true, repeat: 1 }, land); // small thud on landing
+      }
+      // Handover: the merch wall dissolves into the photo, then zoom in on the mug.
+      tl.fromTo("#drop", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "sine.inOut" }, T.drop - 0.2);
+      tl.fromTo("#drop img", { scale: 1.05 }, { scale: 1.35, duration: 0.95, ease: "power2.out", transformOrigin: "43% 48%" }, T.drop - 0.2);
+
+      // ---------- 3. Photo dump: hard cuts, slight drift in each frame ----------
+      const frames = q("#dump .ph");
+      frames.forEach((f, i) => {
+        const a = CUTS[i];
+        const b = i + 1 < CUTS.length ? CUTS[i + 1] : T.clip;
+        tl.set(f, { opacity: 1 }, a);
+        tl.fromTo(f.querySelector("img"), { scale: 1.07 }, { scale: 1.0, duration: b - a, ease: "power2.out" }, a);
+        if (i > 0) tl.set(frames[i - 1], { opacity: 0 }, a);
+      });
+
+      // ---------- 4. Clip label ----------
+
+      // ---------- 5. Hero hold: slow push ----------
+      tl.fromTo("#hero img", { scale: 1.0 }, { scale: 1.08, duration: 1.5, ease: "none", transformOrigin: "50% 70%" }, T.hero);
+
+      // ---------- 6. End card ----------
+      const E = T.end;
+      tl.fromTo("#end .art .d", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut", stagger: 0.15 }, E);
+      tl.fromTo("#ec-mark", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "power3.out" }, E + 0.2);
+      tl.to("#ec-word", { clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.inOut" }, E + 0.6);
+      tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, E + 1.0);
+      tl.fromTo("#ec-thx", { opacity: 0 }, { opacity: 1, duration: 0.4 }, E + 1.15);
+      tl.fromTo("#ec-url", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, TYPE_AT - 0.2);
+      const URL = "tectsoft.com";
+      let k = TYPE_AT;
+      for (let i = 1; i <= URL.length; i++) {
+        tl.set("#ec-urltxt", { textContent: URL.slice(0, i) }, k);
+        k += GAPS[i - 1];
+      }
+      tl.to("#ec-caret", { opacity: 0, duration: 0.01, repeat: 5, yoyo: true, repeatDelay: 0.38 }, k + 0.2);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

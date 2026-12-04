@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en"
+  data-composition-variables='[{"id":"tagline","type":"string","label":"Tagline","default":"YOUR VISION. OUR TECHNOLOGY."},{"id":"website","type":"string","label":"Website","default":"tectsoft.com"},{"id":"email","type":"string","label":"Email","default":"hello@tectsoft.com"}]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #ece4d6;
+      }
+      #root {
+        /* Dull, light palette: nudes + muted accents, never bright. */
+        --ink: #25272c;
+        --ink-2: #6e6357;
+        --paper: #fbf9f5;
+        --screen: #f3efe8;
+        --blue: #0a6fce; /* TECTSOFT Logo Blue */
+        --terra: #a8684f;
+        --ochre: #a9843c;
+        --slate: #5f7a93;
+        --sage: #8fa58c;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background: #ece4d6;
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+      }
+      #scene,
+      #lens {
+        position: absolute;
+        inset: 0;
+      }
+      #cam {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 3400px;
+      }
+
+      /* ---------- Wall: muted Bauhaus wallpaper, soft window light from the left ---------- */
+      #wall {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 2450px;
+        background: url("assets/images/wallpaper.svg") 0 0 / 480px 480px;
+      }
+      #wall::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(to bottom, transparent 88%, rgba(60, 44, 28, 0.22)),
+          linear-gradient(100deg, rgba(255, 251, 244, 0.34), rgba(255, 251, 244, 0.08) 50%, rgba(70, 52, 34, 0.12));
+      }
+
+      /* ---------- 3D stages (desk, laptops): eye sits at the stage's top edge ---------- */
+      .stage {
+        position: absolute;
+        left: 0;
+        top: 2000px;
+        width: 1080px;
+        height: 1px;
+        perspective: 1800px;
+        perspective-origin: 540px 0px;
+      }
+      .world {
+        position: absolute;
+        left: 540px;
+        top: 700px;
+        width: 0;
+        height: 0;
+        transform-style: preserve-3d;
+      }
+      .world div,
+      .world i {
+        position: absolute;
+        transform-style: preserve-3d;
+      }
+      #desk {
+        left: -2000px;
+        top: 0;
+        width: 4000px;
+        height: 2500px;
+        transform-origin: 50% 0;
+        transform: translate3d(0, 0, -1100px) rotateX(90deg);
+        background:
+          linear-gradient(to bottom, rgba(255, 248, 236, 0.18), rgba(80, 52, 26, 0.1) 60%),
+          repeating-linear-gradient(0deg, rgba(96, 62, 30, 0.16) 0 2px, transparent 2px 380px),
+          repeating-linear-gradient(0deg, rgba(120, 82, 44, 0.07) 0 2px, transparent 2px 11px),
+          repeating-linear-gradient(0deg, rgba(255, 246, 230, 0.07) 0 6px, transparent 6px 29px),
+          repeating-linear-gradient(0deg, rgba(110, 72, 38, 0.05) 0 13px, transparent 13px 67px),
+          #cdac85;
+      }
+      #cshadow {
+        left: -520px;
+        top: 0;
+        width: 1040px;
+        height: 720px;
+        transform-origin: 50% 0;
+        transform: translate3d(0, -1px, -360px) rotateX(90deg);
+        background: radial-gradient(closest-side, rgba(52, 32, 14, 0.42), rgba(52, 32, 14, 0.16) 70%, transparent);
+      }
+
+      /* ---------- MacBook-style laptop built from CSS planes. Origin = front-centre of the base. ---------- */
+      .mb {
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+      }
+      .btop {
+        left: calc(var(--w) / -2);
+        top: 0;
+        width: var(--w);
+        height: var(--d);
+        transform-origin: 50% 0;
+        transform: translate3d(0, -18px, calc(var(--d) * -1)) rotateX(90deg);
+        border-radius: 16px;
+        background: linear-gradient(to bottom, var(--body2), var(--body) 30%, var(--body));
+      }
+      .kb {
+        left: 9%;
+        right: 9%;
+        top: 8%;
+        height: 44%;
+        border-radius: 8px;
+        background-color: #1c1d20;
+        background-image:
+          linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0 4px, transparent 4px),
+          linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0 4px, transparent 4px);
+        background-size: 7.14% 16.66%;
+        box-shadow: inset 0 0 0 5px var(--body2);
+      }
+      .tp {
+        left: 31%;
+        width: 38%;
+        top: 58%;
+        height: 34%;
+        border-radius: 12px;
+        background: var(--body2);
+        opacity: 0.55;
+      }
+      .bfront {
+        left: calc(var(--w) / -2);
+        top: -18px;
+        width: var(--w);
+        height: 18px;
+        border-radius: 0 0 14px 14px;
+        background: linear-gradient(to bottom, var(--body), var(--body2));
+      }
+      .bfront::after {
+        content: "";
+        position: absolute;
+        left: calc(50% - 60px);
+        top: 0;
+        width: 120px;
+        height: 6px;
+        border-radius: 0 0 6px 6px;
+        background: rgba(0, 0, 0, 0.16);
+      }
+      .lid {
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
+        transform-origin: 0 0;
+      }
+      .scr,
+      .lback {
+        left: calc(var(--w) / -2);
+        top: calc(var(--d) * -1);
+        width: var(--w);
+        height: var(--d);
+        border-radius: 22px 22px 6px 6px;
+        backface-visibility: hidden;
+      }
+      .scr {
+        background: #0f1012;
+        box-shadow: inset 0 0 0 2px var(--body2);
+      }
+      .lback {
+        transform: translateZ(-8px) rotateY(180deg);
+        background: linear-gradient(to top, var(--body2), var(--body) 55%, var(--body));
+      }
+      .ledge {
+        left: calc(var(--w) / -2);
+        top: calc(var(--d) * -1);
+        width: var(--w);
+        height: 8px;
+        transform-origin: 50% 0;
+        transform: rotateX(-90deg);
+        border-radius: 4px;
+        background: var(--body2);
+      }
+      .disp {
+        left: 16px;
+        right: 16px;
+        top: 16px;
+        bottom: 30px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--screen);
+        transform-style: flat !important;
+      }
+      .disp > * {
+        position: absolute;
+      }
+      .menubar {
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 26px;
+        background: rgba(37, 39, 44, 0.05);
+        font: 600 13px "Inter", sans-serif;
+        color: #6c6a66;
+      }
+      .menubar img {
+        position: absolute;
+        left: 14px;
+        top: 6px;
+        height: 14px;
+      }
+      .menubar span {
+        position: absolute;
+        right: 16px;
+        top: 5px;
+      }
+      .notch {
+        left: calc(50% - 70px);
+        top: 0;
+        width: 140px;
+        height: 26px;
+        border-radius: 0 0 12px 12px;
+        background: #0f1012;
+      }
+      .copy {
+        left: 0;
+        right: 0;
+        top: 54%;
+        transform: translateY(-50%);
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 96px;
+        line-height: 1;
+        letter-spacing: -0.025em;
+      }
+      .copy.two {
+        top: 60%;
+        font-size: 84px;
+        line-height: 1.02;
+      }
+      .icon {
+        left: calc(50% - 60px);
+        top: 13%;
+        width: 120px;
+        height: 120px;
+        overflow: visible;
+      }
+      .off {
+        inset: 0;
+        background: #0f1012;
+      }
+      .caret {
+        display: inline-block;
+        width: 8px;
+        height: 78px;
+        margin-left: 10px;
+        vertical-align: -6px;
+        background: var(--blue);
+      }
+      .fits {
+        color: var(--blue);
+      }
+
+      /* ---------- Props on the desk (drawn flat, behind the laptops) ---------- */
+      .prop {
+        position: absolute;
+        overflow: visible;
+      }
+
+      /* ---------- Contact card taped to the wall ---------- */
+      #card {
+        position: absolute;
+        left: 160px;
+        top: 520px;
+        width: 760px;
+        height: 1040px;
+        border-radius: 4px;
+        background: linear-gradient(170deg, #fdfbf8, #f6f2ec);
+        box-shadow:
+          0 34px 60px rgba(54, 38, 22, 0.22),
+          0 6px 14px rgba(54, 38, 22, 0.14);
+        text-align: center;
+      }
+      .tape {
+        position: absolute;
+        top: -26px;
+        width: 190px;
+        height: 54px;
+        background: rgba(222, 210, 188, 0.86);
+        clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 9%, 96% 0, 100% 10%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 91%, 4% 100%, 0 92%);
+      }
+      #tape1 {
+        left: -50px;
+      }
+      #tape2 {
+        right: -50px;
+      }
+      #card .lbl {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 96px;
+        font: 700 28px "Space Mono", monospace;
+        letter-spacing: 0.32em;
+        color: var(--ink-2);
+      }
+      #c-mark {
+        position: absolute;
+        left: calc(50% - 85px);
+        top: 170px;
+        width: 170px;
+      }
+      #c-word {
+        position: absolute;
+        left: calc(50% - 260px);
+        top: 352px;
+        width: 520px;
+      }
+      #c-rule {
+        position: absolute;
+        left: calc(50% - 50px);
+        top: 482px;
+        width: 100px;
+        height: 4px;
+        background: var(--blue);
+      }
+      #c-tag {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 520px;
+        font: 700 28px "Inter", sans-serif;
+        letter-spacing: 0.12em;
+        color: var(--ink-2);
+      }
+      .crow {
+        position: absolute;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        font: 600 46px "Outfit", sans-serif;
+        color: var(--ink);
+      }
+      .crow svg {
+        width: 44px;
+        height: 44px;
+        fill: none;
+        stroke: var(--blue);
+        stroke-width: 2.4;
+      }
+      #c-web {
+        top: 640px;
+      }
+      #c-mail {
+        top: 728px;
+        font-size: 40px;
+        color: #3f4148;
+      }
+      #c-btn {
+        position: absolute;
+        left: calc(50% - 220px);
+        top: 862px;
+        width: 440px;
+        height: 84px;
+        border-radius: 42px;
+        background: var(--blue);
+        color: #fff;
+        font: 700 28px/84px "Inter", sans-serif;
+        letter-spacing: 0.14em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.5" data-width="1080" data-height="1920">
+      <div id="scene" class="clip" data-start="0" data-duration="13.5" data-track-index="1" data-track-kind="graphics" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="lens">
+          <div id="cam">
+            <div id="wall"></div>
+
+            <!-- Contact card: printed, then taped to the wall -->
+            <div id="card">
+              <i id="tape1" class="tape"></i><i id="tape2" class="tape"></i>
+              <div class="lbl">CONTACT US</div>
+              <!-- Real logo artwork, light-background version; spelling is fixed: T-E-C-T-S-O-F-T. -->
+              <img id="c-mark" src="assets/images/tectsoft-mark-light.png" alt="TECTSOFT logo mark" />
+              <img id="c-word" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+              <i id="c-rule"></i>
+              <div id="c-tag" data-var-text="tagline">YOUR VISION. OUR TECHNOLOGY.</div>
+              <div id="c-web" class="crow">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19" /></svg>
+                <span data-var-text="website">tectsoft.com</span>
+              </div>
+              <div id="c-mail" class="crow">
+                <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M3 6.5l9 6.5 9-6.5" /></svg>
+                <span data-var-text="email">hello@tectsoft.com</span>
+              </div>
+              <div id="c-btn">TALK TO US TODAY</div>
+            </div>
+
+            <div id="deskStage" class="stage">
+              <div class="world">
+                <div id="desk"></div>
+                <div id="cshadow"></div>
+              </div>
+            </div>
+
+            <!-- Snake plant, back right -->
+            <svg id="plant" class="prop" style="left: 862px; top: 1990px; width: 260px; height: 520px" viewBox="0 0 260 520">
+              <ellipse cx="128" cy="512" rx="104" ry="12" fill="rgba(52,32,14,.25)" />
+              <path d="M112 380 C96 260 70 160 84 40 C112 150 128 260 132 380Z" fill="#6e8669" />
+              <path d="M128 380 C130 250 150 130 176 20 C182 150 160 270 148 380Z" fill="#7e9478" />
+              <path d="M100 380 C70 300 30 230 22 150 C64 210 98 290 120 380Z" fill="#8a9e83" />
+              <path d="M150 380 C178 300 220 240 236 170 C230 250 196 320 166 380Z" fill="#6a8064" />
+              <path d="M120 380 C116 300 112 230 124 120 C140 220 142 300 140 380Z" fill="#93a68c" />
+              <path d="M44 372 h168 l-16 136 a10 10 0 0 1 -10 9 h-116 a10 10 0 0 1 -10 -9z" fill="#b28066" />
+              <rect x="36" y="360" width="184" height="30" rx="6" fill="#a2725b" />
+            </svg>
+            <!-- Books + mug, back left -->
+            <svg id="books" class="prop" style="left: -30px; top: 2290px; width: 250px; height: 230px" viewBox="0 0 250 230">
+              <ellipse cx="120" cy="222" rx="130" ry="10" fill="rgba(52,32,14,.25)" />
+              <rect x="10" y="176" width="226" height="44" rx="4" fill="#8a9daf" />
+              <rect x="10" y="176" width="226" height="7" fill="rgba(255,255,255,.25)" />
+              <rect x="24" y="136" width="200" height="40" rx="4" fill="#d2bfa3" />
+              <rect x="210" y="140" width="10" height="32" fill="#f3eee6" />
+              <path d="M84 60 h78 v68 a10 10 0 0 1 -10 10 h-58 a10 10 0 0 1 -10 -10z" fill="#e8e1d6" />
+              <path d="M162 78 h12 a16 16 0 0 1 0 32 h-12" fill="none" stroke="#e8e1d6" stroke-width="9" />
+              <ellipse cx="123" cy="60" rx="39" ry="7" fill="#b7aa98" />
+            </svg>
+
+            <div id="lapStage" class="stage">
+              <div class="world">
+                <!-- Five laptops. Finishes set in the script (LAPS). -->
+                <div class="mb" id="l1">
+                  <div class="btop"><i class="kb"></i><i class="tp"></i></div>
+                  <div class="bfront"></div>
+                  <div class="lid">
+                    <div class="lback"></div>
+                    <div class="ledge"></div>
+                    <div class="scr">
+                      <div class="disp">
+                        <div class="menubar"><img src="assets/images/tectsoft-mark-light.png" alt="" /></div>
+                        <div class="notch"></div>
+                        <svg class="icon" viewBox="0 0 120 120" fill="none" stroke="#a8684f" stroke-width="5" stroke-linejoin="round">
+                          <g id="p1a"><rect x="30" y="14" width="66" height="84" rx="6" fill="#f3efe8" /></g>
+                          <g id="p1b"><rect x="22" y="22" width="66" height="84" rx="6" fill="#f3efe8" /></g>
+                          <g id="p1c">
+                            <rect x="14" y="30" width="66" height="84" rx="6" fill="#f3efe8" />
+                            <path d="M28 54h38M28 70h38M28 86h24" stroke-linecap="round" />
+                          </g>
+                        </svg>
+                        <div class="copy">Manual work.</div>
+                        <div class="off"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb" id="l2">
+                  <div class="btop"><i class="kb"></i><i class="tp"></i></div>
+                  <div class="bfront"></div>
+                  <div class="lid">
+                    <div class="lback"></div>
+                    <div class="ledge"></div>
+                    <div class="scr">
+                      <div class="disp">
+                        <div class="menubar"><img src="assets/images/tectsoft-mark-light.png" alt="" /></div>
+                        <div class="notch"></div>
+                        <svg class="icon" viewBox="0 0 120 120" fill="none" stroke-width="5">
+                          <rect class="bit" x="6" y="18" width="30" height="30" rx="5" stroke="#a9843c" />
+                          <rect class="bit" x="48" y="4" width="30" height="30" rx="5" stroke="#5f7a93" />
+                          <rect class="bit" x="88" y="26" width="30" height="30" rx="5" stroke="#a8684f" />
+                          <rect class="bit" x="20" y="72" width="30" height="30" rx="5" stroke="#5f7a93" />
+                          <rect class="bit" x="62" y="58" width="30" height="30" rx="5" stroke="#8fa58c" />
+                          <rect class="bit" x="96" y="88" width="30" height="30" rx="5" stroke="#a9843c" />
+                        </svg>
+                        <div class="copy">Messy data.</div>
+                        <div class="off"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb" id="l3">
+                  <div class="btop"><i class="kb"></i><i class="tp"></i></div>
+                  <div class="bfront"></div>
+                  <div class="lid">
+                    <div class="lback"></div>
+                    <div class="ledge"></div>
+                    <div class="scr">
+                      <div class="disp">
+                        <div class="menubar"><img src="assets/images/tectsoft-mark-light.png" alt="" /></div>
+                        <div class="notch"></div>
+                        <svg class="icon" viewBox="0 0 120 120" fill="none" stroke-width="7" stroke-linecap="round">
+                          <circle cx="60" cy="44" r="30" stroke="rgba(95,122,147,.22)" />
+                          <path id="spin" d="M60 14 A30 30 0 0 1 90 44" stroke="#5f7a93" />
+                          <rect x="-20" y="96" width="160" height="16" rx="8" stroke="#5f7a93" stroke-width="4" />
+                          <rect id="bar" x="-16" y="100" width="152" height="8" rx="4" fill="#5f7a93" stroke="none" />
+                        </svg>
+                        <div class="copy">Slow systems.</div>
+                        <div class="off"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb" id="l4">
+                  <div class="btop"><i class="kb"></i><i class="tp"></i></div>
+                  <div class="bfront"></div>
+                  <div class="lid">
+                    <div class="lback"></div>
+                    <div class="ledge"></div>
+                    <div class="scr">
+                      <div class="disp">
+                        <div class="menubar"><img src="assets/images/tectsoft-mark-light.png" alt="" /></div>
+                        <div class="notch"></div>
+                        <svg class="icon" viewBox="0 0 120 120" fill="none" stroke="#0a6fce" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                          <path id="cl" d="M38 34 L12 60 L38 86" />
+                          <path id="cs" d="M70 26 L50 94" />
+                          <path id="cr" d="M82 34 L108 60 L82 86" />
+                        </svg>
+                        <div class="copy">We build<i id="caret" class="caret"></i></div>
+                        <div class="off"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb" id="l5">
+                  <div class="btop"><i class="kb"></i><i class="tp"></i></div>
+                  <div class="bfront"></div>
+                  <div class="lid">
+                    <div class="lback"></div>
+                    <div class="ledge"></div>
+                    <div class="scr">
+                      <div class="disp">
+                        <div class="menubar"><img src="assets/images/tectsoft-mark-light.png" alt="" /></div>
+                        <div class="notch"></div>
+                        <svg class="icon" viewBox="0 0 120 120" stroke="none">
+                          <path transform="translate(62 28)" d="M0 0 H56 V64 H0 V44 A12 12 0 1 0 0 20 Z" fill="#8fa58c" />
+                          <path id="piece" transform="translate(6 28)" d="M0 0 H56 V20 A12 12 0 1 1 56 44 V64 H0 Z" fill="#0a6fce" />
+                        </svg>
+                        <div class="copy two">software<br />that <span class="fits">fits.</span></div>
+                        <div class="off"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <audio id="music" class="clip" src="assets/music/score.wav" data-start="0" data-duration="13.5" data-track-index="2" data-volume="0.9"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx/sfx.wav" data-start="0" data-duration="13.5" data-track-index="3" data-volume="0.85"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Cues (seconds). scripts/score.py asserts these stay in step.
+      const STEP = 1.5; // one laptop per 2 beats at 80 bpm; each lid shuts on the beat
+      const TILT = 7.8; // camera tilts up to the wall
+      const CARD = 8.75; // card arrives
+      const TAPE = [9.6, 9.75];
+      const END = 13.5;
+
+      // MacBook finishes, bottom to top: silver, midnight, starlight, space grey, dull sky.
+      const LAPS = [
+        { id: "l1", w: 760, body: "#c9cbce", body2: "#a7aaaf", dx: 0, ry: 0, from: 0 },
+        { id: "l2", w: 744, body: "#454d59", body2: "#2f353f", dx: 12, ry: -1.4, from: 1 },
+        { id: "l3", w: 776, body: "#d9d0c2", body2: "#bcb1a1", dx: -10, ry: 1.1, from: -1 },
+        { id: "l4", w: 752, body: "#909297", body2: "#717379", dx: 8, ry: -0.8, from: 1 },
+        { id: "l5", w: 768, body: "#abb8c4", body2: "#8c9aa7", dx: -4, ry: 0.5, from: -1 },
+      ];
+      const Z = 260, // laptops sit this far in front of the world origin
+        H = 26, // closed laptop height: base 18 + lid 8
+        OPEN = 14,
+        SHUT = -90;
+      const CAM0 = -1340;
+
+      LAPS.forEach((L, i) => {
+        const el = document.getElementById(L.id);
+        const d = Math.round(L.w * 0.68);
+        el.style.setProperty("--w", L.w + "px");
+        el.style.setProperty("--d", d + "px");
+        el.style.setProperty("--body", L.body);
+        el.style.setProperty("--body2", L.body2);
+        gsap.set(el, { x: i ? L.from * 1600 : 0, y: -H * i, z: Z, rotationY: L.ry });
+        gsap.set(el.querySelector(".lid"), { y: -18, z: -d, rotationX: i ? OPEN : SHUT });
+        gsap.set(el.querySelector(".off"), { opacity: i ? 0 : 1 });
+      });
+      gsap.set("#cam", { y: CAM0 });
+      gsap.set("#lens", { transformOrigin: "540px 1150px", scale: 1.16 }); // closer on the desk, opens out on the tilt
+      gsap.set("#card", { y: -1500, rotation: -9 });
+      gsap.set(".tape", { opacity: 0, scale: 1.3 });
+      gsap.set("#tape1", { rotation: -34 });
+      gsap.set("#tape2", { rotation: 34 });
+
+      const q = (id, s) => document.getElementById(id).querySelector(s);
+
+      // L1: the lid opens and the screen wakes.
+      tl.to(q("l1", ".lid"), { rotationX: OPEN, duration: 0.6, ease: "power3.out" }, 0.05);
+      tl.to(q("l1", ".off"), { opacity: 0, duration: 0.3, ease: "power1.out" }, 0.3);
+
+      for (let k = 1; k < LAPS.length; k++) {
+        const shut = STEP * k; // the lid below lands on this beat
+        const prev = LAPS[k - 1].id,
+          L = LAPS[k];
+        tl.to(q(prev, ".off"), { opacity: 1, duration: 0.18, ease: "none" }, shut - 0.3);
+        tl.set(q(prev, ".disp"), { opacity: 0 }, shut - 0.1); // screen is black and face-down from here
+        tl.to(q(prev, ".lid"), { rotationX: SHUT, duration: 0.32, ease: "power2.in" }, shut - 0.32);
+        tl.to("#" + L.id, { x: L.dx, duration: 0.5, ease: "power3.out" }, shut - 0.12);
+        tl.from("#" + L.id, { y: -H * k - 46, duration: 0.5, ease: "power2.in", immediateRender: false }, shut - 0.12);
+        tl.to("#cam", { y: CAM0 + 22 * k, duration: 0.6, ease: "power2.inOut" }, shut);
+      }
+
+      // Little screen illustrations.
+      tl.to("#p1c", { x: -5, y: 6, rotation: -4, svgOrigin: "47 72", duration: 0.35, ease: "sine.inOut", repeat: 3, yoyo: true }, 0.55);
+      tl.to("#p1b", { x: 3, y: -3, duration: 0.35, ease: "sine.inOut", repeat: 3, yoyo: true }, 0.65);
+      tl.to("#l2 .bit", { rotation: (i) => [12, -10, 16, -14, 9, -12][i], transformOrigin: "50% 50%", duration: 0.3, ease: "sine.inOut", stagger: 0.05, repeat: 3, yoyo: true }, 1.65);
+      tl.fromTo("#spin", { rotation: 0 }, { rotation: 720, svgOrigin: "60 44", duration: 1.6, ease: "none" }, 2.9);
+      tl.fromTo("#bar", { scaleX: 0.06 }, { scaleX: 0.14, svgOrigin: "-16 104", duration: 1.6, ease: "power1.out" }, 2.9);
+      tl.from(["#cl", "#cr"], { x: (i) => (i ? -16 : 16), opacity: 0, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 4.6);
+      tl.from("#cs", { opacity: 0, rotation: -20, svgOrigin: "60 60", duration: 0.4, ease: "power3.out" }, 4.7);
+      tl.to("#caret", { opacity: 0, duration: 0.25, ease: "steps(1)", repeat: 5, yoyo: true }, 4.65);
+      tl.from("#piece", { x: -46, duration: 0.55, ease: "power3.out" }, 6.45);
+
+      // Camera tilts up the wallpaper; the card is put up and taped.
+      tl.to("#cam", { y: -110, duration: 1.3, ease: "power3.inOut" }, TILT);
+      tl.to("#lens", { scale: 1, duration: 1.3, ease: "power3.inOut" }, TILT);
+      tl.to("#card", { y: 0, rotation: -1.4, duration: 0.75, ease: "power3.out" }, CARD);
+      TAPE.forEach((t, i) => tl.to("#tape" + (i + 1), { opacity: 1, scale: 1, duration: 0.16, ease: "power2.out" }, t));
+      tl.to("#lens", { scale: 1.05, duration: END - TAPE[1], ease: "sine.inOut" }, TAPE[1]);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

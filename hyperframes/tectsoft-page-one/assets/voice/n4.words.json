@@ -1,0 +1,68 @@
+[
+  {
+    "text": "We",
+    "start": 0.04,
+    "end": 0.12,
+    "id": "w0"
+  },
+  {
+    "text": "search,",
+    "start": 0.12,
+    "end": 0.6,
+    "id": "w1"
+  },
+  {
+    "text": "tap",
+    "start": 0.66,
+    "end": 0.79,
+    "id": "w2"
+  },
+  {
+    "text": "one",
+    "start": 0.79,
+    "end": 0.97,
+    "id": "w3"
+  },
+  {
+    "text": "of",
+    "start": 0.97,
+    "end": 1.06,
+    "id": "w4"
+  },
+  {
+    "text": "the",
+    "start": 1.1,
+    "end": 1.27,
+    "id": "w5"
+  },
+  {
+    "text": "top",
+    "start": 1.27,
+    "end": 1.45,
+    "id": "w6"
+  },
+  {
+    "text": "results",
+    "start": 1.45,
+    "end": 1.89,
+    "id": "w7"
+  },
+  {
+    "text": "and",
+    "start": 1.89,
+    "end": 2.07,
+    "id": "w8"
+  },
+  {
+    "text": "move",
+    "start": 2.07,
+    "end": 2.32,
+    "id": "w9"
+  },
+  {
+    "text": "on.",
+    "start": 2.32,
+    "end": 2.55,
+    "id": "w10"
+  }
+]

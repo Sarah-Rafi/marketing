@@ -1,0 +1,26 @@
+[
+  {
+    "text": "Page",
+    "start": 0.06,
+    "end": 0.31,
+    "id": "w0"
+  },
+  {
+    "text": "2",
+    "start": 0.31,
+    "end": 0.54,
+    "id": "w1"
+  },
+  {
+    "text": "gets",
+    "start": 0.54,
+    "end": 0.78,
+    "id": "w2"
+  },
+  {
+    "text": "nothing.",
+    "start": 0.84,
+    "end": 1.4,
+    "id": "w3"
+  }
+]
