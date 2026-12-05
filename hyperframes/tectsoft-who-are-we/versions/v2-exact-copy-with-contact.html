@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Jost";
+        src: url("assets/fonts/Jost.ttf");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "Gochi Hand";
+        src: url("assets/fonts/GochiHand.ttf");
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #e6daff;
+      }
+      /* Shot-for-shot copy of the reference reel; only the colours change:
+         yellow -> violet, black -> lilac, white stays white. */
+      #root {
+        --violet: #6c3ce9;
+        --lilac: #e6daff;
+        --white: #ffffff;
+        --ink: #1b1233;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background: var(--lilac);
+        font-family: "Jost", sans-serif;
+        color: var(--ink);
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .white {
+        background: var(--white);
+      }
+      .lilac {
+        background: var(--lilac);
+      }
+      .line {
+        position: absolute;
+        left: 0;
+        width: 1080px;
+        text-align: center;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      /* ---------- WHO ARE WE? flicker ---------- */
+      #q-bg {
+        position: absolute;
+        inset: 0;
+        background: var(--lilac);
+      }
+      #q {
+        top: 928px;
+        font-size: 60px;
+        letter-spacing: 0.065em;
+        opacity: 0;
+      }
+
+      /* ---------- WE DO cards ---------- */
+      .head {
+        font-size: 118px;
+        letter-spacing: -0.06em;
+      }
+      .tag {
+        position: absolute;
+        width: 780px;
+        height: 164px;
+        margin-left: -390px;
+        margin-top: -82px;
+        background: var(--violet);
+        transform: rotate(2.55deg);
+      }
+      .tag b {
+        display: block;
+        width: 100%;
+        font-family: "Gochi Hand", cursive;
+        font-weight: 400;
+        font-size: 112px;
+        line-height: 176px;
+        text-align: center;
+        color: #fff;
+        letter-spacing: 0.04em;
+        transform: rotate(-1deg);
+      }
+
+      /* ---------- single lines ---------- */
+      .small {
+        font-size: 59px;
+      }
+      /* end card: logo, name, website, email (hard cuts, like the rest of the edit) */
+      #logo,
+      #name,
+      #web,
+      #mail {
+        opacity: 0; /* each lands on its frame via tl.set below */
+      }
+      #logo {
+        position: absolute;
+        left: 439px;
+        top: 690px;
+        width: 202px;
+      }
+      #name {
+        position: absolute;
+        left: 230px;
+        top: 900px;
+        width: 620px;
+      }
+      #web {
+        top: 1070px;
+        font-size: 58px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+      }
+      #mail {
+        top: 1150px;
+        font-size: 42px;
+        font-weight: 500;
+        color: var(--violet);
+        letter-spacing: 0.02em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <!-- 0-3.2 s: WHO ARE WE? (background + size change every few frames, table INTRO below) -->
+      <div id="s-intro" class="layer clip" data-start="0" data-duration="3.1833" data-track-index="1">
+        <div id="q-bg"></div>
+        <div id="q" class="line">WHO ARE WE?</div>
+      </div>
+
+      <!-- WE DO cards: frame-exact cuts from the reference (start = (frame - 0.5) / 30) -->
+      <div id="c1" class="layer white clip" data-start="3.1833" data-duration="0.8" data-track-index="2">
+        <div class="line head" style="top: 741px; left: -19.5px">WE DO</div>
+        <div class="tag" style="left: 540.5px; top: 1008.5px"><b>Impactful</b></div>
+      </div>
+      <div id="c2" class="layer lilac clip" data-start="3.9833" data-duration="0.8" data-track-index="2">
+        <div class="line head" style="top: 731px; left: -15.5px">WE DO</div>
+        <div class="tag" style="left: 558px; top: 1002.5px"><b>Execution</b></div>
+      </div>
+      <div id="c3" class="layer white clip" data-start="4.7833" data-duration="0.8333" data-track-index="2">
+        <div id="c3-head" class="line head" style="top: 757px; left: -3.5px">WE DO</div>
+        <div class="tag" style="left: 532px; top: 1019px"><b>Different</b></div>
+      </div>
+      <div id="c4" class="layer lilac clip" data-start="5.6167" data-duration="0.7667" data-track-index="2">
+        <div class="line head" style="top: 741px; left: -24px">WE DO</div>
+        <div class="tag" style="left: 574px; top: 1019px"><b>Effortless</b></div>
+      </div>
+      <div id="c5" class="layer white clip" data-start="6.3833" data-duration="0.8333" data-track-index="2">
+        <div class="line head" style="top: 773px; left: 12px">WE DO</div>
+        <div class="tag" style="left: 574px; top: 1042px"><b>Systemized</b></div>
+      </div>
+      <div id="c6" class="layer lilac clip" data-start="7.2167" data-duration="0.7667" data-track-index="2">
+        <div class="line head" style="top: 758px; left: -13.5px">WE DO</div>
+        <div class="tag" style="left: 558.5px; top: 1030px"><b>Operational</b></div>
+      </div>
+      <div id="c7" class="layer white clip" data-start="7.9833" data-duration="0.8333" data-track-index="2">
+        <div id="c7-head" class="line head" style="top: 749px; left: 12px">WE DO</div>
+        <div class="tag" style="left: 574px; top: 1015px"><b>Next Level</b></div>
+      </div>
+
+      <!-- closing lines -->
+      <div id="s-others" class="layer lilac clip" data-start="8.8167" data-duration="0.8333" data-track-index="3">
+        <div id="others" class="line small" style="top: 926px; left: 6px">WE DO WHAT OTHERS DON’T</div>
+      </div>
+      <div id="s-future" class="layer white clip" data-start="9.65" data-duration="0.8667" data-track-index="3">
+        <div id="future" class="line small" style="top: 930px; left: 15.5px">THE FUTURE OF OPERATIONS.</div>
+      </div>
+      <div id="s-its" class="layer white clip" data-start="10.5167" data-duration="0.9" data-track-index="3">
+        <div id="its" class="line small" style="font-size: 63px; top: 956px; left: 1px">IT'S</div>
+      </div>
+      <div id="s-logo" class="layer lilac clip" data-start="11.4167" data-duration="3.5833" data-track-index="4">
+        <img id="logo" src="assets/images/tectsoft-mark-light.png" alt="TECTSOFT logo mark" />
+        <img id="name" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+        <div id="web" class="line">tectsoft.com</div>
+        <div id="mail" class="line">hello@tectsoft.com</div>
+      </div>
+
+      <audio id="track" class="clip" src="assets/audio/track.wav" data-start="0" data-track-index="8" data-volume="1"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const at = (f) => (f - 0.5) / 30; // a set lands half a frame before the frame it belongs to
+
+      // Intro, measured from the reference frame by frame (scripts/intro_table.py):
+      // [frame, bg, text (0 none, 1 normal, 2 inverted), glyph width px, centre x, centre y]
+      const INTRO = [
+        [0, "K", 0, 0, 0, 0], [3, "K", 1, 489, 553.5, 970.5], [5, "Y", 1, 549, 565.5, 966], [8, "W", 0, 0, 0, 0],
+        [9, "K", 1, 609, 553.5, 988.5], [12, "Y", 1, 669, 568.5, 975], [15, "K", 1, 732, 576, 982.5], [18, "Y", 1, 792, 570, 994.5],
+        [21, "K", 1, 855, 562.5, 988.5], [24, "Y", 1, 884, 553.5, 978.5], [25, "Y", 1, 900, 553.5, 975.8], [26, "Y", 1, 923, 553.5, 979],
+        [27, "K", 1, 975, 559.5, 955.5], [29, "W", 0, 0, 0, 0], [30, "Y", 1, 1017, 553.5, 1011], [33, "K", 1, 1089, 553.5, 969],
+        [36, "Y", 1, 1017, 553.5, 1011], [38, "W", 0, 0, 0, 0], [39, "K", 1, 975, 559.5, 955.5], [40, "G", 1, 975, 559.5, 955.5],
+        [41, "Y", 1, 935, 553.5, 979.8], [42, "Y", 1, 908, 553.5, 976.1], [43, "Y", 1, 894, 553.5, 978.4], [44, "K", 1, 855, 562.5, 988.5],
+        [47, "Y", 1, 792, 570, 994.5], [50, "K", 1, 732, 576, 982.5], [53, "Y", 1, 669, 568.5, 975], [56, "K", 1, 609, 553.5, 988.5],
+        [59, "Y", 1, 549, 565.5, 966], [62, "W", 0, 0, 0, 0], [63, "K", 1, 489, 553.5, 970.5], [64, "G", 1, 548, 553.5, 960.6],
+        [65, "Y", 1, 546, 549, 949.5], [68, "K", 1, 609, 538.5, 973.5], [71, "Y", 0, 0, 0, 0], [72, "Y", 1, 669, 553.5, 958.5],
+        [74, "K", 0, 0, 0, 0], [75, "K", 1, 732, 561, 966], [77, "Y", 2, 729, 562.5, 966], [78, "Y", 1, 792, 552, 978],
+        [80, "K", 0, 0, 0, 0], [81, "K", 1, 855, 547.5, 972], [83, "Y", 2, 852, 546, 972], [84, "Y", 1, 915, 541.5, 927],
+        [86, "W", 1, 915, 544.5, 927], [87, "K", 1, 978, 543, 939], [89, "W", 0, 0, 0, 0], [90, "Y", 1, 1035, 547.5, 993],
+        [93, "K", 1, 1110, 553.5, 993],
+      ];
+      const BG = { Y: "#6c3ce9", K: "#e6daff", W: "#ffffff", G: "#cdbdf6" };
+      const TXT = { Y: ["#ffffff", "#1b1233"], K: ["#1b1233"], W: ["#1b1233"], G: ["#1b1233"] };
+      // #q at scale 1: glyph box width W0, glyph centre (CX, CY) — calibrated from a snapshot
+      const W0 = 488, CX = 536, CY = 956;
+      INTRO.forEach(([f, bg, txt, w, cx, cy]) => {
+        tl.set("#q-bg", { backgroundColor: BG[bg] }, at(f));
+        if (!txt) tl.set("#q", { opacity: 0 }, at(f));
+        else tl.set("#q", { opacity: 1, color: TXT[bg][txt - 1], scale: w / W0, x: cx - CX, y: cy - CY, transformOrigin: `${CX}px ${CY - 928}px` }, at(f));
+      });
+
+      // One-frame beats from the reference: Different loses its heading a frame early, Next Level's heading lands a frame late.
+      tl.set("#c3-head", { opacity: 0 }, at(168));
+      tl.set("#c7-head", { opacity: 0 }, 0);
+      tl.set("#c7-head", { opacity: 1 }, at(241));
+      // Frame-exact blanks: 265 (before OTHERS), 290 (before FUTURE), 343-356 (before the logo)
+      tl.set("#others", { opacity: 0 }, 0);
+      tl.set("#others", { opacity: 1 }, at(266));
+      tl.set("#future", { opacity: 0 }, 0);
+      tl.set("#future", { opacity: 1 }, at(291));
+      tl.set(["#logo", "#name"], { opacity: 1 }, at(357));
+      // website + email land on the next beats, then hold so they can be read
+      tl.set("#web", { opacity: 1 }, at(372));
+      tl.set("#mail", { opacity: 1 }, at(384));
+      tl.set({}, {}, 15);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
