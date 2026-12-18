@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      
+.bx { position: absolute; overflow: hidden; }
+.in { position: absolute; inset: 0; }
+.m { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+#mug { position: absolute; left: 200px; top: 600px; width: 640px; height: auto; filter: none; }
+#end { position: absolute; inset: 0; z-index: 50; background: linear-gradient(180deg, #0b2547 0%, #06162b 55%, #040d1c 100%); }
+#end .in { position: absolute; left: 0; right: 0; top: 760px; display: flex; flex-direction: column; align-items: center; }
+#ec-mark { width: 190px; height: auto; }
+#ec-word { width: 560px; height: auto; margin-top: 34px; clip-path: inset(0 100% 0 0); }
+#ec-rule { width: 420px; height: 3px; background: #3c94dd; margin-top: 44px; transform-origin: 50% 50%; }
+#ec-url { margin-top: 40px; font: 500 46px/1 "Inter", sans-serif; color: #ffffff; letter-spacing: 0.01em; height: 56px; }
+#ec-caret { display: inline-block; width: 3px; height: 46px; background: #3c94dd; margin-left: 4px; vertical-align: -6px; }
+#ec-mail { margin-top: 18px; font: 400 34px/1 "Inter", sans-serif; color: #d5e2f1; letter-spacing: 0.02em; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.33" data-width="1080" data-height="1920">
+      <div class="clip bx" data-start="0" data-duration="0.17" data-track-index="1" style="left:0px;top:0px;width:1080px;height:1920px;z-index:1"><div id="b1" class="in"><img class="m" src="assets/photos/IMG_0881.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="0.17" data-duration="0.13" data-track-index="2" style="left:0px;top:0px;width:1080px;height:1920px;z-index:2"><div id="b2" class="in"><img class="m" src="assets/photos/IMG_0807.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="0.3" data-duration="0.10" data-track-index="3" style="left:0px;top:0px;width:1080px;height:1920px;z-index:3"><div id="b3" class="in"><img class="m" src="assets/photos/IMG_0900.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="0.4" data-duration="0.10" data-track-index="4" style="left:0px;top:0px;width:1080px;height:1920px;z-index:4"><div id="b4" class="in"><img class="m" src="assets/photos/IMG_0884.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="0.5" data-duration="0.10" data-track-index="5" style="left:0px;top:0px;width:1080px;height:1920px;z-index:5"><div id="b5" class="in"><img class="m" src="assets/photos/IMG_2062.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="0.6" data-duration="0.10" data-track-index="6" style="left:0px;top:0px;width:1080px;height:1920px;z-index:6"><div id="b6" class="in"><img class="m" src="assets/photos/IMG_0975.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="0.7" data-duration="0.10" data-track-index="7" style="left:0px;top:0px;width:1080px;height:1920px;z-index:7"><div id="b7" class="in"><img class="m" src="assets/photos/IMG_0959.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="0.8" data-duration="0.80" data-track-index="8" style="left:0px;top:0px;width:1080px;height:1920px;z-index:8"><div id="b8" class="in"><img class="m" src="assets/photos/IMG_0881.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <img id="mug" class="clip" src="assets/cutouts/IMG_0786.png" alt="TECTSOFT mug" data-start="0" data-duration="1.60" data-track-index="9" style="z-index:9" />
+      <div class="clip bx" data-start="0.85" data-duration="1.65" data-track-index="10" style="left:0px;top:640px;width:1080px;height:640px;z-index:10"><div id="b10" class="in"><img class="m" src="assets/photos/IMG_0846.jpg" alt="" style="object-position:50% 55%" /></div></div>
+      <div class="clip bx" data-start="1.17" data-duration="1.33" data-track-index="11" style="left:0px;top:0px;width:1080px;height:640px;z-index:11"><div id="b11" class="in"><img class="m" src="assets/photos/IMG_0838.jpg" alt="" style="object-position:50% 45%" /></div></div>
+      <div class="clip bx" data-start="1.5" data-duration="1.00" data-track-index="12" style="left:0px;top:1280px;width:1080px;height:640px;z-index:12"><div id="b12" class="in"><img class="m" src="assets/photos/IMG_2272.jpg" alt="" style="object-position:50% 60%" /></div></div>
+      <div class="clip bx" data-start="2.0" data-duration="1.05" data-track-index="13" style="left:0px;top:0px;width:216px;height:1920px;z-index:13"><div id="b13" class="in"><img class="m" src="assets/photos/IMG_0853.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="2.9" data-duration="1.05" data-track-index="14" style="left:0px;top:0px;width:216px;height:1920px;z-index:14"><div id="b14" class="in"><img class="m" src="assets/photos/IMG_2307.jpg" alt="" style="object-position:45% 50%" /></div></div>
+      <div class="clip bx" data-start="2.1" data-duration="1.03" data-track-index="15" style="left:216px;top:0px;width:216px;height:1920px;z-index:15"><div id="b15" class="in"><img class="m" src="assets/photos/IMG_1790.jpg" alt="" style="object-position:40% 50%" /></div></div>
+      <div class="clip bx" data-start="2.98" data-duration="0.97" data-track-index="16" style="left:216px;top:0px;width:216px;height:1920px;z-index:16"><div id="b16" class="in"><img class="m" src="assets/photos/IMG_2104.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="2.2" data-duration="1.01" data-track-index="17" style="left:432px;top:0px;width:216px;height:1920px;z-index:17"><div id="b17" class="in"><img class="m" src="assets/photos/IMG_0794.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="3.06" data-duration="0.89" data-track-index="18" style="left:432px;top:0px;width:216px;height:1920px;z-index:18"><div id="b18" class="in"><img class="m" src="assets/photos/IMG_1009.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="2.3" data-duration="0.99" data-track-index="19" style="left:648px;top:0px;width:216px;height:1920px;z-index:19"><div id="b19" class="in"><img class="m" src="assets/photos/IMG_0874.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="3.1399999999999997" data-duration="0.81" data-track-index="20" style="left:648px;top:0px;width:216px;height:1920px;z-index:20"><div id="b20" class="in"><img class="m" src="assets/photos/IMG_2344.jpg" alt="" style="object-position:45% 50%" /></div></div>
+      <div class="clip bx" data-start="2.4" data-duration="0.97" data-track-index="21" style="left:864px;top:0px;width:216px;height:1920px;z-index:21"><div id="b21" class="in"><img class="m" src="assets/photos/IMG_2316.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="3.2199999999999998" data-duration="0.73" data-track-index="22" style="left:864px;top:0px;width:216px;height:1920px;z-index:22"><div id="b22" class="in"><img class="m" src="assets/photos/IMG_0957.jpg" alt="" style="object-position:50% 50%" /></div></div>
+      <div class="clip bx" data-start="3.65" data-duration="1.05" data-track-index="23" style="left:0px;top:0px;width:1080px;height:320px;z-index:23"><div id="b23" class="in"><img class="m" src="assets/photos/IMG_0807.jpg" alt="" style="object-position:50% 35%" /></div></div>
+      <div class="clip bx" data-start="3.6999999999999997" data-duration="1.00" data-track-index="24" style="left:0px;top:320px;width:1080px;height:320px;z-index:24"><div id="b24" class="in"><img class="m" src="assets/photos/IMG_0975.jpg" alt="" style="object-position:50% 41%" /></div></div>
+      <div class="clip bx" data-start="3.75" data-duration="0.95" data-track-index="25" style="left:0px;top:640px;width:1080px;height:320px;z-index:25"><div id="b25" class="in"><img class="m" src="assets/photos/IMG_2232.jpg" alt="" style="object-position:50% 47%" /></div></div>
+      <div class="clip bx" data-start="3.8" data-duration="0.90" data-track-index="26" style="left:0px;top:960px;width:1080px;height:320px;z-index:26"><div id="b26" class="in"><img class="m" src="assets/photos/IMG_0984.jpg" alt="" style="object-position:50% 53%" /></div></div>
+      <div class="clip bx" data-start="3.85" data-duration="0.85" data-track-index="27" style="left:0px;top:1280px;width:1080px;height:320px;z-index:27"><div id="b27" class="in"><img class="m" src="assets/photos/IMG_0913.jpg" alt="" style="object-position:50% 59%" /></div></div>
+      <div class="clip bx" data-start="3.9" data-duration="0.80" data-track-index="28" style="left:0px;top:1600px;width:1080px;height:320px;z-index:28"><div id="b28" class="in"><img class="m" src="assets/photos/IMG_2060.jpg" alt="" style="object-position:50% 65%" /></div></div>
+      <div class="bx" style="left:0px;top:0px;width:1080px;height:1920px;z-index:29"><div id="b29" class="in"><video id="b29v" class="clip m" src="assets/clips/IMG_0904.mp4" data-start="4.55" data-duration="1.00" data-media-start="2.0" data-track-index="29" muted playsinline style="object-position:50% 50%"></video></div></div>
+      <div class="clip bx" data-start="5.3" data-duration="0.90" data-track-index="30" style="left:0px;top:0px;width:1080px;height:1920px;z-index:30"><div id="b30" class="in"><img class="m" src="assets/photos/IMG_2275.jpg" alt="" style="object-position:50% 40%" /></div></div>
+    <div id="end" class="clip" data-start="6.2" data-duration="1.13" data-track-index="40">
+      <div class="in">
+        <img id="ec-mark" src="assets/brand/tectsoft-mark.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/brand/tectsoft-wordmark.png" alt="TECTSOFT" />
+        <div id="ec-rule"></div>
+        <div id="ec-url"><span id="ec-urltxt"></span><span id="ec-caret"></span></div>
+        <div id="ec-mail">hello@tectsoft.com</div>
+      </div>
+    </div>
+    <audio id="music" class="clip" src="assets/audio/r03.wav" data-start="0" data-duration="7.33" data-track-index="60" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#b10", { xPercent: 100, duration: 0.18, ease: "power3.out" }, 0.85);
+      tl.from("#b11", { xPercent: -100, duration: 0.18, ease: "power3.out" }, 1.17);
+      tl.from("#b12", { xPercent: 100, duration: 0.18, ease: "power3.out" }, 1.5);
+      tl.from("#b13", { yPercent: -100, duration: 0.14, ease: "power3.out" }, 2.00);
+      tl.from("#b14", { yPercent: -100, duration: 0.14, ease: "power3.out" }, 2.90);
+      tl.from("#b15", { yPercent: -100, duration: 0.14, ease: "power3.out" }, 2.10);
+      tl.from("#b16", { yPercent: 100, duration: 0.14, ease: "power3.out" }, 2.98);
+      tl.from("#b17", { yPercent: -100, duration: 0.14, ease: "power3.out" }, 2.20);
+      tl.from("#b18", { yPercent: -100, duration: 0.14, ease: "power3.out" }, 3.06);
+      tl.from("#b19", { yPercent: -100, duration: 0.14, ease: "power3.out" }, 2.30);
+      tl.from("#b20", { yPercent: 100, duration: 0.14, ease: "power3.out" }, 3.14);
+      tl.from("#b21", { yPercent: -100, duration: 0.14, ease: "power3.out" }, 2.40);
+      tl.from("#b22", { yPercent: -100, duration: 0.14, ease: "power3.out" }, 3.22);
+      tl.from("#b23", { xPercent: -100, duration: 0.16, ease: "power3.out" }, 3.65);
+      tl.to("#b23", { x: 70, duration: 0.10, ease: "steps(2)", yoyo: true, repeat: 1 }, 4.15);
+      tl.from("#b24", { xPercent: 100, duration: 0.16, ease: "power3.out" }, 3.70);
+      tl.to("#b24", { x: -70, duration: 0.10, ease: "steps(2)", yoyo: true, repeat: 1 }, 4.18);
+      tl.from("#b25", { xPercent: -100, duration: 0.16, ease: "power3.out" }, 3.75);
+      tl.to("#b25", { x: 70, duration: 0.10, ease: "steps(2)", yoyo: true, repeat: 1 }, 4.21);
+      tl.from("#b26", { xPercent: 100, duration: 0.16, ease: "power3.out" }, 3.80);
+      tl.to("#b26", { x: -70, duration: 0.10, ease: "steps(2)", yoyo: true, repeat: 1 }, 4.24);
+      tl.from("#b27", { xPercent: -100, duration: 0.16, ease: "power3.out" }, 3.85);
+      tl.to("#b27", { x: 70, duration: 0.10, ease: "steps(2)", yoyo: true, repeat: 1 }, 4.27);
+      tl.from("#b28", { xPercent: 100, duration: 0.16, ease: "power3.out" }, 3.90);
+      tl.to("#b28", { x: -70, duration: 0.10, ease: "steps(2)", yoyo: true, repeat: 1 }, 4.30);
+      tl.from("#b29", { yPercent: 100, duration: 0.2, ease: "power3.out" }, 4.55);
+      tl.from("#b30", { xPercent: -100, duration: 0.22, ease: "power3.inOut" }, 5.30);
+      tl.fromTo("#b30 .m", { scale: 1.0 }, { scale: 1.06, duration: 0.90, ease: "none" }, 5.30);
+      (() => {
+        const E = 6.2, K = 0.55;
+        tl.fromTo("#ec-mark", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35 * K, ease: "power3.out" }, E + 0.05);
+        tl.to("#ec-word", { clipPath: "inset(0 0% 0 0)", duration: 0.45 * K, ease: "power3.inOut" }, E + 0.25 * K);
+        tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.35 * K, ease: "power3.out" }, E + 0.55 * K);
+        tl.fromTo("#ec-mail", { opacity: 0 }, { opacity: 1, duration: 0.3 * K }, E + 0.7 * K);
+        const URL = "tectsoft.com";
+        let t = E + 0.6 * K;
+        for (let i = 1; i <= URL.length; i++) { tl.set("#ec-urltxt", { textContent: URL.slice(0, i) }, t); t += 0.045 * K; }
+        tl.to("#ec-caret", { opacity: 0, duration: 0.01, repeat: 3, yoyo: true, repeatDelay: 0.22 }, t + 0.1);
+      })();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .ph { position: absolute; object-fit: cover; }
+#end { position: absolute; inset: 0; z-index: 50; background: linear-gradient(180deg, #0b2547 0%, #06162b 55%, #040d1c 100%); }
+#end .in { position: absolute; left: 0; right: 0; top: 760px; display: flex; flex-direction: column; align-items: center; }
+#ec-mark { width: 190px; height: auto; }
+#ec-word { width: 560px; height: auto; margin-top: 34px; clip-path: inset(0 100% 0 0); }
+#ec-rule { width: 420px; height: 3px; background: #3c94dd; margin-top: 44px; transform-origin: 50% 50%; }
+#ec-url { margin-top: 40px; font: 500 46px/1 "Inter", sans-serif; color: #ffffff; letter-spacing: 0.01em; height: 56px; }
+#ec-caret { display: inline-block; width: 3px; height: 46px; background: #3c94dd; margin-left: 4px; vertical-align: -6px; }
+#ec-mail { margin-top: 18px; font: 400 34px/1 "Inter", sans-serif; color: #d5e2f1; letter-spacing: 0.02em; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7.87" data-width="1080" data-height="1920">
+      <img id="p0" class="clip ph" src="assets/gen/warm_1993.jpg" alt="" data-start="0" data-duration="0.2" data-track-index="1" style="width:842px;height:632px;left:119px;top:644px" />
+      <img id="p1" class="clip ph" src="assets/gen/warm_0959.jpg" alt="" data-start="0.2" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p2" class="clip ph" src="assets/gen/warm_2061.jpg" alt="" data-start="0.4" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p3" class="clip ph" src="assets/gen/warm_0914.jpg" alt="" data-start="0.6" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p4" class="clip ph" src="assets/gen/warm_0846.jpg" alt="" data-start="0.8" data-duration="0.4" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p5" class="clip ph" src="assets/gen/warm_2230.jpg" alt="" data-start="1.2" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p6" class="clip ph" src="assets/gen/warm_0874.jpg" alt="" data-start="1.4" data-duration="0.4" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p7" class="clip ph" src="assets/gen/warm_0831.jpg" alt="" data-start="1.8" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p8" class="clip ph" src="assets/gen/warm_2063.jpg" alt="" data-start="2.0" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p9" class="clip ph" src="assets/gen/warm_2141.jpg" alt="" data-start="2.2" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p10" class="clip ph" src="assets/gen/warm_0960.jpg" alt="" data-start="2.4" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p11" class="clip ph" src="assets/gen/warm_2316.jpg" alt="" data-start="2.6" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p12" class="clip ph" src="assets/gen/warm_0838.jpg" alt="" data-start="2.8" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p13" class="clip ph" src="assets/gen/warm_2052.jpg" alt="" data-start="3.0" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p14" class="clip ph" src="assets/gen/warm_1009.jpg" alt="" data-start="3.2" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p15" class="clip ph" src="assets/gen/warm_0853.jpg" alt="" data-start="3.4" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p16" class="clip ph" src="assets/gen/warm_2104.jpg" alt="" data-start="3.6" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p17" class="clip ph" src="assets/gen/warm_2236.jpg" alt="" data-start="3.8" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p18" class="clip ph" src="assets/gen/warm_0885.jpg" alt="" data-start="4.0" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p19" class="clip ph" src="assets/gen/warm_2203.jpg" alt="" data-start="4.2" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p20" class="clip ph" src="assets/gen/warm_0958.jpg" alt="" data-start="4.4" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p21" class="clip ph" src="assets/gen/warm_0841.jpg" alt="" data-start="4.6" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p22" class="clip ph" src="assets/gen/warm_2272.jpg" alt="" data-start="4.8" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p23" class="clip ph" src="assets/gen/warm_0898.jpg" alt="" data-start="5.0" data-duration="0.4" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p24" class="clip ph" src="assets/gen/warm_2057.jpg" alt="" data-start="5.4" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p25" class="clip ph" src="assets/gen/warm_0989.jpg" alt="" data-start="5.6" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p26" class="clip ph" src="assets/gen/warm_1865.jpg" alt="" data-start="5.8" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p27" class="clip ph" src="assets/gen/warm_0956.jpg" alt="" data-start="6.0" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p28" class="clip ph" src="assets/gen/warm_2346.jpg" alt="" data-start="6.2" data-duration="0.2" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+      <img id="p29" class="clip ph" src="assets/gen/warm_2282.jpg" alt="" data-start="6.4" data-duration="0.05" data-track-index="1" style="width:842px;height:1123px;left:119px;top:398px" />
+    <div id="end" class="clip" data-start="6.45" data-duration="1.42" data-track-index="40">
+      <div class="in">
+        <img id="ec-mark" src="assets/brand/tectsoft-mark.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/brand/tectsoft-wordmark.png" alt="TECTSOFT" />
+        <div id="ec-rule"></div>
+        <div id="ec-url"><span id="ec-urltxt"></span><span id="ec-caret"></span></div>
+        <div id="ec-mail">hello@tectsoft.com</div>
+      </div>
+    </div>
+    <audio id="music" class="clip" src="assets/audio/r10.wav" data-start="0" data-duration="7.87" data-track-index="60" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      (() => {
+        const E = 6.45, K = 0.55;
+        tl.fromTo("#ec-mark", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35 * K, ease: "power3.out" }, E + 0.05);
+        tl.to("#ec-word", { clipPath: "inset(0 0% 0 0)", duration: 0.45 * K, ease: "power3.inOut" }, E + 0.25 * K);
+        tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.35 * K, ease: "power3.out" }, E + 0.55 * K);
+        tl.fromTo("#ec-mail", { opacity: 0 }, { opacity: 1, duration: 0.3 * K }, E + 0.7 * K);
+        const URL = "tectsoft.com";
+        let t = E + 0.6 * K;
+        for (let i = 1; i <= URL.length; i++) { tl.set("#ec-urltxt", { textContent: URL.slice(0, i) }, t); t += 0.045 * K; }
+        tl.to("#ec-caret", { opacity: 0, duration: 0.01, repeat: 3, yoyo: true, repeatDelay: 0.22 }, t + 0.1);
+      })();
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
