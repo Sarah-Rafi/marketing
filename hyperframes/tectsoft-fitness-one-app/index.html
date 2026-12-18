@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Caveat"; font-weight: 700; src: url("assets/fonts/Caveat-Bold.woff2") format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fbf8f3; }
+      #root {
+        --ink: #1e2230; --ink-2: #5a6072; --line: rgba(30, 34, 48, 0.1);
+        --blue: #2a72cf; --coral: #e9896a; --coral-t: #c25a3c; --sun: #efc15a; --sun-t: #a87a12; --sage: #82bfa0; --sage-t: #3c8665;
+        --lav: #a68fe3; --lav-t: #7457c7; --pink: #efa3b6; --teal: #63b2bf; --teal-t: #2f7f8c;
+        position: relative; width: 100%; height: 100%; overflow: hidden; color: var(--ink); font-family: "Inter", sans-serif;
+        background: radial-gradient(circle, rgba(30, 34, 48, 0.07) 1.6px, transparent 2px) 0 0 / 54px 54px, #fbf8f3;
+      }
+      .layer { position: absolute; inset: 0; }
+      .label { position: absolute; left: 30px; right: 30px; top: 474px; text-align: center; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 100px; line-height: 1.04; letter-spacing: -0.02em; }
+      .w { display: inline-block; opacity: 0; }
+      .c-coral { color: var(--coral-t); } .c-blue { color: var(--blue); } .c-sage { color: var(--sage-t); } .c-lav { color: var(--lav-t); } .c-teal { color: var(--teal-t); } .c-sun { color: var(--sun-t); }
+      .card { position: absolute; background: #fff; border-radius: 34px; box-shadow: 0 30px 70px rgba(30, 34, 48, 0.12), 0 8px 20px rgba(30, 34, 48, 0.06); }
+      .ic { display: inline-flex; align-items: center; justify-content: center; color: #fff; flex: none; }
+      .bg-coral { background: #d9704f; } .bg-blue { background: #2a72cf; } .bg-sage { background: #4c9a75; } .bg-pink { background: #c9587a; } .bg-lav { background: #8467d6; } .bg-teal { background: #358797; } .bg-sun { background: #b9861a; }
+
+      /* speaker: the take with its room at the back; the same take cut out by its matte in front of whatever passes behind them */
+      #cam, #me { position: absolute; inset: 0; overflow: hidden; }
+      .zm { width: 100%; height: 100%; transform-origin: 50% 40%; }
+      #talkv, #mev { width: 1080px; height: 1920px; object-fit: cover; display: block; }
+
+      /* hook */
+      #wash { position: absolute; left: 0; right: 0; top: 0; height: 720px; background: linear-gradient(rgba(251, 248, 243, 0.94) 0%, rgba(251, 248, 243, 0.86) 55%, rgba(251, 248, 243, 0) 100%); } /* keeps the title clear of the dark window frame */
+      .ttl { position: absolute; left: 40px; right: 40px; top: 96px; text-align: center; font-family: "Outfit", sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+      .ttl .s { font-size: 60px; } .ttl .b { font-size: 116px; }
+      .orb { position: absolute; left: 0; top: 0; margin: -55px 0 0 -55px; }
+      .orb .ic { box-shadow: 0 14px 30px rgba(30, 34, 48, 0.3); }
+      .arc { position: absolute; left: 0; top: 0; overflow: visible; }
+      #one { position: absolute; left: 340px; top: 236px; width: 400px; text-align: center; opacity: 0; }
+      #one .ic { box-shadow: 0 24px 56px rgba(30, 34, 48, 0.4); background: linear-gradient(150deg, #3c94dd, #0a6fce); }
+      #one b { display: inline-block; margin-top: 12px; padding: 6px 28px; border-radius: 34px; background: #fff; font-family: "Outfit", sans-serif; font-size: 46px; font-weight: 800; box-shadow: 0 12px 30px rgba(30, 34, 48, 0.25); }
+      #halo { position: absolute; left: 455px; top: 236px; width: 170px; height: 170px; border-radius: 46px; border: 8px solid #fff; opacity: 0; }
+
+      /* separate apps: drawn at full size, shown at .65 in two columns either side of the head */
+      #cards { position: absolute; inset: 0; transform: scale(0.65); transform-origin: 540px 600px; }
+      .app { width: 430px; height: 530px; padding: 26px; }
+      .ah { display: flex; align-items: center; gap: 18px; } .ah b { font-family: "Outfit", sans-serif; font-size: 42px; font-weight: 800; }
+      .ab { margin-top: 24px; height: 276px; }
+      .ab ul { list-style: none; } .ab li { display: flex; justify-content: space-between; padding: 20px 4px; border-bottom: 2px solid var(--line); font-size: 34px; font-weight: 700; } .ab li span, .ab p span, .ring span { color: var(--ink-2); font-weight: 600; }
+      .ab p { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; font-size: 30px; } .ab p b { font-size: 40px; }
+      .ab .map { display: block; }
+      .ring { text-align: center; } .ring b { font-size: 40px; margin-right: 10px; } .ring span { font-size: 28px; }
+      .login { position: absolute; left: 26px; right: 26px; bottom: 26px; height: 76px; border-radius: 22px; background: #f1f2f5; color: var(--ink); text-align: center; font-size: 32px; line-height: 76px; font-weight: 700; }
+
+      /* phone, feature picker, sketch: drawn at full size, shown smaller in front of the chest */
+      .stage { position: absolute; inset: 0; transform: translateY(690px) scale(0.7); transform-origin: 540px 420px; }
+      #st3 { transform: translateY(700px) scale(0.72); transform-origin: 540px 440px; }
+      .phone { position: absolute; left: 270px; top: 420px; width: 540px; height: 1110px; border-radius: 78px; background: #171a24; padding: 12px; box-shadow: 0 40px 90px rgba(30, 34, 48, 0.28); }
+      .scr { position: relative; width: 516px; height: 1086px; border-radius: 66px; background: #f7f7fa; overflow: hidden; }
+      .bar { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 74px; display: flex; align-items: center; justify-content: space-between; padding: 8px 40px 0; font-size: 26px; font-weight: 700; }
+      .bar b { font-family: "Outfit", sans-serif; font-weight: 800; letter-spacing: 0.06em; color: var(--blue); }
+      .bat { width: 44px; height: 22px; border-radius: 7px; border: 3px solid var(--ink); box-shadow: inset 0 0 0 3px #f7f7fa, inset 30px 0 0 3px var(--ink); }
+      .pages { position: absolute; left: 0; top: 74px; width: 516px; height: 912px; }
+      .page { position: absolute; top: 0; width: 516px; height: 912px; }
+      .hd { position: absolute; left: 28px; top: 34px; right: 28px; } .hd small, .today small, .ml small { font-size: 26px; font-weight: 600; color: var(--ink-2); } .hd h2 { font-family: "Outfit", sans-serif; font-size: 66px; line-height: 1.1; font-weight: 800; }
+      .ava { position: absolute; right: 0; top: 14px; width: 84px; height: 84px; border-radius: 50%; background: #dfe9f7; color: var(--blue); font-size: 38px; font-weight: 800; line-height: 84px; text-align: center; }
+      .tile { position: absolute; width: 228px; height: 174px; padding: 20px; border-radius: 30px; background: #fff; box-shadow: 0 8px 22px rgba(30, 34, 48, 0.07); } .tile b { display: block; margin-top: 10px; font-size: 32px; }
+      .today { position: absolute; left: 24px; top: 766px; width: 468px; height: 138px; padding: 16px 24px; border-radius: 30px; background: #e6effb; display: flex; align-items: center; justify-content: space-between; } .today small { font-size: 24px; color: #3b5f8f; } .today b { display: block; font-size: 34px; } .today span { font-size: 25px; font-weight: 500; color: #3b4a63; } .today i { font-style: normal; padding: 14px 26px; border-radius: 30px; background: var(--blue); color: #fff; font-size: 28px; font-weight: 700; }
+      .tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 100px; background: #fff; border-top: 2px solid var(--line); display: flex; justify-content: space-around; align-items: center; padding: 0 18px; color: #6a7183; } .tabs svg { position: relative; }
+      .pill { position: absolute; left: 29px; top: 14px; width: 74px; height: 72px; border-radius: 24px; background: #dfe9f7; }
+      .made { position: absolute; left: 24px; right: 24px; top: 200px; height: 92px; padding: 0 18px; border-radius: 26px; background: #e6effb; display: flex; align-items: center; gap: 18px; font-size: 30px; font-weight: 600; }
+      .ex { position: absolute; left: 24px; right: 24px; height: 124px; padding: 0 26px; border-radius: 26px; background: #fff; box-shadow: 0 8px 22px rgba(30, 34, 48, 0.06); display: flex; align-items: center; justify-content: space-between; } .ex b { display: block; font-size: 34px; } .ex span, .ml span { font-size: 28px; color: var(--ink-2); font-weight: 500; }
+      .ml { position: absolute; left: 24px; right: 24px; height: 196px; padding: 18px; border-radius: 30px; background: #fff; box-shadow: 0 8px 22px rgba(30, 34, 48, 0.06); display: flex; align-items: center; gap: 24px; } .ml img { width: 160px; height: 160px; border-radius: 22px; } .ml b { display: block; font-size: 34px; }
+      #note { position: absolute; left: 210px; top: 500px; width: 660px; padding: 26px 30px; border-radius: 34px; background: #fff; display: flex; gap: 24px; align-items: center; box-shadow: 0 30px 70px rgba(30, 34, 48, 0.3); opacity: 0; } #note b { display: block; font-size: 38px; } #note div span { font-size: 30px; color: var(--ink-2); font-weight: 500; }
+      .pc { position: absolute; left: 24px; right: 24px; padding: 24px 20px; border-radius: 30px; background: #fff; box-shadow: 0 8px 22px rgba(30, 34, 48, 0.06); } .pc > b { font-size: 34px; } .up { float: right; padding: 6px 18px; border-radius: 20px; background: #e2f1e9; color: #2c6b4e; font-size: 28px; font-weight: 700; } .pc > svg { display: block; margin-top: 40px; overflow: visible; }
+      .bars { margin-top: 26px; height: 160px; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 8px; } .bars div { text-align: center; } .bars i { display: block; width: 36px; border-radius: 10px; transform-origin: 50% 100%; } .bars small { font-size: 24px; color: var(--ink-2); font-weight: 600; }
+      .bub { position: absolute; padding: 24px 28px; border-radius: 34px; font-size: 33px; line-height: 1.3; font-weight: 500; opacity: 0; } .me { right: 24px; top: 206px; width: 390px; background: var(--blue); color: #fff; border-bottom-right-radius: 10px; } .bot { left: 24px; top: 380px; width: 440px; background: #fff; border-bottom-left-radius: 10px; box-shadow: 0 8px 22px rgba(30, 34, 48, 0.08); }
+      .upd { position: absolute; left: 24px; right: 24px; top: 606px; padding: 24px 28px; border-radius: 30px; background: #e2f1e9; opacity: 0; } .upd > b { font-size: 36px; color: #2c6b4e; } .upd p { display: flex; justify-content: space-between; margin-top: 16px; font-size: 30px; font-weight: 700; } .upd span { font-weight: 500; color: #3f5a4d; }
+
+      /* feature picker */
+      #pick { left: 50px; top: 440px; width: 530px; height: 960px; padding: 30px 30px; } #pick h3 { font-family: "Outfit", sans-serif; font-size: 50px; font-weight: 800; margin-bottom: 14px; }
+      .tr { display: flex; align-items: center; gap: 20px; height: 136px; border-top: 2px solid var(--line); } .tr b { flex: 1; font-size: 37px; }
+      .sw { width: 98px; height: 56px; border-radius: 28px; background: #3c8665; position: relative; } .sw i { position: absolute; left: 47px; top: 5px; width: 46px; height: 46px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2); }
+      #mini { left: 630px; top: 520px; transform-origin: 0 0; } #miniw { position: absolute; inset: 0; }
+      #cursor { position: absolute; left: 0; top: 0; width: 120px; height: 150px; filter: drop-shadow(0 12px 18px rgba(30, 34, 48, 0.35)); }
+
+      .chip { position: absolute; display: flex; align-items: center; gap: 16px; padding: 16px 26px 16px 16px; border-radius: 32px; background: #fff; font-size: 35px; box-shadow: 0 18px 44px rgba(30, 34, 48, 0.3); opacity: 0; white-space: nowrap; }
+
+      /* customers */
+      #cust { position: absolute; left: 0; right: 0; top: 1330px; display: flex; justify-content: center; gap: 34px; }
+      .cu { width: 270px; text-align: center; opacity: 0; }
+      .cu .av { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 176px; height: 176px; border-radius: 50%; border: 8px solid #fff; color: #fff; font-family: "Outfit", sans-serif; font-size: 84px; font-weight: 800; box-shadow: 0 20px 44px rgba(30, 34, 48, 0.3); }
+      .cu .av svg { position: absolute; right: -10px; bottom: -6px; }
+      .cu b { display: inline-block; margin-top: 16px; padding: 8px 26px; border-radius: 30px; background: #fff; font-size: 36px; box-shadow: 0 10px 26px rgba(30, 34, 48, 0.2); white-space: nowrap; }
+
+      /* idea to reality */
+      #sketch { position: absolute; left: 270px; top: 420px; width: 540px; height: 1110px; border-radius: 12px; background: #fffdf4; box-shadow: 0 40px 90px rgba(30, 34, 48, 0.22); }
+      #sketch { z-index: 5; } #sketch text { font-family: "Caveat", cursive; font-weight: 700; } .tag { z-index: 6; }
+      #s5 .lg { position: absolute; left: 0; right: 0; top: 330px; display: flex; justify-content: center; align-items: center; gap: 28px; opacity: 0; }
+      .tag { position: absolute; padding: 12px 30px; border-radius: 34px; font-family: "Outfit", sans-serif; font-size: 48px; font-weight: 800; background: #fff; box-shadow: 0 16px 40px rgba(30, 34, 48, 0.22); opacity: 0; }
+
+      /* end card */
+      #s6 .in { position: absolute; left: 0; right: 0; text-align: center; }
+      #url { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 84px; color: #0a6fce; } #mail { font-size: 46px; font-weight: 600; color: var(--ink-2); }
+      #wash2 { position: absolute; left: 0; right: 0; bottom: 0; height: 760px; background: linear-gradient(rgba(251, 248, 243, 0), rgba(251, 248, 243, 0.92) 42%, rgba(251, 248, 243, 0.97)); }
+      #rule { position: absolute; left: 390px; top: 1500px; width: 300px; height: 6px; border-radius: 3px; background: #3c94dd; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.133" data-width="1080" data-height="1920">
+      <svg width="0" height="0" style="position: absolute"><defs><symbol id="i-diet" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8v12a6 6 0 0 0 6 6v14M20 8v12M26 8v12a6 6 0 0 1-6 6M36 40V8c-5 2-7 8-7 14 0 4 3 6 7 6"/></g></symbol><symbol id="i-workout" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 24h14M13 13v22M8 18v12M35 13v22M40 18v12"/></g></symbol><symbol id="i-running" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41s13-11 13-21a13 13 0 0 0-26 0c0 10 13 21 13 21z"/><path d="M17 20h4l3-5 3 9 2-4h3"/></g></symbol><symbol id="i-health" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40S7 30 7 18.500A9 9 0 0 1 24 14a9 9 0 0 1 17 4.500C41 30 24 40 24 40z"/><path d="M12 24h7l3-6 4 11 3-5h7"/></g></symbol><symbol id="i-sleep" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M39 28A16 16 0 1 1 20 9a13 13 0 0 0 19 19z"/><path d="M31 9h8l-8 9h8"/></g></symbol><symbol id="i-ai" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 8c1.500 9 4.500 12 13 14-8.500 2-11.500 5-13 14-1.500-9-4.500-12-13-14 8.500-2 11.500-5 13-14z"/><path d="M37 31v9M32.500 35.500h9"/></g></symbol><symbol id="i-progress" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 38h32M10 30l9-9 7 6 13-15M31 12h8v8"/></g></symbol><symbol id="i-home" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22 24 9l15 13v17H9zM20 39V28h8v11"/></g></symbol><symbol id="i-bell" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 33V21a12 12 0 0 1 24 0v12l4 4H8zM20 41h8"/></g></symbol></defs></svg>
+
+      <!-- the speaker, on screen the whole film (muted; cut like the voice) -->
+      <div id="cam"><div class="zm" data-layout-allow-overflow><video id="talkv" class="clip" src="assets/talk/talk.mp4" data-start="0.00" data-duration="40.13" data-track-index="11" muted playsinline></video></div></div>
+      <div id="wash"></div>
+
+      <!-- what passes behind the speaker: the far half of the halo, headlines tucked behind the head, apps peeking out from behind the shoulders -->
+      <div id="back" class="layer" data-layout-allow-overflow>
+        <svg id="arc-b" class="arc" width="1080" height="1920" viewBox="0 0 1080 1920"><path pathLength="1" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0.9"/></svg><div id="ob-diet" class="orb"><span class="ic bg-coral" style="width:110px;height:110px;border-radius:28px"><svg width="68" height="68"><use href="#i-diet"/></svg></span></div><div id="ob-workout" class="orb"><span class="ic bg-blue" style="width:110px;height:110px;border-radius:28px"><svg width="68" height="68"><use href="#i-workout"/></svg></span></div><div id="ob-running" class="orb"><span class="ic bg-sage" style="width:110px;height:110px;border-radius:28px"><svg width="68" height="68"><use href="#i-running"/></svg></span></div><div id="ob-health" class="orb"><span class="ic bg-pink" style="width:110px;height:110px;border-radius:28px"><svg width="68" height="68"><use href="#i-health"/></svg></span></div><div id="ob-sleep" class="orb"><span class="ic bg-lav" style="width:110px;height:110px;border-radius:28px"><svg width="68" height="68"><use href="#i-sleep"/></svg></span></div>
+        <div id="halo"></div>
+        <div id="one"><span class="ic bg-blue" style="width:170px;height:170px;border-radius:46px"><svg width="106" height="106"><use href="#i-workout"/></svg></span><br /><b>YOUR APP</b></div>
+        <div id="l1" class="label" style="top: 110px"><span class="w">Too</span> <span class="w">many</span> <span class="w c-coral">apps</span></div>
+        <div id="cards" data-layout-allow-overlap><div id="a-diet" class="app card" style="left:-254px;top:77px"><div class="ah"><span class="ic bg-coral" style="width:72px;height:72px;border-radius:18px"><svg width="45" height="45"><use href="#i-diet"/></svg></span><b>MealMate</b></div><div class="ab"><div class="ring"><svg viewBox="0 0 120 120" width="170" height="170"><circle cx="60" cy="60" r="48" fill="none" stroke="#f6dfd6" stroke-width="14"/><circle cx="60" cy="60" r="48" fill="none" stroke="#e9896a" stroke-width="14" stroke-linecap="round" stroke-dasharray="190 400" transform="rotate(-90 60 60)"/></svg><div><b>1,240</b><span>of 2,000 kcal</span></div></div></div><div class="login">Log in again</div></div><div id="a-workout" class="app card" style="left:904px;top:77px"><div class="ah"><span class="ic bg-blue" style="width:72px;height:72px;border-radius:18px"><svg width="45" height="45"><use href="#i-workout"/></svg></span><b>LiftLog</b></div><div class="ab"><ul><li>Squat<span>5 x 5</span></li><li>Deadlift<span>3 x 5</span></li><li>Row<span>4 x 8</span></li></ul></div><div class="login">Log in again</div></div><div id="a-running" class="app card" style="left:-238px;top:662px"><div class="ah"><span class="ic bg-sage" style="width:72px;height:72px;border-radius:18px"><svg width="45" height="45"><use href="#i-running"/></svg></span><b>RunTrack</b></div><div class="ab"><svg class="map" viewBox="0 0 380 190" width="380" height="190"><rect width="380" height="190" rx="18" fill="#e8f1ea"/><path d="M0 60H380M0 135H380M90 0V190M230 0V190M320 0V190" stroke="#fff" stroke-width="12"/><path d="M40 160C90 150 70 90 130 85S190 130 240 100 280 40 345 34" fill="none" stroke="#3c8665" stroke-width="9" stroke-linecap="round"/><circle cx="40" cy="160" r="10" fill="#fff" stroke="#3c8665" stroke-width="6"/><circle cx="345" cy="34" r="12" fill="#3c8665"/></svg><p><b>5.2 km</b><span>31:40</span></p></div><div class="login">Log in again</div></div><div id="a-health" class="app card" style="left:888px;top:662px"><div class="ah"><span class="ic bg-pink" style="width:72px;height:72px;border-radius:18px"><svg width="45" height="45"><use href="#i-health"/></svg></span><b>Vitals</b></div><div class="ab"><svg class="map" viewBox="0 0 380 150" width="380" height="150"><path d="M0 85H90l18-40 26 85 24-100 20 70 12-15H260l16-34 22 60 18-26H380" fill="none" stroke="#c9587a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>72 bpm</b><span>Slept 6h 10m</span></p></div><div class="login">Log in again</div></div></div>
+        <div id="l2a" class="label"><span class="w">One</span> <span class="w c-blue">platform</span></div><div id="l2b" class="label"><span class="w">Personal</span> <span class="w c-blue">plans</span></div><div id="l2c" class="label"><span class="w">Meal</span> <span class="w c-coral">reminders</span></div><div id="l2d" class="label"><span class="w">Progress</span> <span class="w c-sage">tracking</span></div><div id="l2e" class="label"><span class="w">AI</span> <span class="w c-teal">coach</span></div>
+        <div id="l3" class="label" style="top: 500px"><span class="w">Only</span> <span class="w">what</span> <span class="w c-coral">you</span> <span class="w">need</span></div>
+        <div id="l4" class="label" style="top: 404px"><div style="font-size: 60px"><span class="w">Built</span> <span class="w">for</span></div><span class="w">your</span> <span class="w c-sage">customers</span></div>
+        <div id="ch-coach" class="chip" style="left:34px;top:430px"><span class="ic bg-coral" style="width:64px;height:64px;border-radius:16px"><svg width="40" height="40"><use href="#i-workout"/></svg></span><b>Fitness coach</b></div><div id="ch-gym" class="chip" style="left:394px;top:296px"><span class="ic bg-blue" style="width:64px;height:64px;border-radius:16px"><svg width="40" height="40"><use href="#i-home"/></svg></span><b>Gym owner</b></div><div id="ch-ent" class="chip" style="left:784px;top:430px"><span class="ic bg-lav" style="width:64px;height:64px;border-radius:16px"><svg width="40" height="40"><use href="#i-ai"/></svg></span><b>Founder</b></div>
+      </div>
+
+      <!-- the speaker again, cut out by their matte -->
+      <div id="me"><div class="zm" data-layout-allow-overflow><video id="mev" class="clip" src="assets/talk/person.webm" data-start="0.00" data-duration="40.13" data-track-index="12" muted playsinline></video></div></div>
+
+      <!-- hook (their own line): five apps circle the head, then one app rises from behind it -->
+      <div id="s0" class="layer clip" data-start="0.00" data-duration="4.46" data-track-index="2" data-layout-allow-overflow>
+        <div id="q1" class="ttl"><div class="s"><span class="w">What</span> <span class="w">if</span> <span class="w">people</span> <span class="w">could</span> <span class="w">manage</span> <span class="w">their</span></div><div class="b"><span class="w c-coral">entire</span> <span class="w c-coral">fitness</span><br /><span class="w c-coral">routine</span></div></div>
+        <div id="q2" class="ttl"><div class="b"><span class="w">through</span> <span class="w c-blue">one</span> <span class="w c-blue">app?</span></div></div>
+        <svg id="arc-f" class="arc" width="1080" height="1920" viewBox="0 0 1080 1920"><path pathLength="1" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0.9"/></svg><div id="of-diet" class="orb"><span class="ic bg-coral" style="width:110px;height:110px;border-radius:28px"><svg width="68" height="68"><use href="#i-diet"/></svg></span></div><div id="of-workout" class="orb"><span class="ic bg-blue" style="width:110px;height:110px;border-radius:28px"><svg width="68" height="68"><use href="#i-workout"/></svg></span></div><div id="of-running" class="orb"><span class="ic bg-sage" style="width:110px;height:110px;border-radius:28px"><svg width="68" height="68"><use href="#i-running"/></svg></span></div><div id="of-health" class="orb"><span class="ic bg-pink" style="width:110px;height:110px;border-radius:28px"><svg width="68" height="68"><use href="#i-health"/></svg></span></div><div id="of-sleep" class="orb"><span class="ic bg-lav" style="width:110px;height:110px;border-radius:28px"><svg width="68" height="68"><use href="#i-sleep"/></svg></span></div>
+      </div>
+
+      <!-- one platform: home, plan, meals, progress, AI coach -->
+      <div id="s2" class="layer clip" data-start="12.08" data-duration="9.39" data-track-index="4" data-layout-allow-overflow>
+        <div id="st2" class="stage">
+        <div id="ph" class="phone"><div class="scr"><div class="bar"><span>9:41</span><b>YOUR GYM</b><span class="bat"></span></div><div class="pages"><div class="page" style="left:0px"><div class="hd"><small>Wednesday</small><h2>Hi Zain</h2><span class="ava">Z</span></div><div class="tile t-diet" style="left:24px;top:196px"><span class="ic bg-coral" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-diet"/></svg></span><b>Diet</b></div><div class="tile t-workout" style="left:264px;top:196px"><span class="ic bg-blue" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-workout"/></svg></span><b>Workout</b></div><div class="tile t-running" style="left:24px;top:386px"><span class="ic bg-sage" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-running"/></svg></span><b>Running</b></div><div class="tile t-health" style="left:264px;top:386px"><span class="ic bg-pink" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-health"/></svg></span><b>Health</b></div><div class="tile t-sleep" style="left:24px;top:576px"><span class="ic bg-lav" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-sleep"/></svg></span><b>Sleep</b></div><div class="tile t-ai" style="left:264px;top:576px"><span class="ic bg-teal" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-ai"/></svg></span><b>AI coach</b></div>
+      <div class="today t-today"><div><small>TODAY, 5:30 PM</small><b>Push day</b><span>45 min with Coach Ali</span></div><i>Start</i></div></div><div class="page" style="left:516px"><div class="hd"><small>Strength, 4 days a week</small><h2>Push day</h2></div><div class="made"><span class="ic bg-blue" style="width:60px;height:60px;border-radius:15px"><svg width="37" height="37"><use href="#i-workout"/></svg></span><span>Week 3, built for <b>Zain</b></span></div><div class="ex" style="top:318px"><div><b>Bench press</b><span>4 x 8, 50 kg</span></div><svg class="ck" width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="#fff" stroke="#d9dbe2" stroke-width="4"/><g class="on"><circle cx="27" cy="27" r="26" fill="#3c8665"/><path d="M16 28l8 8 14-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="ex" style="top:460px"><div><b>Shoulder press</b><span>3 x 10, 14 kg</span></div><svg class="ck" width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="#fff" stroke="#d9dbe2" stroke-width="4"/><g class="on"><circle cx="27" cy="27" r="26" fill="#3c8665"/><path d="M16 28l8 8 14-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="ex" style="top:602px"><div><b>Incline push-up</b><span>3 x 12</span></div><svg class="ck" width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="#fff" stroke="#d9dbe2" stroke-width="4"/><g class="on"><circle cx="27" cy="27" r="26" fill="#3c8665"/><path d="M16 28l8 8 14-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div><div class="ex" style="top:744px"><div><b>Tricep dips</b><span>3 x 10</span></div><svg class="ck" width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="24" fill="#fff" stroke="#d9dbe2" stroke-width="4"/><g class="on"><circle cx="27" cy="27" r="26" fill="#3c8665"/><path d="M16 28l8 8 14-16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div></div><div class="page" style="left:1032px"><div class="hd"><small>Today, 1,040 kcal planned</small><h2>Meals</h2></div><div class="ml" style="top:200px"><img src="assets/images/meal-bread.jpg" alt=""/><div><small>Breakfast, 8:00</small><b>Sourdough toast</b><span>320 kcal</span></div></div><div class="ml" style="top:418px"><img src="assets/images/meal-tomatoes.jpg" alt=""/><div><small>Lunch, 1:00</small><b>Tomato pasta</b><span>540 kcal</span></div></div><div class="ml" style="top:636px"><img src="assets/images/meal-strawberries.jpg" alt=""/><div><small>Snack, 4:30</small><b>Berry yogurt</b><span>180 kcal</span></div></div></div><div class="page" style="left:1548px"><div class="hd"><small>Last 8 weeks</small><h2>Progress</h2></div><div class="pc" style="top:196px;height:400px"><b>Squat</b><span class="up">60 to 75 kg</span><svg viewBox="0 0 430 250" width="430" height="250"><path d="M0 245H430M0 165H430M0 85H430" stroke="#eceef2" stroke-width="3"/><path id="pa" d="M10 215C70 205 90 175 150 170S240 120 290 110 370 50 415 38V245H10z" fill="rgba(60,134,101,.12)"/><path id="pl" pathLength="1" d="M10 215C70 205 90 175 150 170S240 120 290 110 370 50 415 38" fill="none" stroke="#3c8665" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 1.2" stroke-dashoffset="1"/><circle id="pd" cx="415" cy="38" r="13" fill="#3c8665"/></svg></div><div class="pc" style="top:620px;height:262px"><b>This week</b><span class="up">5 workouts</span><div class="bars"><div><i style="height:84px;background:#2a72cf"></i><small>M</small></div><div><i style="height:54px;background:#2a72cf"></i><small>T</small></div><div><i style="height:108px;background:#2a72cf"></i><small>W</small></div><div><i style="height:8px;background:#dfe2e8"></i><small>T</small></div><div><i style="height:96px;background:#2a72cf"></i><small>F</small></div><div><i style="height:66px;background:#2a72cf"></i><small>S</small></div><div><i style="height:8px;background:#dfe2e8"></i><small>S</small></div></div></div></div><div class="page" style="left:2064px"><div class="hd"><small>Knows your plan, meals and sleep</small><h2>AI coach</h2></div><div id="c1" class="bub me">I only slept 5 hours. Should I still train?</div><div id="c2" class="bub bot">Let's go lighter today: 20 minutes of mobility instead of push day.</div><div id="c3" class="upd"><b>Plan updated</b><p><s>Push day</s><span>now Thursday</span></p><p>Mobility<span>today, 20 min</span></p></div></div></div><div class="tabs"><em class="pill"></em><svg width="50" height="50"><use href="#i-home"/></svg><svg width="50" height="50"><use href="#i-workout"/></svg><svg width="50" height="50"><use href="#i-diet"/></svg><svg width="50" height="50"><use href="#i-progress"/></svg><svg width="50" height="50"><use href="#i-ai"/></svg></div></div></div>
+        <div id="note"><span class="ic bg-coral" style="width:96px;height:96px;border-radius:24px"><svg width="60" height="60"><use href="#i-bell"/></svg></span><div><b>Lunch in 15 minutes</b><span>Tomato pasta, 540 kcal</span></div></div>
+        </div>
+      </div>
+
+      <!-- only the features this business needs -->
+      <div id="s3" class="layer clip" data-start="21.47" data-duration="2.53" data-track-index="5" data-layout-allow-overflow>
+        <div id="st3" class="stage">
+        <div id="pick" class="card"><h3>Your features</h3><div class="tr" id="t-workout"><span class="ic bg-blue" style="width:72px;height:72px;border-radius:18px"><svg width="45" height="45"><use href="#i-workout"/></svg></span><b>Workouts</b><span class="sw"><i></i></span></div><div class="tr" id="t-diet"><span class="ic bg-coral" style="width:72px;height:72px;border-radius:18px"><svg width="45" height="45"><use href="#i-diet"/></svg></span><b>Meal plans</b><span class="sw"><i></i></span></div><div class="tr" id="t-progress"><span class="ic bg-teal" style="width:72px;height:72px;border-radius:18px"><svg width="45" height="45"><use href="#i-progress"/></svg></span><b>Progress</b><span class="sw"><i></i></span></div><div class="tr" id="t-ai"><span class="ic bg-sun" style="width:72px;height:72px;border-radius:18px"><svg width="45" height="45"><use href="#i-ai"/></svg></span><b>AI coach</b><span class="sw"><i></i></span></div><div class="tr" id="t-running"><span class="ic bg-sage" style="width:72px;height:72px;border-radius:18px"><svg width="45" height="45"><use href="#i-running"/></svg></span><b>Running</b><span class="sw"><i></i></span></div><div class="tr" id="t-sleep"><span class="ic bg-lav" style="width:72px;height:72px;border-radius:18px"><svg width="45" height="45"><use href="#i-sleep"/></svg></span><b>Sleep</b><span class="sw"><i></i></span></div></div>
+        <div id="miniw"><div id="mini" class="phone"><div class="scr"><div class="bar"><span>9:41</span><b>YOUR GYM</b><span class="bat"></span></div><div class="pages"><div class="page"><div class="hd"><small>Wednesday</small><h2>Hi Zain</h2><span class="ava">Z</span></div><div class="tile m-workout" style="left:24px;top:196px"><span class="ic bg-blue" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-workout"/></svg></span><b>Workouts</b></div><div class="tile m-diet" style="left:264px;top:196px"><span class="ic bg-coral" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-diet"/></svg></span><b>Meal plans</b></div><div class="tile m-progress" style="left:24px;top:386px"><span class="ic bg-teal" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-progress"/></svg></span><b>Progress</b></div><div class="tile m-ai" style="left:264px;top:386px"><span class="ic bg-sun" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-ai"/></svg></span><b>AI coach</b></div><div class="tile m-running" style="left:24px;top:576px"><span class="ic bg-sage" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-running"/></svg></span><b>Running</b></div><div class="tile m-sleep" style="left:264px;top:576px"><span class="ic bg-lav" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-sleep"/></svg></span><b>Sleep</b></div><div class="today m-today"><div><small>TODAY, 5:30 PM</small><b>Push day</b><span>45 min with Coach Ali</span></div><i>Start</i></div></div></div><div class="tabs"><em class="pill"></em><svg width="50" height="50"><use href="#i-home"/></svg><svg width="50" height="50"><use href="#i-workout"/></svg><svg width="50" height="50"><use href="#i-diet"/></svg><svg width="50" height="50"><use href="#i-progress"/></svg><svg width="50" height="50"><use href="#i-ai"/></svg></div></div></div></div>
+        <svg id="cursor" viewBox="0 0 48 60"><path d="M6 4v42l11-10 7 17 8-3.500-7-17 15-1z" fill="#1e2230" stroke="#fff" stroke-width="3.500" stroke-linejoin="round" /></svg>
+        </div>
+      </div>
+
+      <div id="cust"><div class="cu"><span class="av bg-coral">A<svg width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="33" r="30" fill="#3c8665" stroke="#fff" stroke-width="6"/><path d="M20 34l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><br /><b>New plan</b></div><div class="cu"><span class="av bg-blue">S<svg width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="33" r="30" fill="#3c8665" stroke="#fff" stroke-width="6"/><path d="M20 34l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><br /><b>Meals set</b></div><div class="cu"><span class="av bg-lav">M<svg width="66" height="66" viewBox="0 0 66 66"><circle cx="33" cy="33" r="30" fill="#3c8665" stroke="#fff" stroke-width="6"/><path d="M20 34l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><br /><b>Hit a PR</b></div></div>
+
+      <!-- idea (pencil sketch) becomes the real app -->
+      <div id="s5" class="layer clip" data-start="32.92" data-duration="2.51" data-track-index="7" data-layout-allow-overflow>
+        <div class="lg"><img src="assets/images/tectsoft-mark-light.png" alt="" style="height: 120px" /><img src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" style="height: 74px" /></div>
+        <div id="st5" class="stage">
+        <div id="real" class="phone"><div class="scr"><div class="bar"><span>9:41</span><b>YOUR GYM</b><span class="bat"></span></div><div class="pages"><div class="page"><div class="hd"><small>Wednesday</small><h2>Hi Zain</h2><span class="ava">Z</span></div><div class="tile r-diet" style="left:24px;top:196px"><span class="ic bg-coral" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-diet"/></svg></span><b>Diet</b></div><div class="tile r-workout" style="left:264px;top:196px"><span class="ic bg-blue" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-workout"/></svg></span><b>Workout</b></div><div class="tile r-running" style="left:24px;top:386px"><span class="ic bg-sage" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-running"/></svg></span><b>Running</b></div><div class="tile r-health" style="left:264px;top:386px"><span class="ic bg-pink" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-health"/></svg></span><b>Health</b></div><div class="tile r-sleep" style="left:24px;top:576px"><span class="ic bg-lav" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-sleep"/></svg></span><b>Sleep</b></div><div class="tile r-ai" style="left:264px;top:576px"><span class="ic bg-teal" style="width:76px;height:76px;border-radius:19px"><svg width="47" height="47"><use href="#i-ai"/></svg></span><b>AI coach</b></div>
+      <div class="today r-today"><div><small>TODAY, 5:30 PM</small><b>Push day</b><span>45 min with Coach Ali</span></div><i>Start</i></div></div></div><div class="tabs"><em class="pill"></em><svg width="50" height="50"><use href="#i-home"/></svg><svg width="50" height="50"><use href="#i-workout"/></svg><svg width="50" height="50"><use href="#i-diet"/></svg><svg width="50" height="50"><use href="#i-progress"/></svg><svg width="50" height="50"><use href="#i-ai"/></svg></div></div></div>
+        <div id="sketch"><svg viewBox="0 0 540 1110" width="540" height="1110"><defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter></defs><g filter="url(#rough)" fill="none" stroke="#3a4256" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="14" width="512" height="1082" rx="66"/><path d="M40 212H300M40 215H298"/><rect x="38" y="276" width="222" height="166" rx="22"/><svg x="56" y="292" width="70" height="70"><use href="#i-diet" color="#3a4256"/></svg><rect x="278" y="276" width="222" height="166" rx="22"/><svg x="296" y="292" width="70" height="70"><use href="#i-workout" color="#3a4256"/></svg><rect x="38" y="466" width="222" height="166" rx="22"/><svg x="56" y="482" width="70" height="70"><use href="#i-running" color="#3a4256"/></svg><rect x="278" y="466" width="222" height="166" rx="22"/><svg x="296" y="482" width="70" height="70"><use href="#i-health" color="#3a4256"/></svg><rect x="38" y="656" width="222" height="166" rx="22"/><svg x="56" y="672" width="70" height="70"><use href="#i-sleep" color="#3a4256"/></svg><rect x="278" y="656" width="222" height="166" rx="22"/><svg x="296" y="672" width="70" height="70"><use href="#i-ai" color="#3a4256"/></svg><rect x="38" y="846" width="462" height="130" rx="22"/><path d="M360 884h110v52H360zM40 1018h460M100 1056h24M190 1056h24M280 1056h24M370 1056h24M440 1056h24"/></g><g fill="#3a4256"><text x="44" y="196" font-size="78">my fitness app!</text><text x="60" y="424" font-size="46">Diet</text><text x="300" y="424" font-size="46">Workout</text><text x="60" y="614" font-size="46">Running</text><text x="300" y="614" font-size="46">Health</text><text x="60" y="804" font-size="46">Sleep</text><text x="300" y="804" font-size="46">AI coach!</text><text x="62" y="926" font-size="50">today's workout</text></g></svg></div>
+        <div id="tg1" class="tag c-coral" style="left: 130px; top: 480px">Your idea</div><div id="tg2" class="tag c-sage" style="left: 730px; top: 1400px">Live</div>
+        </div>
+      </div>
+
+      <div id="s6" class="layer clip" data-start="35.43" data-duration="4.70" data-track-index="8">
+        <div id="wash2"></div>
+        <div class="in" id="mk" style="top: 96px"><img src="assets/images/tectsoft-mark-light.png" alt="" style="height: 190px" /></div>
+        <div class="in" id="wm" style="top: 318px"><img src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" style="height: 96px" /></div>
+        <div id="rule"></div>
+        <div class="in" id="url" style="top: 1530px"><span class="ch">t</span><span class="ch">e</span><span class="ch">c</span><span class="ch">t</span><span class="ch">s</span><span class="ch">o</span><span class="ch">f</span><span class="ch">t</span><span class="ch">.</span><span class="ch">c</span><span class="ch">o</span><span class="ch">m</span></div>
+        <div class="in" id="mail" style="top: 1656px">hello@tectsoft.com</div>
+      </div>
+
+      <audio id="voice" class="clip" src="assets/voice/narration.wav" data-start="0" data-duration="40.133" data-track-index="20" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music/score.wav" data-start="0" data-duration="40.133" data-track-index="21" data-volume="0.3"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx/sfx.wav" data-start="0" data-duration="40.133" data-track-index="22" data-volume="0.2"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => gsap.utils.toArray(s);
+      // GENERATED by scripts/edit.py from the voice; do not edit by hand.
+      const T = {five: 1.5, swap: 2.96, one: 3.28, sep: 4.46, w_apps: 5.4, w_diet: 6.75, w_work: 7.64, w_run: 8.19, w_health: 8.72, f2: 10.0, plat: 12.08, w_plat: 12.54, f2b: 13.4, plan: 13.61, meal: 15.09, prog: 15.98, ai: 17.43, w_und: 19.54, pick: 21.47, w_not: 21.89, w_every: 23.09, f3: 24.0, w_serve: 25.92, w_cust: 26.49, w_coach: 28.38, w_gym: 29.86, w_ent: 31.09, real: 32.92, w_turn: 33.84, w_real: 34.73, end: 35.43, w_build: 35.83, dur: 40.13};
+      const DX = 200; // the film's current runs LEFT: exits accelerate left into the cut, entries arrive from the right
+      const go = (sel, from, to, at) => tl.fromTo(sel, from, { ...to, immediateRender: false }, at);
+      const enter = (sel, at, stagger = 0.05) => go(q(sel), { x: DX, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power4.out", stagger }, at);
+      const leave = (sel, at, stagger = 0.02) => tl.to(q(sel), { x: -DX, opacity: 0, duration: 0.3, ease: "power4.in", stagger }, at - 0.3 - stagger * (q(sel).length - 1));
+      const rise = (sel, at, stagger = 0.08) => go(q(sel), { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", stagger }, at);
+      const pop = (sel, at, s = 0.5) => go(sel, { scale: s, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.5)", transformOrigin: "50% 50%" }, at);
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+
+      // The speaker is on screen the whole film, head in the middle (edit.py's crop follows it); the crown sits near y 600.
+      // Everything else goes above the head, beside it, or in front of the chest. Things in #back pass behind them (#me is their cut-out).
+      const HX = 540, CROWN = 600;
+
+      // hidden until their own entrance (an entrance alone would let them show at rest first)
+      tl.set(".app, #ph, .t-today, #pick, #miniw, #cursor, #sketch, #mk, #wm, #wash2", { opacity: 0 }, 0);
+      tl.set(".orb", { x: HX, y: CROWN, scale: 0 }, 0);
+      tl.set(".bars i", { scaleY: 0 }, 0); tl.set("#rule", { scaleX: 0 }, 0); tl.set("#pa, #pd, #c3 p", { opacity: 0 }, 0);
+
+      // ---------- the speaker: a slow push-in through each shot, released at every cut ----------
+      const CUTS = [0, T.f2, T.f2b, T.pick, T.f3, T.end, T.dur];
+      CUTS.slice(0, -1).forEach((a, i) => tl.fromTo(".zm", { scale: 1 }, { scale: 1.04, duration: CUTS[i + 1] - a, ease: "none", immediateRender: false }, a));
+
+      // ---------- hook: the five apps circle the head like a halo, the far side behind it; then one app rises from behind the head ----------
+      tl.set("#q1 .s .w", { opacity: 1 }, 0);
+      go("#q1 .s .w", { y: 26 }, { y: 0, duration: 0.4, ease: "power3.out", stagger: 0.03 }, 0);
+      go("#q1 .b .w", { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power4.out", stagger: 0.09 }, 0.35);
+      const OY = CROWN + 16, RX = 390, RY = 60;                       // the halo: just above the brow at the front
+      const t0 = T.five - 0.15, t1 = T.one - 0.36, step = (T.swap - 0.12 - T.five) / 5;
+      const backOut = (p) => 1 + 2.6 * (p - 1) ** 3 + 1.6 * (p - 1) ** 2;
+      document.querySelector("#arc-b path").setAttribute("d", `M${HX - RX} ${OY}A${RX} ${RY} 0 0 1 ${HX + RX} ${OY}`);
+      document.querySelector("#arc-f path").setAttribute("d", `M${HX + RX} ${OY}A${RX} ${RY} 0 0 1 ${HX - RX} ${OY}`);
+      tl.to("#arc-b path", { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, t0 - 0.2);
+      tl.to("#arc-f path", { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, t0 + 0.2);
+      tl.to(".arc path", { opacity: 0, duration: 0.25 }, t1);
+      ["diet", "workout", "running", "health", "sleep"].forEach((k, i) => {
+        const born = t0 + i * step, B = [], F = [];
+        for (let t = born; t < T.one; t += 1 / 30) {
+          const a = Math.PI / 2 + (i * 2 * Math.PI) / 5 - (t - t0) * 2.4, sn = Math.sin(a);   // sin > 0: the near side
+          const c = clamp((t - t1) / (T.one - t1)) ** 2;                                       // drawn in behind the crown
+          const s = (0.8 + 0.2 * sn) * backOut(clamp((t - born) / 0.36)) * (1 - 0.6 * c);
+          const x = HX + RX * Math.cos(a) * (1 - c), y = OY + RY * sn * (1 - c) + 60 * c;
+          const far = t > t1 ? 1 : clamp(0.5 - sn * 4);
+          B.push({ x, y, scale: s, opacity: far, duration: 1 / 30, ease: "none" });
+          F.push({ x, y, scale: s, opacity: 1 - far, duration: 1 / 30, ease: "none" });
+        }
+        tl.to(`#ob-${k}`, { keyframes: B, ease: "none" }, born);
+        tl.to(`#of-${k}`, { keyframes: F, ease: "none" }, born);
+        tl.set(`#ob-${k}, #of-${k}`, { opacity: 0 }, T.one);
+      });
+      tl.to("#q1 .w", { x: -DX, opacity: 0, duration: 0.22, ease: "power4.in", stagger: 0.008 }, T.swap - 0.3);
+      enter("#q2 .w", T.swap, 0.06);
+      go("#one", { y: 470, opacity: 1 }, { y: 0, duration: 0.55, ease: "back.out(1.3)" }, T.one - 0.05);
+      go("#halo", { scale: 0.8, opacity: 0.9 }, { scale: 2.1, opacity: 0, duration: 0.7, ease: "power2.out" }, T.one + 0.35);
+      leave("#q2 .w, #one", T.sep, 0.01);
+
+      // ---------- too many apps: one beside the head for each app named, the lower ones peeking out from behind the shoulders ----------
+      enter("#l1 .w", T.sep);
+      [["#a-diet", T.w_diet, -4], ["#a-workout", T.w_work, 3], ["#a-running", T.w_run, 3], ["#a-health", T.w_health, -3]].forEach(([id, said, rot], i) => {
+        go(id, { x: DX, opacity: 0, rotation: 0 }, { x: 0, opacity: 1, rotation: rot, duration: 0.45, ease: "power4.out" }, T.sep + 0.15 + i * 0.28);
+        tl.to(id, { scale: 1.05, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1 }, said);
+        go(`${id} .login`, { backgroundColor: "#f1f2f5", color: "#1e2230" }, { backgroundColor: "#c25a3c", color: "#ffffff", duration: 0.2 }, said);
+      });
+      leave("#l1 .w", T.f2, 0.015);
+      // "But imagine having all of these features": they shrink into a row over the head, close up into one pile,
+      // and on "platform" drop in behind the head; the phone that rises in front of the chest has them as tiles
+      q(".app").forEach((el, i) => {
+        const cx = parseFloat(el.style.left) + 215, cy = parseFloat(el.style.top) + 265;   // card centre in #cards (scaled .65 about 540,600)
+        const dx = (X) => (X - 540) / 0.65 + 540 - cx, dy = (470 - 600) / 0.65 + 600 - cy;
+        tl.to(el, { x: dx(270 + i * 180), y: dy, scale: 0.36, rotation: 0, duration: 0.55, ease: "power3.inOut" }, T.f2 + 0.05 + i * 0.06);
+        tl.to(el, { x: dx(540 + (i - 1.5) * 16), rotation: (i - 1.5) * 5, duration: 0.6, ease: "power3.inOut" }, T.plat - 0.8);
+        tl.to(el, { y: dy + 900, duration: 0.42, ease: "power3.in" }, T.plat - 0.1 + i * 0.04);
+        tl.set(el, { opacity: 0 }, T.plat + 0.4 + i * 0.04);
+      });
+
+      // ---------- one platform ----------
+      go("#ph", { y: 1000, opacity: 1 }, { y: 0, duration: 0.6, ease: "power4.out" }, T.plat);
+      const L = [["#l2a", T.plat], ["#l2b", T.plan], ["#l2c", T.meal], ["#l2d", T.prog], ["#l2e", T.ai], [null, T.pick]];
+      L.slice(0, 5).forEach(([id, at], i) => { enter(`${id} .w`, at + (i ? 0 : 0.2)); tl.to(`${id} .w`, { x: -DX, opacity: 0, duration: 0.25, ease: "power4.in" }, L[i + 1][1] - 0.26); });
+      tl.set("#ph .page:first-child .tile .ic", { scale: 0 }, 0);
+      q("#ph .page:first-child .tile .ic").forEach((e, i) => go(e, { scale: 0 }, { scale: 1, duration: 0.36, ease: "back.out(1.7)" }, T.plat + 0.35 + i * 0.07));
+      go(".t-today", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, T.w_plat + 0.25);
+      [T.plan, T.meal, T.prog, T.ai].forEach((at, i) => {
+        tl.to("#ph .pages", { x: -516 * (i + 1), duration: 0.42, ease: "power3.inOut" }, at - 0.18);
+        tl.to("#ph .pill", { x: 96 * (i + 1), duration: 0.42, ease: "power3.inOut" }, at - 0.18);
+      });
+      tl.set(".ex .on", { opacity: 0 }, 0);
+      q(".ex .on").slice(0, 3).forEach((e, i) => go(e, { opacity: 0 }, { opacity: 1, duration: 0.15 }, T.plan + 0.4 + i * 0.3));
+      go("#note", { y: -120, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.3)" }, T.meal + 0.1);
+      tl.to("#note", { x: -DX, opacity: 0, duration: 0.2, ease: "power3.in" }, T.prog - 0.18);
+      tl.to("#pl", { strokeDashoffset: 0, duration: 0.75, ease: "power2.inOut" }, T.prog + 0.2);
+      go("#pa", { opacity: 0 }, { opacity: 1, duration: 0.5 }, T.prog + 0.5);
+      go("#pd", { scale: 0, opacity: 1, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(1.7)" }, T.prog + 0.85);
+      go(q(".bars i"), { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power3.out", stagger: 0.05 }, T.prog + 0.45);
+      rise("#c1", T.ai + 0.25); rise("#c2", T.ai + 0.95); rise("#c3", T.w_und - 0.15);
+      go(q("#c3 p"), { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out", stagger: 0.25 }, T.w_und + 0.1);
+      leave("#ph", T.pick);
+
+      // ---------- feature picker: two features switched off, the app tidies itself ----------
+      tl.set("#mini", { scale: 0.74 }, 0);
+      enter("#l3 .w, #pick, #miniw", T.pick, 0.04);
+      const c1 = T.w_not + 0.45, c2 = Math.max(c1 + 0.6, T.w_every - 0.1);
+      go("#cursor", { x: 1150, y: 1500, opacity: 1 }, { x: 515, y: 1140, duration: 0.6, ease: "power3.out" }, c1 - 0.62);
+      tl.to("#cursor", { x: 515, y: 1278, duration: 0.3, ease: "power2.inOut" }, c2 - 0.32);
+      [["running", c1], ["sleep", c2]].forEach(([k, at]) => {
+        tl.to("#cursor", { scale: 0.84, duration: 0.07, yoyo: true, repeat: 1, transformOrigin: "12% 6%" }, at - 0.02);
+        tl.to(`#t-${k} .sw`, { backgroundColor: "#c9ccd4", duration: 0.18 }, at);
+        tl.to(`#t-${k} .sw i`, { x: -42, duration: 0.18, ease: "power2.out" }, at);
+        tl.to(`#t-${k} b, #t-${k} .ic`, { opacity: 0.45, duration: 0.2 }, at);
+        tl.to(`.m-${k}`, { scale: 0.6, opacity: 0, duration: 0.25, ease: "power2.in", transformOrigin: "50% 50%" }, at + 0.02);
+      });
+      tl.to(".m-today", { y: -190, duration: 0.4, ease: "power3.inOut" }, c2 + 0.22);
+      leave("#l3 .w, #pick, #miniw, #cursor", T.f3, 0.015);
+
+      // ---------- "build something that actually serves your customers": three of them, each served ----------
+      enter("#l4 div .w", T.f3 + 0.35, 0.06);
+      enter("#l4 > .w", T.w_serve, 0.08);
+      q(".cu").forEach((el, i) => pop(el, T.w_cust + i * 0.14, 0.4));
+      leave("#l4 .w, .cu", T.w_coach - 0.05, 0.015);
+
+      // ---------- "a fitness coach, a gym owner or an entrepreneur": name tags in an arc over the head ----------
+      pop("#ch-coach", T.w_coach); pop("#ch-gym", T.w_gym); pop("#ch-ent", T.w_ent);
+      leave(".chip", T.real, 0.02);
+
+      // ---------- idea to reality: the logo over the head, the sketch turning into the app in front of the chest ----------
+      tl.set("#s5 .phone", { opacity: 0 }, 0);
+      go("#s5 .lg", { x: DX, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power4.out" }, T.real);
+      go("#sketch", { y: 700, opacity: 1, rotation: 2 }, { y: 0, rotation: -2, duration: 0.55, ease: "power4.out" }, T.real + 0.05);
+      pop("#tg1", T.real + 0.4);
+      tl.to("#sketch", { rotation: 0, duration: 0.3, ease: "power2.inOut" }, T.w_turn - 0.3);
+      tl.set("#s5 .phone", { opacity: 1 }, T.w_turn);
+      go("#sketch", { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: 0.8, ease: "power2.inOut" }, T.w_turn);
+      tl.to("#tg1", { opacity: 0, x: -60, duration: 0.25, ease: "power2.in" }, T.w_turn);
+      pop("#tg2", T.w_real - 0.1);
+      leave("#s5 .lg, #s5 .phone, #tg2", T.end, 0.02);
+
+      // ---------- end card: logo over the head, the address below ----------
+      go("#wash2", { opacity: 0 }, { opacity: 1, duration: 0.4 }, T.end - 0.1);
+      enter("#mk, #wm", T.end, 0.08);
+      go("#rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out", transformOrigin: "50% 50%" }, T.end + 0.35);
+      tl.set(".ch, #mail", { opacity: 0 }, 0);
+      q(".ch").forEach((c, i) => tl.set(c, { opacity: 1 }, T.end + 0.6 + i * 0.07));
+      rise("#mail", T.end + 1.55);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

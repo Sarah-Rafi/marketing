@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+      #root {
+        --brand: #0a6fce;
+        --brand-2: #3c94dd;
+        --ink: #141414;
+        --slate: #5d6470;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background: #000;
+        font-family: "Inter", sans-serif;
+      }
+      #footage {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+      /* film grain, as in the reference's black and white scenes (static, deterministic) */
+      .grain {
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+        opacity: 0.1;
+        mix-blend-mode: overlay;
+      }
+
+      /* ---------- the reference's black caption screen (replaces the Getty clips, 44.93-47.17 s) ---------- */
+      #swap {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 70% 55% at 50% 48%, #1d1d1d 0%, #121212 55%, #070707 100%);
+      }
+      .cap {
+        position: absolute;
+        left: 300px;
+        top: 860px;
+        white-space: nowrap;
+        font-weight: 700;
+        font-size: 56px;
+        letter-spacing: -0.045em;
+        color: #fff;
+        text-shadow:
+          0 0 10px rgba(255, 255, 255, 0.75),
+          0 0 34px rgba(255, 255, 255, 0.35);
+      }
+      .cap span {
+        opacity: 0;
+      }
+      .serif {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-weight: 400;
+        font-size: 1.18em;
+        letter-spacing: -0.01em;
+      }
+
+      /* ---------- end card: the reference's white vignette ground, TECTSOFT branding ---------- */
+      #end {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: radial-gradient(ellipse 62% 52% at 50% 50%, #ffffff 0%, #f4f4f4 45%, #c9c9c9 85%, #a9a9a9 100%);
+      }
+      #ec-mark {
+        width: 290px;
+        opacity: 0;
+      }
+      #ec-word {
+        width: 620px;
+        margin-top: 52px;
+        clip-path: inset(0 100% 0 0);
+      }
+      #ec-rule {
+        width: 120px;
+        height: 4px;
+        margin-top: 46px;
+        border-radius: 2px;
+        background: var(--brand-2);
+        transform: scaleX(0);
+      }
+      #ec-url {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 54px;
+        font-weight: 700;
+        font-size: 52px;
+        letter-spacing: -0.02em;
+        color: var(--brand);
+        opacity: 0;
+      }
+      #ec-url svg {
+        width: 28px;
+        height: 32px;
+      }
+      #ec-caret {
+        width: 4px;
+        height: 54px;
+        margin-left: -12px;
+        background: var(--brand-2);
+      }
+      #ec-mail {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 20px;
+        font-weight: 600;
+        font-size: 38px;
+        color: var(--slate);
+        opacity: 0;
+      }
+      #ec-mail svg {
+        width: 38px;
+        height: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TECTSOFT "Five stages of AI": the reference's cut, frame for frame (footage recoloured by scripts/footage.sh),
+         its script re-voiced (scripts/voice.py), the Getty celebrity clips swapped for one of its own black caption
+         screens, and a TECTSOFT end card after the last shot. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="91" data-width="1080" data-height="1920">
+      <video id="footage" class="clip" src="assets/video/footage.mp4" data-start="0" data-duration="86" data-track-index="1" muted playsinline></video>
+
+      <div id="swap" class="clip" data-start="44.933" data-duration="2.234" data-track-index="2">
+        <div class="cap" id="g1"><span>billionaire</span> <span>is</span></div>
+        <div class="cap" id="g2"><span>obsessed</span> <span>with</span></div>
+        <div class="cap" id="g3"><span>right</span> <span class="serif">now.</span></div>
+        <div class="cap" id="g4"><span>It</span> <span>is</span> <span>called</span></div>
+        <div class="grain"></div>
+      </div>
+
+      <div id="end" class="clip" data-start="86" data-duration="5" data-track-index="3">
+        <img id="ec-mark" src="assets/images/tectsoft-mark-light.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+        <div id="ec-rule"></div>
+        <div id="ec-url">
+          <svg viewBox="0 0 30 34"><rect x="2" y="14" width="26" height="18" rx="4" fill="#0a6fce" /><path d="M8 14 V10 a7 7 0 0 1 14 0 V14" fill="none" stroke="#0a6fce" stroke-width="4" /></svg>
+          <span id="ec-urltxt"></span><span id="ec-caret"></span>
+        </div>
+        <div id="ec-mail">
+          <svg viewBox="0 0 40 30"><rect x="2" y="2" width="36" height="26" rx="4" fill="none" stroke="#5d6470" stroke-width="3" /><path d="M4 5 L20 17 L36 5" fill="none" stroke="#5d6470" stroke-width="3" /></svg>
+          <span>hello@tectsoft.com</span>
+        </div>
+        <div class="grain"></div>
+      </div>
+
+      <audio id="vo" class="clip" src="assets/voice/narration.wav" data-start="0" data-duration="91" data-track-index="7" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music/score.wav" data-start="0" data-duration="91" data-track-index="8" data-volume="0.6"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx/sfx.wav" data-start="0" data-duration="91" data-track-index="9" data-volume="0.8"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => gsap.utils.toArray(s);
+      const DUR = 91;
+      // Cue times (s) from the reference's cuts. scripts/score.py parses this exact line.
+      const T = {"agentic":23.7,"stage2":15.2,"stage5":61.0,"question":78.03,"boom":84.3,"end":86.0,"typeAfter":1.5,"tiles":[5.567,15.2,28.333,42.9,61.0]};
+
+      // Black caption screen: caption groups follow the reference narrator's word times, like its own captions.
+      const WORDS = [
+        ["#g1", [44.85, 45.4], 45.47],
+        ["#g2", [45.47, 45.85], 46.04],
+        ["#g3", [46.04, 46.28], 46.64],
+        ["#g4", [46.64, 46.77, 46.9], 47.17],
+      ];
+      WORDS.forEach(([sel, times, off]) => {
+        q(sel + " span").forEach((w, i) => tl.fromTo(w, { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, Math.max(44.933, times[i])));
+        tl.set(sel, { opacity: 0 }, off);
+      });
+
+      // End card: the mark comes into focus (the reference's blur-in), wordmark wipes, typed URL, email.
+      const E = T.end;
+      tl.fromTo("#ec-mark", { opacity: 0, scale: 1.12, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, E + 0.05);
+      tl.fromTo("#ec-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, E + 0.35);
+      tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, E + 0.8);
+      const TYPE_AT = E + T.typeAfter;
+      const GAPS = [0.09, 0.07, 0.1, 0.08, 0.11, 0.07, 0.09, 0.13, 0.08, 0.07, 0.1, 0.08];
+      tl.fromTo("#ec-url", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, TYPE_AT - 0.3);
+      const keyAt = GAPS.map((_, i) => TYPE_AT + GAPS.slice(0, i).reduce((a, b) => a + b, 0));
+      const clock = { t: 0 };
+      const urlEl = document.querySelector("#ec-urltxt");
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => (urlEl.textContent = "tectsoft.com".slice(0, keyAt.filter((k) => clock.t >= k).length)) }, 0);
+      tl.fromTo("#ec-caret", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "steps(1)", yoyo: true, repeat: 5 }, TYPE_AT - 0.3);
+      tl.fromTo("#ec-mail", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, E + 3.0);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

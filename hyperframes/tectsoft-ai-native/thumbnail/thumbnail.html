@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<!-- Cover for the "AI native" reel (Instagram reel cover + LinkedIn vertical-video thumbnail), 1080x1920.
+     The video's story at a glance: the robot buried under "No system / No workflow / No agents..." (just using AI)
+     -> the three-layer stack (AI native). Headline set like the reel's own kinetic serif type.
+     Everything that matters sits inside y 285-1635 (4:5 feed crop, 3:4 Instagram grid crop). Rendered by render.sh.
+     No company name or logo: it's an informational post (user, 2026-12-11). -->
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif.woff2); }
+  @font-face { font-family: "Instrument Serif"; font-style: italic; src: url(fonts/instrument-serif-italic.woff2); }
+  @font-face { font-family: Playfair; font-style: italic; font-weight: 700; src: url(fonts/playfair-bold-italic.woff2); }
+  @font-face { font-family: Montserrat; src: url(fonts/montserrat.ttf); font-weight: 100 900; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 50%, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0) 70%),
+      linear-gradient(rgba(6, 22, 43, 0.045) 1.5px, transparent 1.5px) 0 0 / 80px 80px,
+      linear-gradient(90deg, rgba(6, 22, 43, 0.045) 1.5px, transparent 1.5px) 0 0 / 80px 80px,
+      #d2ccca;
+    color: #06162b;
+    font-family: Montserrat, sans-serif;
+  }
+  .abs { position: absolute; margin-top: 24px; }  /* the whole layout sits 24 px lower: clear of the 4:5 crop top */
+
+  /* headline: bold italic / regular / blue, staggered like the reel's kinetic words */
+  .h1 { left: 74px; top: 278px; font-family: Playfair; font-style: italic; font-weight: 700; font-size: 168px;
+        line-height: 1; letter-spacing: -0.02em; }
+  .h2 { right: 84px; top: 470px; font-family: "Instrument Serif"; font-size: 86px; line-height: 1; }
+  .h3 { left: 66px; top: 532px; font-family: "Instrument Serif"; font-size: 226px; line-height: 1; color: #0a6fce;
+        letter-spacing: -0.015em; }
+  .mark { left: 74px; top: 724px; }
+
+  /* the two pictures, faded into the page */
+  .robot { left: 40px; top: 790px; width: 430px;
+    -webkit-mask-image: radial-gradient(ellipse 52% 54% at 50% 44%, #000 58%, transparent 100%);
+            mask-image: radial-gradient(ellipse 52% 54% at 50% 44%, #000 58%, transparent 100%); }
+  .stack { left: 580px; top: 858px; width: 468px;
+    -webkit-mask-image: radial-gradient(ellipse 50% 48% at 50% 50%, #000 55%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 48% at 50% 50%, #000 55%, transparent 100%); }
+  .arrow { left: 420px; top: 790px; }
+
+  /* tags: a plain sticker for "just using AI", the brand blue for "AI native" */
+  .tag { font-weight: 800; font-size: 38px; letter-spacing: -0.01em; padding: 16px 28px 18px; border-radius: 18px;
+         box-shadow: 0 12px 28px rgba(6, 22, 43, 0.18); white-space: nowrap; }
+  .t1 { left: 78px; top: 1398px; background: #fbfaf9; color: #06162b; transform: rotate(-3deg); }
+  .t2 { left: 650px; top: 1398px; background: #0a6fce; color: #fff; transform: rotate(2.5deg); }
+  .layers { left: 652px; top: 1490px; font-family: "Instrument Serif"; font-style: italic; font-size: 40px; color: #0b2547; }
+  .x { left: 112px; top: 1490px; font-family: "Instrument Serif"; font-style: italic; font-size: 40px; color: #0b2547; }
+
+  .cta { left: 0; right: 0; top: 1562px; text-align: center; font-weight: 700; font-size: 36px; color: #0a6fce; }
+</style>
+</head>
+<body>
+  <div class="abs h1">Using AI</div>
+  <div class="abs h2">doesn't make you</div>
+  <div class="abs h3">AI native.</div>
+  <!-- marker underline under "AI native" -->
+  <svg class="abs mark" width="760" height="70" viewBox="0 0 760 70">
+    <path d="M8 42 C 150 26, 330 22, 470 30 S 690 44, 748 28" fill="none" stroke="#3c94dd" stroke-width="16"
+          stroke-linecap="round" opacity="0.5" />
+  </svg>
+
+  <img class="abs robot" src="robot.png" alt="" />
+  <img class="abs stack" src="stack.png" alt="" />
+  <!-- hand-drawn arrow from the robot to the stack -->
+  <svg class="abs arrow" width="300" height="220" viewBox="0 0 300 220">
+    <path d="M14 120 C 60 30, 190 10, 262 118" fill="none" stroke="#06162b" stroke-width="7" stroke-linecap="round" />
+    <path d="M226 106 L 265 122 L 268 80" fill="none" stroke="#06162b" stroke-width="7" stroke-linecap="round"
+          stroke-linejoin="round" />
+  </svg>
+
+  <div class="abs tag t1">Just using AI</div>
+  <div class="abs x">no system, no context</div>
+  <div class="abs tag t2">AI native</div>
+  <div class="abs layers">people · agents · context</div>
+
+  <div class="abs cta">The 3 layers →</div>
+</body>
+</html>

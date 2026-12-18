@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- Reels / LinkedIn video cover, 9:16. Everything that sells the click sits inside the centre 4:5 (y 285-1635),
+         the part Instagram's profile grid and LinkedIn's feed crop show. Same look as the video: off-white page, dot
+         grid, soft colour blobs, Outfit headlines, the article's real app logos. -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #fbf8f3;
+      }
+      #root {
+        --ink: #1e2230;
+        --coral: #c25a3c;
+        --blue: #2a72cf;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle, rgba(30, 34, 48, 0.07) 1.6px, transparent 2px) 0 0 / 54px 54px,
+          #fbf8f3;
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+      }
+      #chip {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 300px;
+        text-align: center;
+      }
+      #chip span {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 28px;
+        border-radius: 40px;
+        background: #fff;
+        box-shadow: 0 12px 30px rgba(30, 34, 48, 0.1);
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      #chip svg {
+        width: 34px;
+        height: 34px;
+      }
+      #hook {
+        position: absolute;
+        left: 50px;
+        right: 50px;
+        top: 392px;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+      .l1 {
+        font-size: 124px;
+        line-height: 1;
+      }
+      .l2 {
+        font-size: 200px;
+        line-height: 0.95;
+        color: var(--coral);
+      }
+      .hl {
+        padding: 0 0.08em;
+        background: linear-gradient(transparent 64%, rgba(239, 193, 90, 0.5) 64%, rgba(239, 193, 90, 0.5) 90%, transparent 90%);
+      }
+      .l3 {
+        margin-top: 34px;
+        font-size: 74px;
+        line-height: 1.12;
+      }
+      .you {
+        color: var(--coral);
+      }
+      .q {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 2px 26px 10px;
+        border-radius: 22px;
+        background: var(--blue);
+        color: #fff;
+        transform: rotate(-2deg);
+        box-shadow: 0 14px 30px rgba(42, 114, 207, 0.3);
+      }
+      #card {
+        position: absolute;
+        left: 110px;
+        width: 860px;
+        padding: 26px 34px;
+        border-radius: 36px;
+        background: #fff;
+        transform: rotate(-2.5deg);
+        box-shadow:
+          0 34px 80px rgba(30, 34, 48, 0.16),
+          0 10px 24px rgba(30, 34, 48, 0.08);
+      }
+      .qrow {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        height: 132px;
+        border-bottom: 2px solid rgba(30, 34, 48, 0.08);
+      }
+      .qrow:last-child {
+        border-bottom: 0;
+      }
+      .qrow .n {
+        flex: 0 0 76px;
+        height: 76px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 40px;
+        color: #fff;
+      }
+      .qrow p {
+        flex: 1;
+        font-size: 38px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .qrow .blur {
+        filter: blur(9px); /* the other three questions are the reason to watch */
+      }
+      .qrow .box {
+        flex: 0 0 62px;
+        height: 62px;
+        border-radius: 16px;
+        border: 5px solid rgba(30, 34, 48, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .qrow.done {
+        margin: 0 -34px;
+        padding: 0 34px;
+        background: rgba(130, 191, 160, 0.14);
+      }
+      .qrow.done .box {
+        border-color: #3c8665;
+      }
+      .app {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        padding: 16px 22px;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow:
+          0 16px 34px rgba(30, 34, 48, 0.14),
+          0 4px 10px rgba(30, 34, 48, 0.06);
+      }
+      .app img {
+        height: 44px;
+        width: auto;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <div class="blob" style="left: -200px; top: 120px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(233, 137, 106, 0.4), transparent 68%)"></div>
+      <div class="blob" style="left: 640px; top: 40px; width: 640px; height: 640px; background: radial-gradient(circle, rgba(239, 193, 90, 0.42), transparent 68%)"></div>
+      <div class="blob" style="left: 620px; top: 1080px; width: 680px; height: 680px; background: radial-gradient(circle, rgba(166, 143, 227, 0.42), transparent 68%)"></div>
+      <div class="blob" style="left: -240px; top: 1180px; width: 680px; height: 680px; background: radial-gradient(circle, rgba(130, 191, 160, 0.45), transparent 68%)"></div>
+
+      <div id="chip">
+        <span><svg viewBox="0 0 34 34"><path d="M4 26 L13 16 L19 21 L30 8 M21 8 H30 V17" fill="none" stroke="#c25a3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>a16z · Top 100 AI Apps · 2026</span>
+      </div>
+
+      <div id="hook">
+        <div class="l1">Don’t build an</div>
+        <div class="l2"><span class="hl">AI app</span></div>
+        <div class="l3">until <span class="you">you</span> ask these<br /><span class="q">4 questions</span></div>
+      </div>
+
+      <!-- the video's closing checklist: question 1 readable, the rest blurred - watch to get all four -->
+      <div id="card" style="top: 1040px">
+        <div class="qrow done"><div class="n" style="background: #c25a3c">1</div><p>Is the problem real and frequent?</p><div class="box"><svg viewBox="0 0 44 44" width="40" height="40"><path d="M9 23 L18 32 L35 13" fill="none" stroke="#3c8665" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></svg></div></div>
+        <div class="qrow"><div class="n" style="background: #7457c7">2</div><p class="blur">Why pick it over a general assistant?</p><div class="box"></div></div>
+        <div class="qrow"><div class="n" style="background: #3c8665">3</div><p class="blur">Does it fit an existing workflow?</p><div class="box"></div></div>
+        <div class="qrow"><div class="n" style="background: #2a72cf">4</div><p class="blur">Will users come back, and pay?</p><div class="box"></div></div>
+      </div>
+
+      <!-- the apps people actually use, from a16z's Top 100 (real logos) -->
+      <div class="app" style="left: 34px; top: 975px; transform: rotate(-8deg)"><img src="assets/logos/chatgpt.png" alt="chatgpt" /></div>
+      <div class="app" style="left: 760px; top: 960px; transform: rotate(7deg)"><img src="assets/logos/gemini.png" alt="gemini" /></div>
+      <div class="app" style="left: 20px; top: 1590px; transform: rotate(5deg)"><img src="assets/logos/claude.png" alt="claude" /></div>
+      <div class="app" style="left: 820px; top: 1600px; transform: rotate(-6deg)"><img src="assets/logos/canva.png" alt="canva" /></div>
+      <div class="app" style="left: 470px; top: 1660px; transform: rotate(3deg)"><img src="assets/logos/cursor.png" alt="cursor" /></div>
+      <div class="app" style="left: 190px; top: 1700px; transform: rotate(-4deg)"><img src="assets/logos/lovable.png" alt="lovable" /></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

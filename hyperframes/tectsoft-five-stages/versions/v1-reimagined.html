@@ -1,0 +1,2050 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #fbf8f3;
+      }
+      #root {
+        /* Light, muted multi-colour palette; one colour per stage. Text colours (-t) are darker for contrast. */
+        --bg: #fbf8f3;
+        --card: #ffffff;
+        --ink: #1e2230;
+        --ink-2: #5a6072;
+        --line: rgba(30, 34, 48, 0.12);
+        --blue: #2a72cf;
+        --brand: #0a6fce;
+        --sage: #82bfa0;
+        --sage-t: #3c8665;
+        --sun: #efc15a;
+        --sun-t: #a8781b;
+        --lav: #a68fe3;
+        --lav-t: #7457c7;
+        --coral: #e9896a;
+        --coral-t: #c25a3c;
+        --peach: #f4b49b;
+        --teal: #63b2bf;
+        --pink: #efa3b6;
+        --night-ink: #f3f0ea;
+        --mist: #c9d6e6;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle, rgba(30, 34, 48, 0.08) 1.6px, transparent 2px) 0 0 / 54px 54px,
+          var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+      }
+      #blobs {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 3400px;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+      }
+      /* the night sky of stage five */
+      #night {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, #040d1c 0%, #06162b 45%, #0b2547 100%);
+        opacity: 0;
+        visibility: hidden;
+      }
+      .star {
+        position: absolute;
+        border-radius: 50%;
+        background: #fff;
+      }
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .card {
+        position: absolute;
+        background: var(--card);
+        border-radius: 32px;
+        box-shadow:
+          0 24px 60px rgba(30, 34, 48, 0.12),
+          0 6px 16px rgba(30, 34, 48, 0.06);
+      }
+
+      /* ---------- labels ---------- */
+      .label {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 220px;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 100px;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+      .label .w {
+        display: inline-block;
+        opacity: 0;
+        position: relative;
+      }
+      .sub {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 30px;
+        font-weight: 600;
+        color: var(--ink-2);
+        opacity: 0;
+      }
+      .night-scene .label,
+      .night-scene {
+        color: var(--night-ink);
+      }
+      .night-scene .sub {
+        color: var(--mist);
+      }
+      .c-blue {
+        color: var(--blue);
+      }
+      .c-sage {
+        color: var(--sage-t);
+      }
+      .c-sun {
+        color: var(--sun-t);
+      }
+      .c-lav {
+        color: var(--lav-t);
+      }
+      .c-coral {
+        color: var(--coral-t);
+      }
+      .c-peach {
+        color: var(--peach);
+      }
+      .c-brand {
+        color: var(--brand);
+      }
+      .strike i {
+        position: absolute;
+        left: -6px;
+        right: -6px;
+        top: 54%;
+        height: 10px;
+        border-radius: 5px;
+        background: var(--coral);
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+
+      /* ---------- HUD: which stage are we on ---------- */
+      #hud {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 104px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        font-size: 24px;
+        font-weight: 700;
+        color: #8a8fa0;
+        opacity: 0;
+      }
+      #hud .bars {
+        display: flex;
+        gap: 8px;
+        align-items: flex-end;
+      }
+      #hud .bars i {
+        width: 30px;
+        border-radius: 4px;
+        background: rgba(138, 143, 160, 0.3);
+      }
+
+      /* ---------- the staircase (carrier for every stage change) ---------- */
+      #worldWrap {
+        position: absolute;
+        inset: 0;
+      }
+      #world {
+        position: absolute;
+        inset: 0;
+        transform-origin: 180px 1340px;
+      }
+      .stp {
+        position: absolute;
+        width: 180px;
+        background: var(--card);
+        border: 2px solid rgba(30, 34, 48, 0.1);
+        border-bottom: none;
+        box-shadow: 0 20px 50px rgba(30, 34, 48, 0.1);
+      }
+      .stp .cap {
+        position: absolute;
+        left: -2px;
+        right: -2px;
+        top: -2px;
+        height: 20px;
+        background: #e7e3dc;
+      }
+      .stp .num {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 44px;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 96px;
+        color: rgba(30, 34, 48, 0.16);
+        opacity: 0;
+      }
+      #ground {
+        position: absolute;
+        left: 40px;
+        right: 40px;
+        top: 1560px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(30, 34, 48, 0.2);
+      }
+      #marker {
+        position: absolute;
+        left: 150px;
+        top: 1330px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--brand);
+        border: 7px solid #fff;
+        box-shadow: 0 10px 24px rgba(10, 111, 206, 0.4);
+        opacity: 0;
+      }
+      #mountain {
+        position: absolute;
+        left: 100px;
+        top: 1262px;
+        width: 160px;
+        height: 130px;
+        overflow: visible;
+      }
+      .person {
+        position: absolute;
+        top: 1352px;
+        width: 22px;
+        height: 38px;
+        opacity: 0;
+      }
+      #ourtag {
+        position: absolute;
+        left: 300px;
+        top: 880px;
+        width: 300px;
+        padding: 16px 0;
+        border-radius: 40px;
+        background: var(--brand);
+        color: #fff;
+        text-align: center;
+        font-weight: 800;
+        font-size: 32px;
+        box-shadow: 0 14px 30px rgba(10, 111, 206, 0.3);
+        opacity: 0;
+      }
+      #ourtag:after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -14px;
+        margin-left: -14px;
+        border: 14px solid transparent;
+        border-bottom: none;
+        border-top-color: var(--brand);
+      }
+      .stagename {
+        top: 360px;
+        font-size: 34px;
+        letter-spacing: 0.3em;
+      }
+
+      /* ---------- stage 1: chat ---------- */
+      #chat {
+        left: 120px;
+        top: 560px;
+        width: 840px;
+        height: 900px;
+        overflow: hidden;
+      }
+      #chat .hd {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 120px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 0 40px;
+        border-bottom: 2px solid var(--line);
+        font-weight: 700;
+        font-size: 38px;
+      }
+      .ava {
+        width: 66px;
+        height: 66px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+      }
+      #chat .hd .on {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 22px;
+        color: var(--sage-t);
+      }
+      #chat .hd .on i {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--sage);
+      }
+      .bub {
+        position: absolute;
+        padding: 26px 32px;
+        border-radius: 32px;
+        font-size: 34px;
+        font-weight: 500;
+        line-height: 1.4;
+        opacity: 0;
+      }
+      #ubub {
+        right: 40px;
+        top: 160px;
+        background: var(--blue);
+        color: #fff;
+        border-bottom-right-radius: 8px;
+      }
+      #dots {
+        left: 40px;
+        top: 320px;
+        background: #f1eee8;
+        border-bottom-left-radius: 8px;
+        display: flex;
+        gap: 10px;
+      }
+      #dots i {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #9aa0b0;
+      }
+      #abub {
+        left: 40px;
+        top: 320px;
+        width: 620px;
+        background: #f1eee8;
+        border-bottom-left-radius: 8px;
+      }
+      #abub div {
+        opacity: 0;
+      }
+      #abub b {
+        font-weight: 700;
+      }
+      #input {
+        position: absolute;
+        left: 40px;
+        right: 40px;
+        bottom: 40px;
+        height: 100px;
+        border-radius: 50px;
+        background: #f4f2ed;
+        display: flex;
+        align-items: center;
+        padding: 0 16px 0 40px;
+        font-size: 32px;
+        color: var(--ink);
+      }
+      #intxt {
+        flex: 1;
+        white-space: pre;
+      }
+      #send {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: var(--blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ---------- stage 2 ---------- */
+      #flip {
+        position: absolute;
+        left: 290px;
+        top: 760px;
+        width: 500px;
+        height: 420px;
+        perspective: 1400px;
+      }
+      #flip .face {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        backface-visibility: hidden;
+      }
+      .tool {
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        border-radius: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 14px 30px rgba(30, 34, 48, 0.14);
+        opacity: 0;
+      }
+      .tool svg {
+        width: 64px;
+        height: 64px;
+      }
+      #ans {
+        left: 140px;
+        top: 600px;
+        width: 800px;
+        padding: 30px 40px;
+        font-size: 34px;
+        color: var(--ink-2);
+        opacity: 0;
+      }
+      #tasks {
+        left: 140px;
+        top: 780px;
+        width: 800px;
+        padding: 30px 40px 20px;
+        opacity: 0;
+      }
+      #tasks .mono {
+        font-size: 24px;
+        color: var(--ink-2);
+        margin-bottom: 12px;
+      }
+      .trow {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        padding: 22px 0;
+        border-top: 2px solid var(--line);
+        font-size: 36px;
+        font-weight: 600;
+      }
+      .box {
+        position: relative;
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        border: 4px solid rgba(30, 34, 48, 0.2);
+        flex: none;
+      }
+      .box .tick {
+        position: absolute;
+        inset: -4px;
+        border-radius: 16px;
+        background: var(--sage-t);
+        transform: scale(0);
+      }
+      .done {
+        margin-left: auto;
+        font-size: 22px;
+        color: var(--sage-t);
+        opacity: 0;
+      }
+      #goal {
+        left: 140px;
+        top: 560px;
+        width: 800px;
+        height: 170px;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 0 40px;
+        background: var(--sage-t);
+        color: #fff;
+        opacity: 0;
+      }
+      #goal .mono {
+        font-size: 22px;
+        opacity: 0.8;
+      }
+      #goal .t {
+        font-size: 44px;
+        font-weight: 700;
+      }
+      #path {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: visible;
+      }
+      .pstep {
+        position: absolute;
+        left: 250px;
+        width: 690px;
+        height: 130px;
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        padding: 0 34px;
+        font-size: 36px;
+        font-weight: 600;
+        opacity: 0;
+      }
+      .pdot {
+        position: absolute;
+        left: 166px;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: #fff;
+        border: 5px solid var(--sage);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 32px;
+        color: var(--sage-t);
+        opacity: 0;
+      }
+      .pstep .ok {
+        margin-left: auto;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--sage-t);
+        transform: scale(0);
+      }
+      .big {
+        position: absolute;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+      .big .ch {
+        display: inline-block;
+        opacity: 0;
+      }
+      .sq {
+        position: absolute;
+        left: 50%;
+        height: 44px;
+        transform: translateX(-50%);
+        overflow: visible;
+      }
+      .sq path {
+        fill: none;
+        stroke-width: 10;
+        stroke-linecap: round;
+        stroke-dasharray: 1 1.2;
+        stroke-dashoffset: 1.1;
+      }
+
+      /* ---------- stage 3 ---------- */
+      .agent {
+        position: absolute;
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 8px solid #fff;
+        box-shadow: 0 16px 36px rgba(30, 34, 48, 0.16);
+      }
+      .agent svg {
+        width: 100px;
+        height: 100px;
+      }
+      .acard {
+        position: absolute;
+        width: 410px;
+        height: 150px;
+        padding: 22px 24px;
+        display: flex;
+        gap: 20px;
+        border-radius: 28px;
+        opacity: 0;
+      }
+      .acard .ava {
+        width: 76px;
+        height: 76px;
+      }
+      .acard .ava svg {
+        width: 50px;
+        height: 50px;
+      }
+      .acard .info {
+        flex: 1;
+        position: relative;
+      }
+      .acard .nm {
+        position: absolute;
+        left: 0;
+        top: 4px;
+        font-size: 32px;
+        font-weight: 700;
+      }
+      .acard .role {
+        opacity: 0;
+      }
+      .acard .trk {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 8px;
+        height: 14px;
+        border-radius: 7px;
+        background: rgba(30, 34, 48, 0.08);
+        overflow: hidden;
+      }
+      .acard .trk i {
+        display: block;
+        height: 100%;
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+      .lane {
+        position: absolute;
+        left: 110px;
+        width: 860px;
+        height: 206px;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 0 30px;
+        opacity: 0;
+      }
+      .lane .ic {
+        width: 116px;
+        height: 116px;
+        border-radius: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+      }
+      .lane .ic svg {
+        width: 60px;
+        height: 60px;
+      }
+      .lane .tt {
+        width: 250px;
+        font-size: 42px;
+        font-weight: 800;
+        font-family: "Outfit", sans-serif;
+      }
+      .lane .tt .mono {
+        display: block;
+        margin-top: 6px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 19px;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      .lane .vis {
+        position: relative;
+        flex: 1;
+        height: 150px;
+        border-radius: 22px;
+        background: #f6f3ee;
+        overflow: hidden;
+        font-size: 24px;
+        font-weight: 600;
+      }
+      .src {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        opacity: 0;
+      }
+      .src i {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        flex: none;
+      }
+      .chipx {
+        position: absolute;
+        padding: 8px 16px;
+        border-radius: 14px;
+        color: #fff;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .pill {
+        position: absolute;
+        padding: 10px 22px;
+        border-radius: 30px;
+        font-size: 24px;
+        font-weight: 800;
+        color: #fff;
+        opacity: 0;
+      }
+      #packet {
+        position: absolute;
+        left: 80px;
+        top: 651px;
+        width: 30px;
+        height: 30px;
+        margin: -15px 0 0 -15px;
+        border-radius: 50%;
+        background: var(--sun);
+        border: 5px solid #fff;
+        box-shadow: 0 6px 16px rgba(168, 120, 27, 0.4);
+        opacity: 0;
+      }
+
+      /* ---------- stage 4 ---------- */
+      .lanev {
+        position: absolute;
+        top: 690px;
+        width: 4px;
+        height: 830px;
+        background: repeating-linear-gradient(180deg, rgba(30, 34, 48, 0.18) 0 18px, transparent 18px 34px);
+      }
+      .runner {
+        position: absolute;
+        top: 1440px;
+        width: 92px;
+        height: 92px;
+        margin-left: -46px;
+      }
+      .labn {
+        position: absolute;
+        top: 1560px;
+        width: 160px;
+        margin-left: -80px;
+        text-align: center;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--ink-2);
+      }
+      #finish {
+        position: absolute;
+        left: 150px;
+        right: 150px;
+        top: 650px;
+        height: 34px;
+        background: repeating-conic-gradient(var(--ink) 0 25%, #fff 0 50%) 0 0 / 34px 34px;
+        border-radius: 6px;
+        opacity: 0;
+      }
+      #iconbox {
+        left: 330px;
+        top: 660px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        opacity: 0;
+      }
+      #iconbox svg {
+        position: absolute;
+        left: 60px;
+        top: 60px;
+        width: 300px;
+        height: 300px;
+        overflow: visible;
+      }
+      #net line,
+      #net circle,
+      #net2 line,
+      #net2 circle {
+        stroke: var(--lav-t);
+        stroke-width: 5;
+        fill: none;
+      }
+      #net circle,
+      #net2 circle {
+        fill: var(--lav);
+        stroke: #fff;
+        stroke-width: 4;
+      }
+      .tm {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 1150px;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 84px;
+        opacity: 0;
+      }
+      .model {
+        position: absolute;
+        top: 700px;
+        width: 280px;
+        height: 340px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 44px;
+        gap: 18px;
+        opacity: 0;
+      }
+      .model .ic {
+        width: 110px;
+        height: 110px;
+        border-radius: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .model .ic svg {
+        width: 58px;
+        height: 58px;
+      }
+      .model .t {
+        font-size: 36px;
+        font-weight: 700;
+      }
+      .model .mono {
+        font-size: 18px;
+        color: var(--ink-2);
+      }
+      .model .x {
+        position: absolute;
+        left: 30px;
+        top: 30px;
+        width: 220px;
+        height: 280px;
+        overflow: visible;
+      }
+      .model .x path {
+        stroke: var(--coral);
+        stroke-width: 14;
+        stroke-linecap: round;
+        fill: none;
+        stroke-dasharray: 1 1.2;
+        stroke-dashoffset: 1.1;
+      }
+      .mind {
+        position: absolute;
+        top: 640px;
+        width: 400px;
+        height: 560px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 40px;
+        gap: 20px;
+        opacity: 0;
+      }
+      .mind svg {
+        width: 280px;
+        height: 300px;
+        overflow: visible;
+      }
+      .mind .t {
+        font-family: "Outfit", sans-serif;
+        font-size: 44px;
+        font-weight: 800;
+      }
+      .mind .trk {
+        width: 300px;
+        height: 18px;
+        border-radius: 9px;
+        background: rgba(30, 34, 48, 0.08);
+        overflow: hidden;
+      }
+      .mind .trk i {
+        display: block;
+        height: 100%;
+        transform: scaleX(0);
+        transform-origin: left center;
+      }
+      #approx {
+        position: absolute;
+        left: 490px;
+        top: 860px;
+        width: 100px;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 96px;
+        color: var(--lav-t);
+        opacity: 0;
+      }
+
+      /* ---------- stage 5 (night) ---------- */
+      .bar5 {
+        position: absolute;
+        bottom: 400px;
+        width: 240px;
+        border-radius: 24px 24px 0 0;
+        transform-origin: bottom center;
+      }
+      .barlab {
+        position: absolute;
+        top: 1540px;
+        width: 240px;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-size: 40px;
+        font-weight: 800;
+        color: var(--night-ink);
+        opacity: 0;
+      }
+      #hline {
+        position: absolute;
+        left: 110px;
+        right: 110px;
+        top: 1080px;
+        border-top: 4px dashed rgba(243, 240, 234, 0.5);
+        opacity: 0;
+      }
+      #hline span {
+        position: absolute;
+        left: 0;
+        top: -44px;
+        font-size: 22px;
+        color: var(--mist);
+      }
+      .nchip {
+        position: absolute;
+        left: 50%;
+        padding: 26px 44px;
+        border-radius: 60px;
+        border: 3px solid rgba(243, 240, 234, 0.3);
+        font-size: 48px;
+        font-weight: 700;
+        white-space: nowrap;
+        transform: translateX(-50%);
+        opacity: 0;
+      }
+      #ruler {
+        position: absolute;
+        left: 130px;
+        top: 440px;
+        width: 340px;
+        height: 1260px;
+        overflow: hidden;
+        opacity: 0;
+      }
+      #rulerIn {
+        position: absolute;
+        inset: 0;
+      }
+      .yr {
+        position: absolute;
+        left: 0;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 34px;
+        font-weight: 700;
+        color: var(--mist);
+      }
+      .yr i {
+        width: 60px;
+        height: 4px;
+        background: rgba(201, 214, 230, 0.5);
+      }
+      #qmark {
+        position: absolute;
+        left: 560px;
+        top: 900px;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        border: 6px dashed rgba(233, 137, 106, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 220px;
+        color: var(--coral);
+        opacity: 0;
+      }
+      #ring {
+        position: absolute;
+        left: 560px;
+        top: 900px;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        border: 10px solid var(--peach);
+        opacity: 0;
+      }
+      .pcard {
+        position: absolute;
+        left: 110px;
+        width: 860px;
+        height: 250px;
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 0 40px;
+        border-radius: 36px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 2px solid rgba(255, 255, 255, 0.12);
+        opacity: 0;
+      }
+      .pcard svg {
+        width: 170px;
+        height: 170px;
+        flex: none;
+        overflow: visible;
+      }
+      .pcard .t {
+        font-family: "Outfit", sans-serif;
+        font-size: 64px;
+        font-weight: 800;
+        line-height: 1.05;
+      }
+      .pcard .mono {
+        margin-top: 12px;
+        font-size: 22px;
+        color: var(--mist);
+      }
+
+      /* ---------- the question: a balance ---------- */
+      #post {
+        position: absolute;
+        left: 532px;
+        top: 900px;
+        width: 16px;
+        height: 640px;
+        border-radius: 8px;
+        background: rgba(243, 240, 234, 0.85);
+      }
+      #base {
+        position: absolute;
+        left: 400px;
+        top: 1530px;
+        width: 280px;
+        height: 22px;
+        border-radius: 11px;
+        background: rgba(243, 240, 234, 0.85);
+      }
+      #beam {
+        position: absolute;
+        left: 180px;
+        top: 893px;
+        width: 720px;
+        height: 14px;
+        border-radius: 7px;
+        background: var(--night-ink);
+        transform-origin: 360px 7px;
+      }
+      #pivot {
+        position: absolute;
+        left: 516px;
+        top: 876px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--brand);
+        border: 6px solid var(--night-ink);
+        opacity: 0;
+      }
+      .pan {
+        position: absolute;
+        top: 7px;
+        width: 300px;
+        height: 330px;
+        margin-left: -150px;
+        transform-origin: 150px 0;
+        opacity: 0;
+      }
+      .pan .str {
+        position: absolute;
+        left: 148px;
+        top: 0;
+        width: 4px;
+        height: 70px;
+        background: rgba(243, 240, 234, 0.6);
+      }
+      .pan .pc {
+        position: absolute;
+        left: 0;
+        top: 70px;
+        width: 300px;
+        height: 260px;
+        border-radius: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #fff;
+      }
+      .pan .pc svg {
+        width: 90px;
+        height: 90px;
+      }
+      #bigq {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 560px;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 230px;
+        color: var(--peach);
+        opacity: 0;
+      }
+
+      /* ---------- end card (light logo artwork) ---------- */
+      #end {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      #ec-mark {
+        width: 300px;
+        opacity: 0;
+      }
+      #ec-word {
+        width: 640px;
+        margin-top: 56px;
+        clip-path: inset(0 100% 0 0);
+      }
+      #ec-rule {
+        display: flex;
+        gap: 8px;
+        margin-top: 48px;
+      }
+      #ec-rule i {
+        width: 34px;
+        height: 8px;
+        border-radius: 4px;
+        transform: scaleX(0);
+      }
+      #ec-tag {
+        margin-top: 34px;
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: 0.3em;
+        color: var(--ink-2);
+        opacity: 0;
+      }
+      #ec-line {
+        margin-top: 48px;
+        font-family: "Outfit", sans-serif;
+        font-weight: 600;
+        font-size: 50px;
+        color: var(--ink);
+        opacity: 0;
+      }
+      #ec-url {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 56px;
+        font-weight: 700;
+        font-size: 54px;
+        color: var(--brand);
+        opacity: 0;
+      }
+      #ec-url svg {
+        width: 30px;
+        height: 34px;
+      }
+      #ec-caret {
+        width: 4px;
+        height: 56px;
+        margin-left: -14px;
+        background: var(--coral);
+      }
+      #ec-mail {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 22px;
+        font-weight: 600;
+        font-size: 40px;
+        color: var(--ink-2);
+        opacity: 0;
+      }
+      #ec-mail svg {
+        width: 40px;
+        height: 30px;
+      }
+      #ec-cta {
+        width: 560px;
+        margin-top: 56px;
+        padding: 30px 0;
+        border-radius: 60px;
+        background: var(--brand);
+        font-weight: 800;
+        font-size: 36px;
+        letter-spacing: 0.12em;
+        color: #ffffff;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TECTSOFT "Five stages of AI". The voice is the clock: VO holds each line's start (s), T the scene cuts.
+         Film's current is UP (we climb the staircase): every cut exits up and enters from below. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="96" data-width="1080" data-height="1920">
+      <div id="blobs" data-layout-allow-overflow>
+        <div class="blob" style="left: -180px; top: 60px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(42, 114, 207, 0.22), transparent 68%)"></div>
+        <div class="blob" style="left: 680px; top: 520px; width: 560px; height: 560px; background: radial-gradient(circle, rgba(130, 191, 160, 0.42), transparent 68%)"></div>
+        <div class="blob" style="left: -160px; top: 1200px; width: 620px; height: 620px; background: radial-gradient(circle, rgba(239, 193, 90, 0.4), transparent 68%)"></div>
+        <div class="blob" style="left: 640px; top: 1600px; width: 640px; height: 640px; background: radial-gradient(circle, rgba(166, 143, 227, 0.42), transparent 68%)"></div>
+        <div class="blob" style="left: -120px; top: 2300px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(233, 137, 106, 0.38), transparent 68%)"></div>
+        <div class="blob" style="left: 660px; top: 2750px; width: 560px; height: 560px; background: radial-gradient(circle, rgba(99, 178, 191, 0.38), transparent 68%)"></div>
+      </div>
+      <div id="night"><div id="stars"></div></div>
+
+      <!-- The staircase: hook pull-back, every "Stage N" climb, and the TECTSOFT tie-in -->
+      <div id="worldWrap" data-layout-allow-overflow>
+        <div id="world" data-layout-allow-overflow>
+          <div id="ground"></div>
+          <div class="stp" style="left: 90px; top: 1390px; height: 170px"><div class="cap"></div><div class="num">1</div></div>
+          <div class="stp" style="left: 270px; top: 1220px; height: 340px"><div class="cap"></div><div class="num">2</div></div>
+          <div class="stp" style="left: 450px; top: 1050px; height: 510px"><div class="cap"></div><div class="num">3</div></div>
+          <div class="stp" style="left: 630px; top: 880px; height: 680px"><div class="cap"></div><div class="num">4</div></div>
+          <div class="stp" style="left: 810px; top: 710px; height: 850px"><div class="cap"></div><div class="num">5</div></div>
+          <svg id="mountain" viewBox="0 0 160 130">
+            <path d="M6 128 L70 38 L92 62 L104 50 L154 128 Z" fill="#a68fe3" />
+            <path d="M70 38 L84 58 L76 54 L68 62 L60 52 Z" fill="#fff" />
+            <path d="M104 50 L114 64 L106 62 L100 68 L96 60 Z" fill="#fff" />
+            <path d="M6 128 L70 38 L80 52 L40 128 Z" fill="#7457c7" opacity="0.35" />
+            <path d="M70 38 V8" stroke="#1e2230" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M71 8 h30 a5 5 0 0 1 5 5 v12 a5 5 0 0 1 -5 5 h-20 l-6 6 v-6 h-4 z" fill="#2a72cf" />
+            <circle cx="80" cy="19" r="1.8" fill="#fff" />
+            <circle cx="87" cy="19" r="1.8" fill="#fff" />
+            <circle cx="94" cy="19" r="1.8" fill="#fff" />
+          </svg>
+          <div id="crowd"></div>
+          <div id="marker"></div>
+          <div id="ourtag">We build these</div>
+        </div>
+      </div>
+
+      <!-- A. Hook: the "peak" is only step one -->
+      <div id="sA" class="layer clip" data-start="0" data-duration="11.6" data-track-index="2" data-layout-allow-overlap>
+        <div id="lab-peak" class="label"><span class="w">The</span> <span class="w">peak</span> <span class="w">of</span> <span class="w c-lav">AI?</span></div>
+        <div id="lab-step" class="label"><span class="w">Just</span> <span class="w">step</span> <span class="w c-blue">one.</span></div>
+        <div id="lab-five" class="label"><span class="w c-blue">5</span> <span class="w">stages</span> <span class="w">of</span> <span class="w">AI</span></div>
+        <div id="lab-most" class="label"><span class="w">Most</span> <span class="w">stop</span> <span class="w">at</span> <span class="w c-blue">1</span></div>
+      </div>
+
+      <!-- Stage interstitial labels (the staircase itself lives in #world) -->
+      <div id="iL2" class="layer clip" data-start="14.75" data-duration="2.45" data-track-index="3">
+        <div class="label"><span class="w">Stage</span> <span class="w c-sage">2</span></div>
+        <div class="sub stagename mono c-sage">AI agents</div>
+      </div>
+      <div id="iL3" class="layer clip" data-start="29.05" data-duration="1.65" data-track-index="3">
+        <div class="label"><span class="w">Stage</span> <span class="w c-sun">3</span></div>
+        <div class="sub stagename mono c-sun">Agent teams</div>
+      </div>
+      <div id="iL4" class="layer clip" data-start="44.75" data-duration="1.45" data-track-index="3">
+        <div class="label"><span class="w">Stage</span> <span class="w c-lav">4</span></div>
+        <div class="sub stagename mono c-lav">AGI</div>
+      </div>
+      <div id="iL5" class="layer clip night-scene" data-start="60.65" data-duration="1.65" data-track-index="3">
+        <div class="label"><span class="w">Stage</span> <span class="w c-peach">5</span></div>
+        <div class="sub stagename mono c-peach">Superintelligence</div>
+      </div>
+
+      <!-- Stage 1: you ask, it answers -->
+      <div id="s1" class="layer clip" data-start="11.6" data-duration="3.15" data-track-index="4" data-layout-allow-overlap>
+        <div class="label"><span class="w">You</span> <span class="w">ask.</span><br /><span class="w c-blue">It</span> <span class="w c-blue">answers.</span></div>
+        <div id="chat" class="card">
+          <div class="hd">
+            <div class="ava" style="background: linear-gradient(150deg, #2a72cf, #a68fe3)">
+              <svg width="38" height="38" viewBox="0 0 24 24"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#fff" /></svg>
+            </div>
+            AI Assistant
+            <div class="on mono"><i></i>online</div>
+          </div>
+          <div id="ubub" class="bub">What should I post this week?</div>
+          <div id="dots" class="bub"><i></i><i></i><i></i></div>
+          <div id="abub" class="bub">
+            <div><b>Here are 3 ideas:</b></div>
+            <div>1. A behind-the-scenes reel</div>
+            <div>2. A customer story</div>
+            <div>3. A quick how-to tip</div>
+          </div>
+          <div id="input">
+            <span id="intxt"></span>
+            <div id="send"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 12 L20 12 M13 5 L20 12 L13 19" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 2b: chatbot becomes an assistant -->
+      <div id="s2b" class="layer clip" data-start="17.2" data-duration="2.65" data-track-index="4" data-layout-allow-overlap>
+        <div class="label"><span class="w strike">Chatbot<i></i></span><br /><span class="w c-sage">Assistant</span></div>
+        <div id="flip">
+          <div id="chatface" class="face card">
+            <div class="ava" style="width: 150px; height: 150px; background: #eef0f4">
+              <svg width="90" height="90" viewBox="0 0 24 24"><path d="M4 5 h16 a2 2 0 0 1 2 2 v8 a2 2 0 0 1 -2 2 h-9 l-5 4 v-4 h-2 a2 2 0 0 1 -2 -2 v-8 a2 2 0 0 1 2 -2 z" fill="#9aa0b0" /><circle cx="8" cy="11" r="1.3" fill="#fff" /><circle cx="12" cy="11" r="1.3" fill="#fff" /><circle cx="16" cy="11" r="1.3" fill="#fff" /></svg>
+            </div>
+            <div class="mono" style="font-size: 26px; color: #8a8fa0">Replies only</div>
+          </div>
+          <div id="botface" class="face card">
+            <div class="ava" style="width: 170px; height: 170px; background: var(--sage)">
+              <svg width="110" height="110" viewBox="0 0 80 80"><rect x="14" y="24" width="52" height="40" rx="14" fill="#fff" /><circle cx="31" cy="44" r="5" fill="#1e2230" /><circle cx="49" cy="44" r="5" fill="#1e2230" /><path d="M40 24 V13" stroke="#fff" stroke-width="5" stroke-linecap="round" /><circle cx="40" cy="11" r="5" fill="#fff" /></svg>
+            </div>
+            <div class="mono" style="font-size: 26px; color: var(--sage-t)">Gets it done</div>
+          </div>
+        </div>
+        <div class="tool" style="left: 130px; top: 690px; background: var(--coral)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2.2" /><path d="M3 10 H21 M8 3 V7 M16 3 V7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" /></svg></div>
+        <div class="tool" style="left: 820px; top: 700px; background: var(--blue)"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2.2" /><path d="M4 7 L12 13 L20 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" /></svg></div>
+        <div class="tool" style="left: 120px; top: 1170px; background: var(--lav)"><svg viewBox="0 0 24 24"><path d="M6 3 h8 l4 4 v14 h-12 z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" /><path d="M9 12 h6 M9 16 h6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" /></svg></div>
+        <div class="tool" style="left: 830px; top: 1160px; background: var(--sun)"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="#fff" stroke-width="2.2" /><path d="M3 10 H21 M7 15 H11" stroke="#fff" stroke-width="2.2" stroke-linecap="round" /></svg></div>
+      </div>
+
+      <!-- Stage 2c: it does the work -->
+      <div id="s2c" class="layer clip" data-start="19.85" data-duration="3.7" data-track-index="4" data-layout-allow-overlap>
+        <div class="label"><span class="w">It</span> <span class="w c-sage">does</span> <span class="w">the</span> <span class="w">work.</span></div>
+        <div id="ans" class="card"><span class="strike" style="position: relative">“Here’s how you could do it…”<i style="height: 6px"></i></span></div>
+        <div id="tasks" class="card">
+          <div class="mono">Today · 4 tasks</div>
+          <div class="trow"><div class="box"><div class="tick"></div></div>Book the client meeting<span class="done mono">Done</span></div>
+          <div class="trow"><div class="box"><div class="tick"></div></div>Send invoice #1042<span class="done mono">Done</span></div>
+          <div class="trow"><div class="box"><div class="tick"></div></div>Update the CRM<span class="done mono">Done</span></div>
+          <div class="trow"><div class="box"><div class="tick"></div></div>Reply to 12 emails<span class="done mono">Done</span></div>
+        </div>
+      </div>
+
+      <!-- Stage 2d: give it a goal, it plans the steps -->
+      <div id="s2d" class="layer clip" data-start="23.55" data-duration="3.15" data-track-index="4" data-layout-allow-overlap>
+        <div class="label"><span class="w">Goal</span> <span class="w">in.</span> <span class="w c-sage">Steps</span> <span class="w c-sage">out.</span></div>
+        <div id="goal" class="card">
+          <svg width="70" height="70" viewBox="0 0 24 24"><path d="M5 21 V3 M5 4 h12 l-3 4 l3 4 h-12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          <div><div class="mono">Goal</div><div class="t">Grow newsletter signups</div></div>
+        </div>
+        <svg id="path" viewBox="0 0 1080 1920"><path pathLength="1" d="M200 730 V1430" stroke="#82bfa0" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" /></svg>
+        <div class="pdot" style="top: 806px">1</div>
+        <div class="pdot" style="top: 966px">2</div>
+        <div class="pdot" style="top: 1126px">3</div>
+        <div class="pdot" style="top: 1286px">4</div>
+        <div class="pstep card" style="top: 775px">Research the audience<div class="ok"></div></div>
+        <div class="pstep card" style="top: 935px">Write 3 welcome emails<div class="ok"></div></div>
+        <div class="pstep card" style="top: 1095px">Build the signup page<div class="ok"></div></div>
+        <div class="pstep card" style="top: 1255px">Schedule and send<div class="ok"></div></div>
+      </div>
+
+      <!-- Stage 2e: agentic AI -->
+      <div id="s2e" class="layer clip" data-start="26.7" data-duration="2.35" data-track-index="4" data-layout-allow-overlap>
+        <div class="sub mono" style="top: 720px; font-size: 32px">This is called</div>
+        <div id="agentic" class="big c-sage" style="top: 800px; font-size: 200px"></div>
+        <div id="agai" class="big" style="top: 1020px; font-size: 280px"></div>
+        <svg class="sq" style="top: 1330px; width: 560px" viewBox="0 0 560 44"><path pathLength="1" stroke="#82bfa0" d="M8 24 C70 4 130 42 192 24 S314 4 376 24 S498 42 552 22" /></svg>
+      </div>
+
+      <!-- Stage 3a: one assistant becomes a team -->
+      <div id="s3a" class="layer clip" data-start="30.7" data-duration="1.65" data-track-index="4" data-layout-allow-overlap>
+        <div class="label"><span class="w">One</span> <span class="w">becomes</span><br /><span class="w c-sun">a</span> <span class="w c-sun">team.</span></div>
+        <div id="team"></div>
+      </div>
+
+      <!-- Stage 3b: ten agents at the same time -->
+      <div id="s3b" class="layer clip" data-start="32.35" data-duration="4.9" data-track-index="4" data-layout-allow-overlap>
+        <div class="label"><span class="w c-sun">10</span> <span class="w">agents.</span><br /><span class="w">At</span> <span class="w">once.</span></div>
+        <div id="grid"></div>
+      </div>
+
+      <!-- Stage 3c: research -> organise -> create -> publish -->
+      <div id="s3c" class="layer clip" data-start="37.25" data-duration="7.5" data-track-index="4" data-layout-allow-overlap>
+        <div class="label"><span class="w">Your</span> <span class="w c-sun">AI</span> <span class="w c-sun">team</span></div>
+        <svg class="layer" viewBox="0 0 1080 1920" style="pointer-events: none"><path id="spine" pathLength="1" d="M80 650 V1360" stroke="#efc15a" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" fill="none" /></svg>
+        <div class="lane card" style="top: 548px">
+          <div class="ic" style="background: var(--blue)"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#fff" stroke-width="2.4" /><path d="M15.5 15.5 L21 21" stroke="#fff" stroke-width="2.6" stroke-linecap="round" /></svg></div>
+          <div class="tt">Research<span class="mono">Scans the web</span></div>
+          <div class="vis" id="v-res">
+            <div class="src" style="top: 18px"><i style="background: var(--blue)"></i>industry-report.pdf</div>
+            <div class="src" style="top: 57px"><i style="background: var(--teal)"></i>market-news.com</div>
+            <div class="src" style="top: 96px"><i style="background: var(--lav)"></i>competitor-blog.io</div>
+          </div>
+        </div>
+        <div class="lane card" style="top: 783px">
+          <div class="ic" style="background: var(--sage-t)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" fill="#fff" /><rect x="14" y="3" width="7" height="7" rx="2" fill="#fff" /><rect x="3" y="14" width="7" height="7" rx="2" fill="#fff" /><rect x="14" y="14" width="7" height="7" rx="2" fill="#fff" /></svg></div>
+          <div class="tt">Organise<span class="mono">Sorts the facts</span></div>
+          <div class="vis" id="v-org">
+            <div class="chipx" style="left: 30px; top: 20px; background: var(--blue)">Trends</div>
+            <div class="chipx" style="left: 190px; top: 86px; background: var(--sage-t)">Stats</div>
+            <div class="chipx" style="left: 300px; top: 30px; background: var(--lav-t)">Quotes</div>
+            <div class="chipx" style="left: 110px; top: 96px; background: var(--blue)">Trends</div>
+            <div class="chipx" style="left: 240px; top: 14px; background: var(--sage-t)">Stats</div>
+            <div class="chipx" style="left: 20px; top: 70px; background: var(--lav-t)">Quotes</div>
+          </div>
+        </div>
+        <div class="lane card" style="top: 1018px">
+          <div class="ic" style="background: var(--sun-t)"><svg viewBox="0 0 24 24"><path d="M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" /></svg></div>
+          <div class="tt">Create<span class="mono">Writes the post</span></div>
+          <div class="vis" id="v-cre">
+            <div style="position: absolute; left: 20px; top: 22px; font-size: 22px; font-weight: 800"><span id="cretxt"></span></div>
+            <div style="position: absolute; left: 20px; top: 62px; right: 112px; font-size: 19px; color: var(--ink-2); line-height: 1.35; font-weight: 500" id="crebody">Teams that automate save hours every week. Here’s how…</div>
+            <div id="creimg" style="position: absolute; right: 18px; top: 20px; width: 80px; height: 110px; border-radius: 16px; background: linear-gradient(150deg, var(--sun), var(--coral))"></div>
+          </div>
+        </div>
+        <div class="lane card" style="top: 1253px">
+          <div class="ic" style="background: var(--coral-t)"><svg viewBox="0 0 24 24"><path d="M3 11 L21 3 L14 21 L11 13 Z M11 13 L21 3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" /></svg></div>
+          <div class="tt">Publish<span class="mono">Posts it for you</span></div>
+          <div class="vis" id="v-pub">
+            <div id="post" style="position: absolute; left: 22px; top: 22px; right: 22px; height: 106px; border-radius: 16px; background: #fff; display: flex; align-items: center; gap: 16px; padding: 0 18px">
+              <div style="width: 70px; height: 70px; border-radius: 12px; background: linear-gradient(150deg, var(--sun), var(--coral)); flex: none"></div>
+              <div style="font-size: 22px; font-weight: 700; line-height: 1.3">5 AI trends for 2027<br /><span style="color: var(--ink-2); font-weight: 500">Scheduled · 9:00</span></div>
+            </div>
+            <div class="pill" style="right: 34px; top: 52px; background: var(--sage-t)">Posted ✓</div>
+          </div>
+        </div>
+        <div id="packet"></div>
+      </div>
+
+      <!-- Stage 4a: the race -->
+      <div id="s4a" class="layer clip" data-start="46.2" data-duration="3.05" data-track-index="4" data-layout-allow-overlap>
+        <div class="label"><span class="w">The</span> <span class="w">race</span> <span class="w">to</span> <span class="w c-lav">AGI</span></div>
+        <div id="finish"></div>
+        <div class="lanev" style="left: 268px"></div>
+        <div class="lanev" style="left: 448px"></div>
+        <div class="lanev" style="left: 628px"></div>
+        <div class="lanev" style="left: 808px"></div>
+        <div id="runners"></div>
+      </div>
+
+      <!-- Stage 4b: tool -> mind -->
+      <div id="s4b" class="layer clip" data-start="49.25" data-duration="5.1" data-track-index="4" data-layout-allow-overlap>
+        <div id="called" class="sub mono" style="top: 190px; font-size: 30px">It’s called</div>
+        <div id="agi" class="big c-lav" style="top: 250px; font-size: 230px"></div>
+        <div id="agifull" class="sub mono" style="top: 510px; font-size: 26px">Artificial general intelligence</div>
+        <div id="iconbox" class="card">
+          <svg id="wrench" viewBox="0 0 96 96"><path d="M66 14 a20 20 0 0 0 -24 26 L14 68 a8 8 0 0 0 12 12 l28 -28 a20 20 0 0 0 26 -24 l-12 12 l-10 -2 l-2 -10 z" fill="none" stroke="#1e2230" stroke-width="5" stroke-linejoin="round" /></svg>
+          <svg id="net" viewBox="0 0 300 300"></svg>
+        </div>
+        <div id="tm-tool" class="tm"><span class="strike" style="position: relative">Tool<i></i></span></div>
+        <div id="tm-mind" class="tm c-lav">Mind</div>
+      </div>
+
+      <!-- Stage 4c: no retraining; understands like we do -->
+      <div id="s4c" class="layer clip" data-start="54.35" data-duration="6.3" data-track-index="4" data-layout-allow-overlap>
+        <div id="lab-nore" class="label"><span class="w">No</span> <span class="w c-lav">retraining.</span></div>
+        <div id="lab-like" class="label"><span class="w">Thinks</span> <span class="w">like</span> <span class="w c-lav">us.</span></div>
+        <div class="model card" style="left: 80px">
+          <div class="ic" style="background: var(--teal)"><svg viewBox="0 0 24 24"><path d="M3 5 H13 M8 3 V5 M5 5 C6 10 10 13 13 14 M11 5 C10 9 7 12 4 14 M13 21 L17 11 L21 21 M14.5 18 H19.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div class="t">Translate</div>
+          <div class="mono">Trained model</div>
+          <svg class="x" viewBox="0 0 220 280" preserveAspectRatio="none"><path pathLength="1" d="M20 20 L200 260" /><path pathLength="1" d="M200 20 L20 260" /></svg>
+        </div>
+        <div class="model card" style="left: 400px">
+          <div class="ic" style="background: var(--blue)"><svg viewBox="0 0 24 24"><path d="M8 7 L3 12 L8 17 M16 7 L21 12 L16 17 M14 4 L10 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div class="t">Code</div>
+          <div class="mono">Trained model</div>
+          <svg class="x" viewBox="0 0 220 280" preserveAspectRatio="none"><path pathLength="1" d="M20 20 L200 260" /><path pathLength="1" d="M200 20 L20 260" /></svg>
+        </div>
+        <div class="model card" style="left: 720px">
+          <div class="ic" style="background: var(--sun-t)"><svg viewBox="0 0 24 24"><path d="M8 21 H16 M9 18 H15 L14 11 C16 10 16 7 14 6 L15 3 H9 L10 6 C8 7 8 10 10 11 Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" /></svg></div>
+          <div class="t">Chess</div>
+          <div class="mono">Trained model</div>
+          <svg class="x" viewBox="0 0 220 280" preserveAspectRatio="none"><path pathLength="1" d="M20 20 L200 260" /><path pathLength="1" d="M200 20 L20 260" /></svg>
+        </div>
+        <div class="mind card" style="left: 70px">
+          <svg viewBox="0 0 280 300"><path d="M180 290 V246 C222 240 232 214 230 192 L248 184 L232 160 C238 140 234 112 220 94 C198 56 156 38 116 42 C64 48 32 92 36 142 C38 180 58 206 80 220 V290" fill="#fde9df" stroke="#1e2230" stroke-width="5" stroke-linejoin="round" /><circle cx="110" cy="118" r="9" fill="#e9896a" /><circle cx="150" cy="96" r="9" fill="#e9896a" /><circle cx="170" cy="140" r="9" fill="#e9896a" /><circle cx="124" cy="164" r="9" fill="#e9896a" /><path d="M110 118 L150 96 L170 140 L124 164 Z M110 118 L170 140" fill="none" stroke="#e9896a" stroke-width="3" /></svg>
+          <div class="t">Human</div>
+          <div class="trk"><i style="background: var(--coral)"></i></div>
+        </div>
+        <div class="mind card" style="left: 610px">
+          <svg id="net2" viewBox="0 0 300 300"></svg>
+          <div class="t c-lav">AGI</div>
+          <div class="trk"><i style="background: var(--lav-t)"></i></div>
+        </div>
+        <div id="approx">≈</div>
+      </div>
+
+      <!-- Stage 5a: superintelligence -->
+      <div id="s5a" class="layer clip night-scene" data-start="62.3" data-duration="1.35" data-track-index="4" data-layout-allow-overlap>
+        <div id="super" class="big c-peach" style="top: 780px; font-size: 200px"></div>
+        <div id="intel" class="big" style="top: 1000px; font-size: 118px"></div>
+      </div>
+
+      <!-- Stage 5b: far beyond human -->
+      <div id="s5b" class="layer clip night-scene" data-start="63.65" data-duration="3.05" data-track-index="4" data-layout-allow-overlap>
+        <div class="label"><span class="w">Far</span> <span class="w c-peach">beyond</span> <span class="w">us.</span></div>
+        <div id="hline"><span class="mono">Human level</span></div>
+        <div id="bar-h" class="bar5" style="left: 230px; height: 440px; background: var(--sage)"></div>
+        <div id="bar-a" class="bar5" style="left: 610px; height: 1000px; background: linear-gradient(0deg, var(--coral), var(--peach))"></div>
+        <div class="barlab" style="left: 230px">Human</div>
+        <div class="barlab" style="left: 610px">ASI</div>
+      </div>
+
+      <!-- Stage 5c: not just answers; centuries-old problems -->
+      <div id="s5c" class="layer clip night-scene" data-start="66.7" data-duration="7.1" data-track-index="4" data-layout-allow-overlap>
+        <div class="label"><span class="w">Not</span> <span class="w">just…</span></div>
+        <div id="ch1" class="nchip strike" style="top: 620px">Answering questions<i></i></div>
+        <div id="ch2" class="nchip strike" style="top: 800px">Finishing tasks<i></i></div>
+        <div id="lab-cent" class="label" style="top: 220px"><span class="w">Stuck</span> <span class="w">for</span> <span class="w c-peach">centuries</span></div>
+        <div id="ruler"><div id="rulerIn"></div></div>
+        <div id="qmark">?</div>
+        <div id="ring"></div>
+      </div>
+
+      <!-- Stage 5d: disease, clean energy, mysteries -->
+      <div id="s5d" class="layer clip night-scene" data-start="73.8" data-duration="4.95" data-track-index="4" data-layout-allow-overlap>
+        <div class="pcard" style="top: 600px">
+          <svg viewBox="0 0 170 170"><path d="M50 10 C120 50 120 70 85 85 C50 100 50 120 120 160" fill="none" stroke="#e9896a" stroke-width="8" stroke-linecap="round" /><path d="M120 10 C50 50 50 70 85 85 C120 100 120 120 50 160" fill="none" stroke="#f4b49b" stroke-width="8" stroke-linecap="round" /><path d="M62 30 H108 M72 55 H98 M72 115 H98 M62 140 H108" stroke="#c9d6e6" stroke-width="5" stroke-linecap="round" /></svg>
+          <div><div class="t">Disease</div><div class="mono">Cures, found faster</div></div>
+        </div>
+        <div class="pcard" style="top: 890px">
+          <svg viewBox="0 0 170 170"><circle cx="58" cy="58" r="26" fill="#efc15a" /><path d="M58 14 V22 M58 94 V102 M14 58 H22 M94 58 H102 M27 27 L33 33 M83 83 L89 89 M27 89 L33 83 M83 33 L89 27" stroke="#efc15a" stroke-width="6" stroke-linecap="round" /><path d="M125 160 V82" stroke="#c9d6e6" stroke-width="7" stroke-linecap="round" /><g id="blades"><path d="M125 82 L125 30 M125 82 L170 108 M125 82 L80 108" stroke="#f3f0ea" stroke-width="8" stroke-linecap="round" /></g><circle cx="125" cy="82" r="8" fill="#f3f0ea" /></svg>
+          <div><div class="t">Clean energy</div><div class="mono">Power without the cost</div></div>
+        </div>
+        <div class="pcard" style="top: 1180px">
+          <svg viewBox="0 0 170 170"><path d="M85 85 C85 70 105 70 105 88 C105 112 70 115 62 92 C52 62 90 46 115 60 C145 78 140 125 105 138 C65 152 28 125 30 88" fill="none" stroke="#a68fe3" stroke-width="7" stroke-linecap="round" /><circle cx="85" cy="85" r="7" fill="#f3f0ea" /><circle cx="140" cy="30" r="4" fill="#f3f0ea" /><circle cx="30" cy="140" r="3" fill="#f3f0ea" /><circle cx="150" cy="150" r="3" fill="#f3f0ea" /></svg>
+          <div><div class="t">Scientific<br />mysteries</div><div class="mono">Still unexplained</div></div>
+        </div>
+      </div>
+
+      <!-- The real question: breakthrough or danger, on a balance -->
+      <div id="sq" class="layer clip night-scene" data-start="78.75" data-duration="8.15" data-track-index="4" data-layout-allow-overlap>
+        <div class="label"><span class="w">The</span> <span class="w c-peach">real</span> <span class="w">question</span></div>
+        <div class="sub mono" id="ifwe" style="top: 470px; font-size: 30px">If we ever reach stage 5…</div>
+        <div id="bigq">?</div>
+        <div id="post"></div>
+        <div id="base"></div>
+        <div id="beam">
+          <div class="pan" id="panL" style="left: 0">
+            <div class="str"></div>
+            <div class="pc" style="background: var(--sun-t)">
+              <svg viewBox="0 0 24 24"><path d="M3 18 H21 M6.5 18 a5.5 5.5 0 0 1 11 0 M12 6 V9 M5 11 L7 12.5 M19 11 L17 12.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" /></svg>
+              Greatest<br />breakthrough
+            </div>
+          </div>
+          <div class="pan" id="panR" style="left: 720px">
+            <div class="str"></div>
+            <div class="pc" style="background: var(--coral-t)">
+              <svg viewBox="0 0 24 24"><path d="M12 3 L22 20 H2 Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" /><path d="M12 9 V14" stroke="#fff" stroke-width="2.4" stroke-linecap="round" /><circle cx="12" cy="17" r="1.3" fill="#fff" /></svg>
+              Most dangerous<br />creation
+            </div>
+          </div>
+        </div>
+        <div id="pivot"></div>
+      </div>
+
+      <!-- Tie-in: stages two and three are here; TECTSOFT builds them -->
+      <div id="tie" class="layer clip" data-start="86.9" data-duration="2.5" data-track-index="3">
+        <div class="label"><span class="w">Already</span> <span class="w c-brand">here.</span></div>
+      </div>
+
+      <!-- HUD -->
+      <div id="hud" class="mono"><span id="hudtxt">Stage 1 / 5</span><span class="bars"><i style="height: 12px"></i><i style="height: 18px"></i><i style="height: 24px"></i><i style="height: 30px"></i><i style="height: 36px"></i></span></div>
+
+      <!-- End card -->
+      <div id="end" class="clip" data-start="89.4" data-duration="6.6" data-track-index="6" data-layout-allow-overflow>
+        <img id="ec-mark" src="assets/images/tectsoft-mark-light.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+        <div id="ec-rule"><i style="background: var(--blue)"></i><i style="background: var(--sage)"></i><i style="background: var(--sun)"></i><i style="background: var(--lav)"></i><i style="background: var(--coral)"></i></div>
+        <div id="ec-tag">YOUR VISION. OUR TECHNOLOGY.</div>
+        <div id="ec-line">AI agents, built for <span class="c-brand">your business.</span></div>
+        <div id="ec-url">
+          <svg viewBox="0 0 30 34"><rect x="2" y="14" width="26" height="18" rx="4" fill="#0a6fce" /><path d="M8 14 V10 a7 7 0 0 1 14 0 V14" fill="none" stroke="#0a6fce" stroke-width="4" /></svg>
+          <span id="ec-urltxt"></span><span id="ec-caret"></span>
+        </div>
+        <div id="ec-mail">
+          <svg viewBox="0 0 40 30"><rect x="2" y="2" width="36" height="26" rx="4" fill="none" stroke="#c25a3c" stroke-width="3" /><path d="M4 5 L20 17 L36 5" fill="none" stroke="#c25a3c" stroke-width="3" /></svg>
+          <span>hello@tectsoft.com</span>
+        </div>
+        <div id="ec-cta">TALK TO US TODAY</div>
+      </div>
+
+      <audio id="vo" class="clip" src="assets/voice/narration.wav" data-start="0" data-duration="96" data-track-index="7" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music/score.wav" data-start="0" data-duration="96" data-track-index="8" data-volume="0.55"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx/sfx.wav" data-start="0" data-duration="96" data-track-index="9" data-volume="0.7"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => gsap.utils.toArray(s);
+      const $ = (s) => document.querySelector(s);
+
+      // Voice line starts (s). scripts/score.py and scripts/mix_voice.py parse this exact line.
+      const VO = {"n01":0.4,"n02":4.59,"n03":6.84,"n04":11.74,"n05":14.82,"n06":19.91,"n07":23.6,"n08":26.74,"n09":29.12,"n10":32.42,"n11":37.33,"n12":44.81,"n13":49.33,"n14":54.43,"n15":60.71,"n16":63.73,"n17":66.79,"n18":73.85,"n19":78.84,"n20":87.0};
+      // Scene cuts (s). scripts/score.py parses this exact line too.
+      const T = {"s1":11.6,"i2":14.75,"s2b":17.2,"s2c":19.85,"s2d":23.55,"s2e":26.7,"i3":29.05,"s3a":30.7,"s3b":32.35,"s3c":37.25,"i4":44.75,"s4a":46.2,"s4b":49.25,"s4c":54.35,"i5":60.65,"s5a":62.3,"s5b":63.65,"s5c":66.7,"s5d":73.8,"q":78.75,"tie":86.9,"end":89.4};
+      const DUR = 96;
+
+      // deterministic pseudo-random
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+      // ---------- build repeated elements ----------
+      const BOT = (c) => `<svg viewBox="0 0 80 80"><rect x="14" y="24" width="52" height="40" rx="14" fill="#fff"/><circle cx="31" cy="44" r="5" fill="${c}"/><circle cx="49" cy="44" r="5" fill="${c}"/><path d="M40 24 V13" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="11" r="5" fill="#fff"/></svg>`;
+      const COLS = ["#efc15a", "#82bfa0", "#a68fe3", "#e9896a", "#63b2bf", "#2a72cf", "#efa3b6"];
+      // stars
+      let st = "";
+      for (let i = 0; i < 70; i++) {
+        const s = 2 + Math.round(rnd() * 4);
+        st += `<i class="star" style="left:${Math.round(rnd() * 1080)}px;top:${Math.round(rnd() * 1920)}px;width:${s}px;height:${s}px;opacity:${(0.35 + rnd() * 0.6).toFixed(2)}"></i>`;
+      }
+      $("#stars").innerHTML = st;
+      // crowd on step one
+      let cr = "";
+      for (let i = 0; i < 6; i++) cr += `<svg class="person" style="left:${102 + i * 27}px" viewBox="0 0 22 38"><circle cx="11" cy="7" r="6" fill="${COLS[i % 7]}"/><path d="M2 38 C2 20 20 20 20 38 Z" fill="${COLS[i % 7]}"/></svg>`;
+      $("#crowd").innerHTML = cr;
+      // the team (one -> five)
+      const TEAM = [
+        [445, 840, "#efc15a"],
+        [140, 950, "#82bfa0"],
+        [295, 1150, "#a68fe3"],
+        [595, 1150, "#e9896a"],
+        [750, 950, "#63b2bf"],
+      ];
+      $("#team").innerHTML = TEAM.map(([x, y, c], i) => `<div class="agent ${i ? "clone" : "lead"}" style="left:445px;top:880px;background:${c}">${BOT(c)}</div>`).join("");
+      // ten agents
+      const ROLES = ["Research", "Organise", "Write", "Design", "Edit", "Translate", "Schedule", "Publish", "Analyse", "Report"];
+      $("#grid").innerHTML = ROLES.map((r, i) => {
+        const c = COLS[i % 7];
+        return `<div class="acard card" style="left:${i % 2 ? 560 : 110}px;top:${560 + Math.floor(i / 2) * 178}px"><div class="ava" style="background:${c}">${BOT(c)}</div><div class="info"><div class="nm gen">Agent ${String(i + 1).padStart(2, "0")}</div><div class="nm role">${r}</div><div class="trk"><i style="background:${c}"></i></div></div></div>`;
+      }).join("");
+      // race runners
+      const RUN = [
+        [270, "#e9896a", "Lab A"],
+        [450, "#efc15a", "Lab B"],
+        [630, "#82bfa0", "Lab C"],
+        [810, "#2a72cf", "Lab D"],
+      ];
+      $("#runners").innerHTML = RUN.map(([x, c, n]) => `<svg class="runner" style="left:${x}px" viewBox="0 0 92 92"><path d="M46 6 C62 20 66 40 62 62 H30 C26 40 30 20 46 6 Z" fill="${c}"/><circle cx="46" cy="34" r="8" fill="#fff"/><path d="M30 52 L18 70 L30 66 Z M62 52 L74 70 L62 66 Z" fill="${c}"/><path d="M38 66 L46 86 L54 66 Z" fill="#efc15a" opacity=".8"/></svg><div class="labn mono" style="left:${x}px">${n}</div>`).join("");
+      // neural nets (tool -> mind; AGI portrait)
+      const NODES = [
+        [150, 40], [90, 70], [210, 70], [50, 130], [130, 120], [190, 130], [255, 125], [80, 190], [150, 180], [225, 190], [120, 245], [185, 245], [150, 290],
+      ];
+      const EDGES = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6], [4, 5], [3, 7], [4, 8], [5, 8], [6, 9], [7, 8], [8, 9], [7, 10], [8, 10], [8, 11], [9, 11], [10, 12], [11, 12], [4, 0], [5, 9]];
+      const netSVG = EDGES.map(([a, b]) => `<line pathLength="1" x1="${NODES[a][0]}" y1="${NODES[a][1]}" x2="${NODES[b][0]}" y2="${NODES[b][1]}" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/>`).join("") + NODES.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13"/>`).join("");
+      $("#net").innerHTML = netSVG;
+      $("#net2").innerHTML = netSVG;
+      // years ruler (scrolls up through the centuries)
+      let yr = "";
+      for (let y = 1500, i = 0; y <= 2000; y += 50, i++) yr += `<div class="yr" style="top:${1000 - i * 300}px"><i></i>${y}</div>`;
+      $("#rulerIn").innerHTML = yr;
+      // big kinetic words: one span per letter
+      const letters = (sel, txt) => ($(sel).innerHTML = [...txt].map((c) => `<span class="ch">${c}</span>`).join(""));
+      letters("#agentic", "AGENTIC");
+      letters("#agai", "AI");
+      letters("#agi", "AGI");
+      letters("#super", "SUPER");
+      letters("#intel", "INTELLIGENCE");
+
+      // ---------- helpers ----------
+      // Seam: outgoing exits UP (power4.in) and the incoming enters from below (power4.out), cut mid-motion.
+      const exitUp = (sel, at) => tl.to(sel, { y: -260, opacity: 0, duration: 0.3, ease: "power4.in" }, at - 0.3);
+      const enterUp = (sel, at) => tl.fromTo(sel, { y: 260, opacity: 1 }, { y: 0, duration: 0.45, ease: "power4.out", immediateRender: false }, at);
+      const words = (sel, at, stagger = 0.07, a = 0, b) => tl.fromTo(q(sel + " .w").slice(a, b), { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power4.out", stagger, immediateRender: false }, at);
+      const word = (el, at) => tl.fromTo(el, { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, at);
+      const leave = (sel, at) => tl.to(q(sel + " .w"), { y: -160, opacity: 0, duration: 0.3, ease: "power4.in", stagger: 0.03 }, at);
+      const chars = (sel, at, stagger = 0.05) => tl.fromTo(q(sel + " .ch"), { y: 200, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power4.out", stagger, immediateRender: false }, at);
+      const pop = (el, at, d = 0.35) => tl.fromTo(el, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: d, ease: "back.out(1.6)", immediateRender: false }, at);
+      const rise = (el, at, d = 0.45) => tl.fromTo(el, { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: d, ease: "power4.out", immediateRender: false }, at);
+      const draw = (el, at, d = 0.5) => tl.to(el, { strokeDashoffset: 0, duration: d, ease: "power2.inOut" }, at);
+      const strike = (el, at) => tl.to(el, { scaleX: 1, duration: 0.3, ease: "power3.inOut" }, at);
+
+      // Camera drifts up through the colour blobs at each stage change.
+      [T.s1, T.i2, T.i3, T.i4].forEach((s, i) => tl.to("#blobs", { y: -280 * (i + 1), duration: 0.7, ease: "power4.inOut" }, s - 0.35));
+      tl.to("#blobs", { y: -1480, duration: 0.7, ease: "power4.inOut" }, T.tie - 0.35);
+
+      // ---------- staircase: the climb ----------
+      const STEP = (n) => ({ x: (n - 1) * 180, y: -(n - 1) * 170 }); // marker offset from its spot on step 1
+      const STAGE_COL = [null, "#2a72cf", "#82bfa0", "#efc15a", "#a68fe3", "#e9896a"];
+      const STAGE_TXT = [null, "#2a72cf", "#3c8665", "#a8781b", "#7457c7", "#c25a3c"];
+      const caps = q(".stp .cap"), nums = q(".stp .num"), steps = q(".stp");
+      const light = (n, at) => {
+        tl.to(caps[n - 1], { backgroundColor: STAGE_COL[n], duration: 0.25 }, at);
+        tl.to(nums[n - 1], { color: STAGE_TXT[n], duration: 0.25 }, at);
+        tl.fromTo(nums[n - 1], { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, at);
+      };
+      const hop = (from, to, at) => {
+        const a = STEP(from), b = STEP(to);
+        tl.to("#marker", { x: b.x, duration: 0.5, ease: "power1.inOut" }, at);
+        tl.to("#marker", { y: Math.min(a.y, b.y) - 110, duration: 0.25, ease: "power2.out" }, at);
+        tl.to("#marker", { y: b.y, duration: 0.25, ease: "power2.in" }, at + 0.25);
+        tl.fromTo("#marker", { scaleX: 1, scaleY: 1 }, { scaleX: 1.2, scaleY: 0.78, duration: 0.07, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false, transformOrigin: "50% 100%" }, at + 0.5);
+        light(to, at + 0.5);
+      };
+      // HUD
+      const hud = (n, at) => {
+        tl.to(q("#hud .bars i").slice(0, n), { backgroundColor: STAGE_COL[n], duration: 0.2 }, at);
+      };
+      // keep the HUD text right when seeking backwards
+      const hudClock = { t: 0 };
+      const HUD_AT = [T.s1, T.s2b, T.s3a, T.s4a, T.s5a];
+      tl.fromTo(hudClock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => ($("#hudtxt").textContent = `Stage ${Math.max(1, HUD_AT.filter((h) => hudClock.t >= h).length)} / 5`) }, 0);
+
+      // ---------- A. Hook: peak -> just step one -> 5 stages -> most stop at 1 ----------
+      tl.set("#world", { x: 360, y: -280, scale: 4.2 }, 0);
+      tl.fromTo("#mountain", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 0.05);
+      words("#lab-peak", 0.5, 0.12);
+      leave("#lab-peak", 4.6);
+      // the camera pulls back: the "peak" sits on the first of five steps
+      tl.to("#world", { x: 0, y: 0, scale: 1, duration: 1.6, ease: "power3.inOut" }, 4.95);
+      words("#lab-step", 5.5, 0.1);
+      leave("#lab-step", 7.3);
+      tl.to("#mountain", { y: 60, opacity: 0, duration: 0.35, ease: "power3.in" }, 7.2);
+      words("#lab-five", 7.6, 0.1);
+      nums.forEach((n, i) => pop(n, 7.65 + i * 0.12));
+      leave("#lab-five", 9.1);
+      words("#lab-most", 9.3, 0.1);
+      tl.fromTo(".person", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out", stagger: 0.06, immediateRender: false }, 9.35);
+      tl.to(steps.slice(1), { opacity: 0.45, duration: 0.4 }, 9.6);
+      light(1, 10.6);
+      pop("#marker", T.i2 + 0.1);
+      tl.to(".person", { opacity: 0, duration: 0.25 }, 11.1);
+      exitUp("#sA", T.s1);
+      exitUp("#worldWrap", T.s1);
+      tl.to(steps.slice(1), { opacity: 1, duration: 0.01 }, T.s1);
+
+      // ---------- Stage 1: chat ----------
+      enterUp("#s1", T.s1);
+      tl.fromTo("#hud", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, T.s1 + 0.1);
+      hud(1, T.s1);
+      const Q = "What should I post this week?";
+      const typeClock = { t: 0 };
+      const TYPE_IN = 11.95, TYPE_CPS = 40;
+      tl.fromTo(typeClock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => {
+        const k = Math.max(0, Math.min(Q.length, Math.floor((typeClock.t - TYPE_IN) * TYPE_CPS)));
+        $("#intxt").textContent = typeClock.t < 12.95 ? Q.slice(0, k) : "";
+      } }, 0);
+      words("#s1 .label", 12.5, 0.08, 0, 2);
+      words("#s1 .label", 13.65, 0.08, 2);
+      tl.fromTo("#send", { scale: 1 }, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, 12.95);
+      rise("#ubub", 12.97, 0.4);
+      tl.fromTo("#dots", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 13.2);
+      tl.fromTo("#dots i", { y: 0 }, { y: -10, duration: 0.15, yoyo: true, repeat: 1, stagger: 0.08, ease: "sine.inOut", immediateRender: false }, 13.25);
+      tl.to("#dots", { opacity: 0, duration: 0.1 }, 13.62);
+      rise("#abub", 13.65, 0.4);
+      tl.fromTo("#abub div", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.14, immediateRender: false }, 13.75);
+      exitUp("#s1", T.i2);
+
+      // ---------- Stage 2 ----------
+      // interstitial: climb to step 2
+      enterUp("#worldWrap", T.i2);
+      tl.to("#hud", { opacity: 0, duration: 0.2 }, T.i2 - 0.3);
+      words("#iL2", T.i2 + 0.05, 0.1);
+      rise("#iL2 .sub", T.i2 + 0.35, 0.4);
+      hop(1, 2, T.i2 + 0.45);
+      exitUp("#worldWrap", T.s2b);
+      exitUp("#iL2", T.s2b);
+      hud(2, T.s2b);
+      tl.to("#hud", { opacity: 1, duration: 0.3 }, T.s2b);
+      // 2b chatbot -> assistant
+      enterUp("#s2b", T.s2b);
+      tl.set("#botface", { rotationY: -90 }, 0);
+      word(q("#s2b .w")[0], T.s2b + 0.1);
+      strike("#s2b .strike i", 17.95);
+      tl.to(q("#s2b .w")[0], { opacity: 0.35, duration: 0.3 }, 18.1);
+      tl.to("#chatface", { rotationY: 90, duration: 0.22, ease: "power2.in" }, 18.15);
+      tl.to("#botface", { rotationY: 0, duration: 0.3, ease: "power3.out" }, 18.37);
+      word(q("#s2b .w")[1], 18.9);
+      q("#s2b .tool").forEach((t, i) => tl.fromTo(t, { x: i % 2 ? -200 : 200, y: i < 2 ? 200 : -200, scale: 0.4, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, 18.55 + i * 0.08));
+      exitUp("#s2b", T.s2c);
+      // 2c it does the work
+      enterUp("#s2c", T.s2c);
+      rise("#ans", 20.3, 0.4);
+      strike("#ans .strike i", 21.25);
+      tl.to("#ans", { opacity: 0.35, duration: 0.3 }, 21.4);
+      words("#s2c .label", 21.6, 0.07);
+      rise("#tasks", 21.65, 0.45);
+      [22.11, 22.42, 22.74, 23.01].forEach((t, i) => {
+        tl.to(q("#tasks .tick")[i], { scale: 1, duration: 0.22, ease: "back.out(1.7)" }, t);
+        tl.fromTo(q("#tasks .done")[i], { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.25, immediateRender: false }, t + 0.05);
+      });
+      exitUp("#s2c", T.s2d);
+      // 2d goal -> steps
+      enterUp("#s2d", T.s2d);
+      rise("#goal", 23.62, 0.45);
+      words("#s2d .label", 23.65, 0.08, 0, 2);
+      words("#s2d .label", 24.88, 0.08, 2);
+      draw("#path path", 24.85, 1.2);
+      q("#s2d .pdot").forEach((d, i) => pop(d, 24.9 + i * 0.28, 0.3));
+      q("#s2d .pstep").forEach((s, i) => tl.fromTo(s, { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power4.out", immediateRender: false }, 24.92 + i * 0.28));
+      q("#s2d .ok").forEach((o, i) => tl.to(o, { scale: 1, duration: 0.22, ease: "back.out(1.7)" }, 26.0 + i * 0.12));
+      exitUp("#s2d", T.s2e);
+      // 2e agentic AI
+      enterUp("#s2e", T.s2e);
+      rise("#s2e .sub", 26.8, 0.4);
+      chars("#agentic", 27.5, 0.045);
+      chars("#agai", 27.95, 0.08);
+      draw("#s2e .sq path", 28.25, 0.45);
+
+      // ---------- Stage 3 ----------
+      exitUp("#s2e", T.i3);
+      enterUp("#worldWrap", T.i3);
+      tl.to("#hud", { opacity: 0, duration: 0.2 }, T.i3 - 0.3);
+      words("#iL3", T.i3 + 0.05, 0.1);
+      rise("#iL3 .sub", T.i3 + 0.3, 0.4);
+      hop(2, 3, T.i3 + 0.3);
+      exitUp("#worldWrap", T.s3a);
+      exitUp("#iL3", T.s3a);
+      hud(3, T.s3a);
+      tl.to("#hud", { opacity: 1, duration: 0.3 }, T.s3a);
+      // 3a one -> team
+      enterUp("#s3a", T.s3a);
+      tl.set(".clone", { opacity: 0 }, 0);
+      words("#s3a .label", 30.75, 0.1, 0, 2);
+      words("#s3a .label", 31.27, 0.08, 2);
+      q("#team .agent").forEach((a, i) => {
+        const [x, y] = TEAM[i];
+        tl.fromTo(a, { x: 0, y: 0, opacity: 1 }, { x: x - 445, y: y - 880, opacity: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, 31.27 + i * 0.05);
+      });
+      exitUp("#s3a", T.s3b);
+      // 3b ten agents
+      enterUp("#s3b", T.s3b);
+      words("#s3b .label", 32.45, 0.08);
+      tl.fromTo("#grid .acard", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power4.out", stagger: 0.045, immediateRender: false }, 32.95);
+      q("#grid .trk i").forEach((b, i) => tl.to(b, { scaleX: 0.55 + ((i * 37) % 40) / 100, duration: 2.6 + (i % 3) * 0.3, ease: "power1.inOut" }, 34.2 + (i % 4) * 0.06));
+      tl.to("#grid .gen", { opacity: 0, y: -16, duration: 0.2, stagger: 0.04 }, 35.84);
+      tl.fromTo("#grid .role", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.25, stagger: 0.04, immediateRender: false }, 35.92);
+      exitUp("#s3b", T.s3c);
+      // 3c the pipeline: a packet travels down through four lanes
+      enterUp("#s3c", T.s3c);
+      words("#s3c .label", 37.35, 0.08);
+      tl.fromTo("#s3c .lane", { opacity: 0, y: 80 }, { opacity: 0.4, y: 0, duration: 0.4, ease: "power4.out", stagger: 0.06, immediateRender: false }, 37.3);
+      draw("#spine", 37.4, 0.8);
+      const LANE_AT = [37.57, 39.34, 41.48, 43.28];
+      const lanes = q("#s3c .lane");
+      LANE_AT.forEach((t, i) => {
+        tl.to(lanes[i], { opacity: 1, scale: 1.03, duration: 0.25, ease: "power3.out" }, t);
+        if (i < 3) tl.to(lanes[i], { scale: 1, opacity: 0.75, duration: 0.3 }, LANE_AT[i + 1]);
+        tl.fromTo("#packet", { y: 235 * Math.max(0, i - 1) }, { y: 235 * i, duration: 0.35, ease: "power2.inOut", immediateRender: false }, t - 0.2);
+      });
+      tl.to("#packet", { opacity: 1, duration: 0.15 }, 37.5);
+      // research: sources found one by one
+      tl.fromTo("#v-res .src", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, stagger: 0.3, immediateRender: false }, 37.75);
+      // organise: chips sort into three columns
+      q("#v-org .chipx").forEach((c, i) => {
+        const slot = [0, 1, 2, 0, 1, 2][i];
+        const row = i < 3 ? 0 : 1;
+        tl.to(c, { x: 16 + slot * 115 - parseFloat(c.style.left), y: 20 + row * 64 - parseFloat(c.style.top), duration: 0.5, ease: "power3.inOut" }, 39.6 + i * 0.07);
+      });
+      // create: headline types, body + image fade in
+      const HEAD = "5 AI trends for 2027";
+      const creClock = { t: 0 };
+      tl.fromTo(creClock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => ($("#cretxt").textContent = HEAD.slice(0, Math.max(0, Math.min(HEAD.length, Math.floor((creClock.t - 41.6) * 30))))) }, 0);
+      tl.fromTo("#crebody", { opacity: 0 }, { opacity: 1, duration: 0.4, immediateRender: true }, 42.3);
+      tl.fromTo("#creimg", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: true }, 41.9);
+      // publish
+      tl.fromTo("#post", { y: 140 }, { y: 0, duration: 0.45, ease: "power4.out", immediateRender: true }, 43.3);
+      pop("#v-pub .pill", 43.95, 0.3);
+
+      // ---------- Stage 4 ----------
+      exitUp("#s3c", T.i4);
+      enterUp("#worldWrap", T.i4);
+      tl.to("#hud", { opacity: 0, duration: 0.2 }, T.i4 - 0.3);
+      words("#iL4", T.i4 + 0.05, 0.1);
+      rise("#iL4 .sub", T.i4 + 0.3, 0.4);
+      hop(3, 4, T.i4 + 0.25);
+      exitUp("#worldWrap", T.s4a);
+      exitUp("#iL4", T.s4a);
+      hud(4, T.s4a);
+      tl.to("#hud", { opacity: 1, duration: 0.3 }, T.s4a);
+      // 4a the race
+      enterUp("#s4a", T.s4a);
+      words("#s4a .label", 46.3, 0.08);
+      tl.fromTo("#finish", { opacity: 0, scaleX: 0.4 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, 46.4);
+      const REACH = [840, 760, 900, 800];
+      q("#runners .runner").forEach((r, i) => tl.fromTo(r, { y: 0 }, { y: REACH[i] - 1440, duration: 2.6 - i * 0.1, ease: "power1.in", immediateRender: false }, 46.45 + i * 0.05));
+      exitUp("#s4a", T.s4b);
+      // 4b AGI: tool -> mind
+      enterUp("#s4b", T.s4b);
+      tl.set("#net line", { strokeDashoffset: 1.1 }, 0);
+      tl.set("#net circle", { scale: 0, transformOrigin: "50% 50%" }, 0);
+      rise("#called", 49.4, 0.4);
+      chars("#agi", 50.7, 0.09);
+      rise("#agifull", 51.0, 0.4);
+      pop("#iconbox", 51.75, 0.45);
+      rise("#tm-tool", 51.88, 0.4);
+      strike("#tm-tool i", 52.9);
+      tl.to("#wrench", { scale: 0.3, opacity: 0, rotation: -40, duration: 0.3, ease: "power3.in", transformOrigin: "50% 50%" }, 53.05);
+      tl.to("#tm-tool", { y: -100, opacity: 0, duration: 0.3, ease: "power4.in" }, 53.1);
+      rise("#tm-mind", 53.35, 0.4);
+      tl.to("#net circle", { scale: 1, duration: 0.3, ease: "back.out(1.7)", stagger: 0.03 }, 53.3);
+      tl.to("#net line", { strokeDashoffset: 0, duration: 0.4, ease: "power2.out", stagger: 0.025 }, 53.45);
+      exitUp("#s4b", T.s4c);
+      // 4c no retraining -> thinks like us
+      enterUp("#s4c", T.s4c);
+      tl.set("#net2 line", { strokeDashoffset: 0 }, 0);
+      words("#lab-nore", 54.45, 0.1);
+      tl.fromTo("#s4c .model", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out", stagger: 0.08, immediateRender: false }, 54.5);
+      q("#s4c .model").forEach((m, i) => {
+        tl.to(m.querySelectorAll(".x path"), { strokeDashoffset: 0, duration: 0.22, ease: "power2.inOut", stagger: 0.1 }, 55.4 + i * 0.35);
+        tl.to(m, { opacity: 0.5, duration: 0.25 }, 55.6 + i * 0.35);
+      });
+      leave("#lab-nore", 56.75);
+      tl.to("#s4c .model", { y: -200, opacity: 0, duration: 0.3, ease: "power4.in", stagger: 0.04 }, 56.8);
+      words("#lab-like", 57.15, 0.1);
+      tl.fromTo("#s4c .mind", { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power4.out", stagger: 0.1, immediateRender: false }, 57.15);
+      pop("#approx", 58.5, 0.35);
+      tl.to(q("#s4c .mind .trk i")[0], { scaleX: 0.72, duration: 0.6, ease: "power2.out" }, 58.6);
+      tl.to(q("#s4c .mind .trk i")[1], { scaleX: 0.72, duration: 0.6, ease: "power2.out" }, 58.6);
+      tl.to(q("#s4c .mind .trk i")[1], { scaleX: 1, duration: 0.5, ease: "power3.out" }, 59.4);
+      tl.to(q("#s4c .mind")[1], { scale: 1.06, duration: 0.4, ease: "power3.out" }, 59.4);
+      tl.to("#approx", { opacity: 0, scale: 0.6, duration: 0.2 }, 59.3);
+
+      // ---------- Stage 5: night ----------
+      exitUp("#s4c", T.i5);
+      enterUp("#worldWrap", T.i5);
+      tl.to("#hud", { opacity: 0, duration: 0.2 }, T.i5 - 0.3);
+      words("#iL5", T.i5 + 0.05, 0.1);
+      rise("#iL5 .sub", T.i5 + 0.3, 0.4);
+      hop(4, 5, T.i5 + 0.25);
+      tl.set("#night", { visibility: "visible" }, T.i5);
+      tl.fromTo("#night", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.inOut", immediateRender: false }, T.i5 + 0.2);
+      tl.fromTo(".star", { scale: 0 }, { scale: 1, duration: 0.4, stagger: 0.008, ease: "back.out(2)", immediateRender: false }, T.i5 + 0.5);
+      tl.to("#ground", { opacity: 0.2, duration: 0.6 }, T.i5 + 0.2);
+      exitUp("#worldWrap", T.s5a);
+      exitUp("#iL5", T.s5a);
+      hud(5, T.s5a);
+      tl.to("#hud", { opacity: 1, duration: 0.3 }, T.s5a);
+      // 5a superintelligence
+      enterUp("#s5a", T.s5a);
+      chars("#super", 62.33, 0.05);
+      chars("#intel", 62.6, 0.03);
+      exitUp("#s5a", T.s5b);
+      // 5b far beyond human
+      enterUp("#s5b", T.s5b);
+      words("#s5b .label", 63.75, 0.08);
+      tl.fromTo("#bar-h", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out", immediateRender: true }, 63.8);
+      tl.fromTo("#hline", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 64.1);
+      tl.fromTo("#bar-a", { scaleY: 0 }, { scaleY: 0.4, duration: 0.45, ease: "power3.out", immediateRender: true }, 64.05);
+      tl.to("#bar-a", { scaleY: 1, duration: 0.8, ease: "power4.inOut" }, 64.75);
+      tl.fromTo("#s5b .barlab", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.1, immediateRender: false }, 63.95);
+      exitUp("#s5b", T.s5c);
+      // 5c not just answers -> stuck for centuries
+      enterUp("#s5c", T.s5c);
+      words("#s5c .label:not(#lab-cent)", 66.8, 0.1);
+      tl.fromTo("#ch1", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power4.out", immediateRender: false }, 67.27);
+      strike("#ch1 i", 68.1);
+      tl.to("#ch1", { opacity: 0.4, duration: 0.3 }, 68.3);
+      tl.fromTo("#ch2", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power4.out", immediateRender: false }, 68.74);
+      strike("#ch2 i", 69.55);
+      tl.to("#ch2", { opacity: 0.4, duration: 0.3 }, 69.75);
+      leave("#s5c .label:not(#lab-cent)", 70.05);
+      tl.to("#ch1, #ch2", { y: -300, opacity: 0, duration: 0.3, ease: "power4.in", stagger: 0.04 }, 70.05);
+      words("#lab-cent", 70.35, 0.1);
+      tl.fromTo("#ruler", { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, 70.35);
+      tl.to("#rulerIn", { y: 2400, duration: 2.6, ease: "power1.inOut" }, 70.6);
+      pop("#qmark", 70.8, 0.45);
+      tl.fromTo("#ring", { scale: 0.8, opacity: 1 }, { scale: 1.7, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false }, 73.1);
+      tl.to("#qmark", { color: "#f4b49b", borderColor: "rgba(244,180,155,1)", duration: 0.2 }, 73.1);
+      exitUp("#s5c", T.s5d);
+      // 5d three problems
+      enterUp("#s5d", T.s5d);
+      [73.85, 74.68, 75.84].forEach((t, i) => rise(q("#s5d .pcard")[i], t, 0.45));
+      tl.to("#blades", { rotation: 240, svgOrigin: "125 82", duration: 3.6, ease: "power1.inOut" }, 74.75);
+      exitUp("#s5d", T.q);
+
+      // ---------- The question: a balance that can't decide ----------
+      enterUp("#sq", T.q);
+      words("#sq .label", 79.0, 0.1);
+      rise("#ifwe", 80.7, 0.4);
+      tl.fromTo("#post, #base", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.45, ease: "power3.out", immediateRender: true }, 80.75);
+      tl.fromTo("#beam", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out", immediateRender: true }, 81.05);
+      pop("#pivot", 81.1, 0.35);
+      // left pan drops in on "greatest breakthrough", the beam tips left; the right on "most dangerous" and tips it back
+      tl.fromTo("#panL", { y: -180, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.in", immediateRender: true }, 82.8);
+      tl.to("#beam", { rotation: -9, duration: 0.55, ease: "back.out(1.4)" }, 83.2);
+      tl.to(".pan", { rotation: 9, duration: 0.55, ease: "back.out(1.4)" }, 83.2);
+      tl.fromTo("#panR", { y: -180, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.in", immediateRender: true }, 84.3);
+      tl.to("#beam", { rotation: 9, duration: 0.7, ease: "back.out(1.4)" }, 84.7);
+      tl.to(".pan", { rotation: -9, duration: 0.7, ease: "back.out(1.4)" }, 84.7);
+      tl.to("#beam", { rotation: 0, duration: 0.6, ease: "power2.inOut" }, 85.75);
+      tl.to(".pan", { rotation: 0, duration: 0.6, ease: "power2.inOut" }, 85.75);
+      pop("#bigq", 86.05, 0.4);
+      tl.to("#ifwe", { opacity: 0, duration: 0.2 }, 85.95);
+      exitUp("#sq", T.tie);
+
+      // ---------- Tie-in: back to daylight; stages 2 and 3 are what TECTSOFT builds ----------
+      tl.to("#hud", { opacity: 0, duration: 0.2 }, T.tie - 0.3);
+      tl.set("#night", { opacity: 0, visibility: "hidden" }, T.tie);
+      tl.set("#ground", { opacity: 1 }, T.tie);
+      tl.set("#marker", { opacity: 0 }, T.tie);
+      enterUp("#worldWrap", T.tie);
+      words("#tie", 87.0, 0.1);
+      tl.to([steps[0], steps[3], steps[4]], { opacity: 0.35, duration: 0.3 }, 87.1);
+      [1, 2].forEach((i, k) => {
+        tl.to(steps[i], { backgroundColor: "#e8f1fb", borderColor: "rgba(10,111,206,0.5)", duration: 0.3 }, 87.37 + k * 0.38);
+        tl.to(caps[i], { backgroundColor: "#0a6fce", duration: 0.3 }, 87.37 + k * 0.38);
+        tl.to(nums[i], { color: "#0a6fce", duration: 0.3 }, 87.37 + k * 0.38);
+        tl.fromTo(nums[i], { scale: 1 }, { scale: 1.25, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, 87.37 + k * 0.38);
+      });
+      pop("#ourtag", 88.3, 0.4);
+      exitUp("#worldWrap", T.end);
+      exitUp("#tie", T.end);
+
+      // ---------- End card ----------
+      tl.fromTo("#ec-mark", { opacity: 0, y: 260 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" }, T.end);
+      tl.fromTo("#ec-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power3.inOut" }, T.end + 0.2);
+      tl.fromTo("#ec-rule i", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out", stagger: 0.06 }, T.end + 0.7);
+      tl.fromTo("#ec-tag", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T.end + 0.8);
+      tl.fromTo("#ec-line", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, T.end + 1.0);
+      const TYPE_AT = T.end + 1.5;
+      const GAPS = [0.09, 0.07, 0.1, 0.08, 0.11, 0.07, 0.09, 0.13, 0.08, 0.07, 0.1, 0.08];
+      tl.fromTo("#ec-url", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, TYPE_AT - 0.3);
+      const keyAt = GAPS.map((_, i) => TYPE_AT + GAPS.slice(0, i).reduce((a, b) => a + b, 0));
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: DUR, duration: DUR, ease: "none", onUpdate: () => ($("#ec-urltxt").textContent = "tectsoft.com".slice(0, keyAt.filter((k) => clock.t >= k).length)) }, 0);
+      tl.fromTo("#ec-caret", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "steps(1)", yoyo: true, repeat: 9 }, TYPE_AT - 0.3);
+      tl.fromTo("#ec-mail", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, T.end + 2.9);
+      tl.fromTo("#ec-cta", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, T.end + 3.2);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

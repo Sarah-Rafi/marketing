@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #fbf8f3;
+      }
+      #root {
+        /* Light, muted-colourful palette (soft, never neon). Text colours (-t) are darker for contrast. */
+        --bg: #fbf8f3;
+        --card: #ffffff;
+        --ink: #1e2230;
+        --ink-2: #5a6072;
+        --line: rgba(30, 34, 48, 0.1);
+        --blue: #2a72cf;
+        --coral: #e9896a;
+        --coral-t: #c25a3c;
+        --sun: #efc15a;
+        --sun-t: #a87a12;
+        --sage: #82bfa0;
+        --sage-t: #3c8665;
+        --lav: #a68fe3;
+        --lav-t: #7457c7;
+        --pink: #efa3b6;
+        --teal: #63b2bf;
+        --teal-t: #2f7f8c;
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle, rgba(30, 34, 48, 0.07) 1.6px, transparent 2px) 0 0 / 54px 54px,
+          var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+      }
+      .hide {
+        opacity: 0;
+      }
+
+      /* ---------- soft colour blobs: the "camera" drifts LEFT through them at every seam (the film's current) ---------- */
+      #blobs {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 3400px;
+        height: 1920px;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+      }
+
+      /* ---------- chrome: brand + source ---------- */
+      #brand {
+        position: absolute;
+        left: 108px;
+        top: 112px;
+        height: 40px;
+      }
+      #source {
+        position: absolute;
+        left: 108px;
+        right: 108px;
+        top: 1640px;
+        font-size: 28px;
+        line-height: 1.3;
+        font-weight: 500;
+        color: var(--ink-2);
+        text-align: center;
+      }
+
+      /* ---------- labels: 2-3 words, waterfall in from the right ---------- */
+      .label {
+        position: absolute;
+        left: 60px;
+        right: 60px;
+        top: 214px;
+        text-align: center;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 100px;
+        line-height: 1.06;
+        letter-spacing: -0.02em;
+      }
+      .label .w {
+        display: inline-block;
+        opacity: 0;
+      }
+      .c-lav {
+        color: var(--lav-t);
+      }
+      .c-coral {
+        color: var(--coral-t);
+      }
+      .c-sage {
+        color: var(--sage-t);
+      }
+      .c-blue {
+        color: var(--blue);
+      }
+      .c-teal {
+        color: var(--teal-t);
+      }
+      .c-sun {
+        color: var(--sun-t);
+      }
+
+      /* ---------- shared UI pieces ---------- */
+      .card {
+        position: absolute;
+        background: var(--card);
+        border-radius: 34px;
+        box-shadow:
+          0 30px 70px rgba(30, 34, 48, 0.12),
+          0 8px 20px rgba(30, 34, 48, 0.06);
+      }
+      .win-bar {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 26px;
+        border-bottom: 2px solid var(--line);
+      }
+      .win-bar i {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+      }
+      .addr {
+        margin-left: 18px;
+        flex: 1;
+        height: 38px;
+        border-radius: 19px;
+        background: #f3f0ea;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 21px;
+        line-height: 38px;
+        padding: 0 20px;
+        color: var(--ink-2);
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .chip {
+        padding: 8px 18px;
+        border-radius: 22px;
+        background: #f3f0ea;
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .ico {
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ---------- 1. hook: the article + ChatGPT's year ---------- */
+      #art {
+        left: 100px;
+        top: 520px;
+        width: 880px;
+        height: 1030px;
+      }
+      #art .body {
+        padding: 40px 50px 0;
+      }
+      .pill {
+        display: inline-block;
+        padding: 8px 20px;
+        border-radius: 20px;
+        background: #fbe7df;
+        color: var(--coral-t);
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: 0.04em;
+      }
+      #art-title {
+        margin-top: 22px;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 64px;
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+      }
+      #art-by {
+        margin-top: 16px;
+        font-size: 28px;
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+      #chart {
+        position: absolute;
+        left: 50px;
+        top: 470px;
+        width: 780px;
+        height: 500px;
+        overflow: visible;
+      }
+      #chart .cap {
+        font-family: "Inter", sans-serif;
+        font-size: 28px;
+        font-weight: 600;
+        fill: var(--ink-2);
+      }
+      #chart .big {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 64px;
+      }
+      #badge {
+        position: absolute;
+        left: 600px;
+        top: 470px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 30px;
+        border-radius: 40px;
+        background: var(--coral-t);
+        color: #fff;
+        font-weight: 800;
+        font-size: 34px;
+        box-shadow: 0 16px 34px rgba(194, 90, 60, 0.3);
+      }
+      #badge svg {
+        width: 34px;
+        height: 34px;
+      }
+
+      /* ---------- 2. ranking: 50 web + 50 mobile ---------- */
+      #web {
+        left: 90px;
+        top: 540px;
+        width: 640px;
+        height: 470px;
+      }
+      #web .grid {
+        position: absolute;
+        left: 46px;
+        top: 104px;
+        display: grid;
+        grid-template-columns: repeat(10, 44px);
+        gap: 12px;
+      }
+      #phone {
+        position: absolute;
+        left: 690px;
+        top: 760px;
+        width: 300px;
+        height: 610px;
+        border-radius: 54px;
+        padding: 12px;
+        background: var(--ink);
+        box-shadow: 0 40px 80px rgba(30, 34, 48, 0.22);
+      }
+      #phone .scr {
+        position: relative;
+        width: 276px;
+        height: 586px;
+        border-radius: 44px;
+        background: var(--card);
+        overflow: hidden;
+      }
+      #phone .notch {
+        position: absolute;
+        top: 14px;
+        left: 98px;
+        width: 80px;
+        height: 24px;
+        border-radius: 12px;
+        background: var(--ink);
+      }
+      #phone .grid {
+        position: absolute;
+        left: 24px;
+        top: 70px;
+        display: grid;
+        grid-template-columns: repeat(5, 36px);
+        gap: 10px 12px;
+      }
+      .tile {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 12px;
+        opacity: 0;
+      }
+      .count {
+        position: absolute;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .count b {
+        display: block;
+        font-size: 170px;
+        letter-spacing: -0.03em;
+      }
+      .count span {
+        display: block;
+        margin-top: 6px;
+        font-family: "Inter", sans-serif;
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--ink-2);
+      }
+      #cnt-web {
+        left: 110px;
+        top: 1060px;
+      }
+      #cnt-mob {
+        left: 110px;
+        top: 1330px;
+      }
+
+      /* ---------- 3. not just chat: four uses ---------- */
+      #bubble {
+        position: absolute;
+        left: 340px;
+        top: 840px;
+        width: 400px;
+        height: 290px;
+      }
+      .use {
+        width: 430px;
+        height: 450px;
+        padding: 40px 36px;
+      }
+      .use .ico {
+        width: 112px;
+        height: 112px;
+      }
+      .use .ico svg {
+        width: 60px;
+        height: 60px;
+      }
+      .use h3 {
+        margin: 26px 0 22px;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 54px;
+      }
+      .use .ring {
+        position: absolute;
+        inset: -6px;
+        border-radius: 40px;
+        border: 6px solid;
+        opacity: 0;
+      }
+
+      /* ---------- 4. the platform race ---------- */
+      #race {
+        left: 90px;
+        top: 540px;
+        width: 900px;
+        height: 470px;
+        padding: 40px 46px;
+      }
+      .k {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: var(--ink-2);
+      }
+      .barrow {
+        position: relative;
+        margin-top: 30px;
+        height: 96px;
+      }
+      .barrow .nm {
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .barrow .bar {
+        height: 46px;
+        border-radius: 23px;
+        transform-origin: left center;
+      }
+      #times {
+        position: absolute;
+        right: 46px;
+        top: 112px;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 120px;
+        color: var(--teal-t);
+        text-align: right;
+        line-height: 1;
+      }
+      #times small {
+        display: block;
+        font-family: "Inter", sans-serif;
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      #world {
+        left: 90px;
+        top: 1050px;
+        width: 900px;
+        height: 470px;
+        padding: 40px 46px;
+      }
+      #people {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 36px;
+      }
+      #people svg {
+        width: 70px;
+        height: 110px;
+      }
+      #world .say {
+        margin-top: 36px;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 64px;
+        line-height: 1.05;
+      }
+      #world .say small {
+        display: block;
+        margin-top: 10px;
+        font-family: "Inter", sans-serif;
+        font-size: 30px;
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      #rivals {
+        left: 90px;
+        top: 540px;
+        width: 900px;
+        height: 980px;
+        padding: 44px 50px;
+      }
+      #rivals .cols {
+        position: absolute;
+        left: 50px;
+        right: 50px;
+        bottom: 60px;
+        height: 700px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-around;
+      }
+      .col {
+        width: 260px;
+        text-align: center;
+      }
+      .col .pct {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 96px;
+        line-height: 1;
+      }
+      .col .pillar {
+        position: relative;
+        margin: 18px auto 0;
+        width: 190px;
+        border-radius: 26px 26px 10px 10px;
+        transform-origin: center bottom;
+      }
+      .col .pillar svg {
+        position: absolute;
+        left: 50%;
+        top: 30px;
+        width: 70px;
+        height: 70px;
+        margin-left: -35px;
+      }
+      .col .nm {
+        margin-top: 20px;
+        font-size: 38px;
+        font-weight: 800;
+      }
+
+      /* ---------- 5. creative AI ---------- */
+      #img {
+        left: 300px;
+        top: 480px;
+        width: 480px;
+        height: 330px;
+        padding: 26px;
+      }
+      #img .frame {
+        position: relative;
+        width: 100%;
+        height: 220px;
+        border-radius: 20px;
+        overflow: hidden;
+        background: linear-gradient(160deg, #fbe7df, #fbf0d6);
+      }
+      #img .frame svg {
+        width: 100%;
+        height: 100%;
+      }
+      #img .cap {
+        margin-top: 16px;
+        text-align: center;
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--ink-2);
+      }
+      #img .x {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        top: 50%;
+        height: 8px;
+        margin-top: -4px;
+        border-radius: 4px;
+        background: var(--ink-2);
+        transform-origin: left center;
+      }
+      .media {
+        left: 90px;
+        width: 900px;
+        height: 220px;
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 0 40px;
+      }
+      .media .viz {
+        position: relative;
+        flex: 0 0 260px;
+        height: 160px;
+        border-radius: 22px;
+        overflow: hidden;
+      }
+      .media h3 {
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 60px;
+        margin-bottom: 14px;
+      }
+      #m-video {
+        top: 850px;
+      }
+      #m-voice {
+        top: 1090px;
+      }
+      #m-music {
+        top: 1330px;
+      }
+      .film {
+        background: #2b2f3e;
+      }
+      .film .holes {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 18px;
+        background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(255, 255, 255, 0.5) 14px 30px);
+        background-size: 30px 10px;
+        background-repeat: repeat-x;
+        background-position: 0 4px;
+      }
+      .film .shot {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        top: 26px;
+        bottom: 26px;
+        border-radius: 10px;
+        background: linear-gradient(150deg, var(--lav), var(--blue) 55%, var(--teal));
+        overflow: hidden;
+      }
+      .film .play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 64px;
+        height: 64px;
+        margin: -32px 0 0 -32px;
+      }
+      .film .prog {
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        bottom: 10px;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.35);
+      }
+      .film .prog i {
+        display: block;
+        height: 100%;
+        border-radius: 3px;
+        background: #fff;
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+      .wave {
+        background: #fbe7df;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .wave i {
+        width: 8px;
+        border-radius: 4px;
+        background: var(--coral-t);
+        transform: scaleY(0.08);
+      }
+      .eq {
+        background: #e3f2ea;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 12px;
+        padding-bottom: 24px;
+      }
+      .eq i {
+        width: 26px;
+        border-radius: 8px 8px 4px 4px;
+        transform-origin: center bottom;
+        transform: scaleY(0.05);
+      }
+      .eq svg {
+        position: absolute;
+        right: 18px;
+        top: 14px;
+        width: 52px;
+        height: 52px;
+      }
+
+      /* ---------- 6. from answering to doing ---------- */
+      #chat {
+        left: 90px;
+        top: 540px;
+        width: 900px;
+        height: 1000px;
+      }
+      .msg {
+        position: absolute;
+        font-size: 34px;
+        line-height: 1.35;
+        padding: 22px 30px;
+        border-radius: 30px;
+      }
+      #q-user {
+        right: 40px;
+        top: 110px;
+        background: var(--blue);
+        color: #fff;
+        border-bottom-right-radius: 8px;
+        font-weight: 600;
+      }
+      #a-ai {
+        left: 40px;
+        top: 250px;
+        width: 700px;
+        background: #f3f0ea;
+        border-bottom-left-radius: 8px;
+      }
+      #a-ai b {
+        display: block;
+        margin-bottom: 8px;
+      }
+      #a-ai .ln {
+        display: block;
+        color: var(--ink-2);
+        font-size: 30px;
+      }
+      #do-btn {
+        position: absolute;
+        left: 40px;
+        top: 560px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 36px;
+        border-radius: 40px;
+        background: var(--sage-t);
+        color: #fff;
+        font-weight: 800;
+        font-size: 36px;
+        box-shadow: 0 14px 30px rgba(60, 134, 101, 0.3);
+      }
+      #do-btn svg {
+        width: 30px;
+        height: 30px;
+      }
+      #tasks {
+        position: absolute;
+        left: 40px;
+        right: 40px;
+        top: 110px;
+      }
+      .task {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        height: 230px;
+        padding: 0 32px;
+        margin-bottom: 30px;
+        border-radius: 30px;
+        background: #f7f5f0;
+      }
+      .task .ico {
+        flex: 0 0 116px;
+        height: 116px;
+      }
+      .task .ico svg {
+        width: 58px;
+        height: 58px;
+      }
+      .task .txt {
+        flex: 1;
+      }
+      .task .tag {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+      }
+      .task h4 {
+        margin: 6px 0 12px;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 50px;
+      }
+      .task .st {
+        position: relative;
+        flex: 0 0 72px;
+        height: 72px;
+      }
+      .task .st svg {
+        position: absolute;
+        inset: 0;
+        width: 72px;
+        height: 72px;
+      }
+      .task .ok {
+        opacity: 0;
+      }
+      #cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 96px;
+        height: 120px;
+        z-index: 5;
+      }
+      #ripple {
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 6px solid var(--sage);
+        opacity: 0;
+      }
+
+      /* ---------- 7. checklist ---------- */
+      #clip {
+        left: 90px;
+        top: 540px;
+        width: 900px;
+        height: 990px;
+        padding: 56px 50px;
+      }
+      .qrow {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        height: 200px;
+        border-bottom: 2px solid var(--line);
+      }
+      .qrow:last-child {
+        border-bottom: 0;
+      }
+      .qrow .n {
+        flex: 0 0 90px;
+        height: 90px;
+        border-radius: 50%;
+        font-family: "Outfit", sans-serif;
+        font-weight: 800;
+        font-size: 44px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .qrow p {
+        flex: 1;
+        font-size: 42px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .qrow .box {
+        position: relative;
+        flex: 0 0 70px;
+        height: 70px;
+        border-radius: 18px;
+        border: 5px solid rgba(30, 34, 48, 0.18);
+      }
+      .qrow .box svg {
+        position: absolute;
+        left: -5px;
+        top: -5px;
+        width: 70px;
+        height: 70px;
+      }
+      .qrow .box path {
+        stroke-dasharray: 1 1.2;
+        stroke-dashoffset: 1.1;
+      }
+
+      /* ---------- 8. real need ---------- */
+      #target {
+        position: absolute;
+        left: 240px;
+        top: 560px;
+        width: 600px;
+        height: 600px;
+        overflow: visible;
+      }
+      #arrow {
+        position: absolute;
+        left: 520px;
+        top: 822px;
+        width: 520px;
+        height: 76px;
+        transform-origin: 0 50%;
+      }
+      #need-chips {
+        position: absolute;
+        left: 90px;
+        right: 90px;
+        top: 1250px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+      }
+      #need-chips .chip {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 34px;
+        border-radius: 40px;
+        background: var(--card);
+        box-shadow: 0 12px 30px rgba(30, 34, 48, 0.1);
+        font-size: 38px;
+        font-weight: 700;
+      }
+      #need-chips .chip i {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+      }
+
+      /* ---------- 9. end card (real logo artwork, light-background version) ---------- */
+      #end {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      #ec-mark {
+        width: 300px;
+        opacity: 0;
+      }
+      #ec-word {
+        width: 640px;
+        margin-top: 56px;
+        clip-path: inset(0 100% 0 0);
+      }
+      #ec-rule {
+        display: flex;
+        gap: 8px;
+        margin-top: 48px;
+      }
+      #ec-rule i {
+        width: 34px;
+        height: 8px;
+        border-radius: 4px;
+        transform: scaleX(0);
+      }
+      /* the website is plain typed text: no box around it */
+      #ec-url {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 64px;
+        font-weight: 700;
+        font-size: 58px;
+        color: var(--blue);
+        opacity: 0;
+      }
+      #ec-url svg {
+        width: 30px;
+        height: 34px;
+      }
+      #ec-caret {
+        width: 4px;
+        height: 58px;
+        margin-left: -14px;
+        background: var(--coral);
+      }
+      #ec-mail {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 26px;
+        font-weight: 600;
+        font-size: 42px;
+        color: var(--ink-2);
+        opacity: 0;
+      }
+      #ec-mail svg {
+        width: 40px;
+        height: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Cue times come from the narration (scripts/score.py lays Elena's phrases out and prints T). The film's current is
+         LEFT, like swiping through the carousel: every seam exits left and enters from the right, mid-motion. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="60.39" data-width="1080" data-height="1920">
+      <div id="blobs" data-layout-allow-overflow>
+        <div class="blob" style="left: -180px; top: 220px; width: 620px; height: 620px; background: radial-gradient(circle, rgba(233, 137, 106, 0.42), transparent 68%)"></div>
+        <div class="blob" style="left: 660px; top: 1180px; width: 640px; height: 640px; background: radial-gradient(circle, rgba(166, 143, 227, 0.42), transparent 68%)"></div>
+        <div class="blob" style="left: 1120px; top: 120px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(239, 193, 90, 0.42), transparent 68%)"></div>
+        <div class="blob" style="left: 1500px; top: 1250px; width: 620px; height: 620px; background: radial-gradient(circle, rgba(130, 191, 160, 0.45), transparent 68%)"></div>
+        <div class="blob" style="left: 2050px; top: 260px; width: 640px; height: 640px; background: radial-gradient(circle, rgba(99, 178, 191, 0.4), transparent 68%)"></div>
+        <div class="blob" style="left: 2500px; top: 1150px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(239, 163, 182, 0.45), transparent 68%)"></div>
+        <div class="blob" style="left: 2950px; top: 300px; width: 620px; height: 620px; background: radial-gradient(circle, rgba(233, 137, 106, 0.4), transparent 68%)"></div>
+      </div>
+
+      <!-- brand + source stay on every explainer beat -->
+      <div id="chrome" class="layer clip" data-start="0" data-duration="54.44" data-track-index="1">
+        <img id="brand" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+        <div id="source">Source: a16z, “The Top 100 Gen AI Consumer Apps”,<br />6th edition, March 2026</div>
+      </div>
+
+      <!-- 1. Hook: the trending article; ChatGPT's weekly users climb -->
+      <div id="s1" class="layer clip" data-start="0" data-duration="6.39" data-track-index="2" data-layout-allow-overflow>
+        <div id="l1" class="label"><span class="w">Trending</span> <span class="w">in</span> <span class="w c-coral">2026</span></div>
+        <div id="art" class="card">
+          <div class="win-bar"><i style="background: var(--coral)"></i><i style="background: var(--sun)"></i><i style="background: var(--sage)"></i><div class="addr" data-layout-ignore>a16z.com/100-gen-ai-apps-6</div></div>
+          <div class="body">
+            <div class="pill">6TH EDITION</div>
+            <div id="art-title">The Top 100 Gen AI Consumer Apps</div>
+            <div id="art-by">a16z · March 9, 2026</div>
+          </div>
+          <svg id="chart" viewBox="0 0 780 500">
+            <text class="cap" x="0" y="20">ChatGPT weekly users</text>
+            <path d="M0 470 H780" stroke="rgba(30,34,48,0.12)" stroke-width="3" />
+            <path id="area" d="M40 360 C220 340 380 300 520 220 C600 170 660 130 720 104 L720 470 L40 470 Z" fill="rgba(194,90,60,0.1)" />
+            <path id="line" pathLength="1" d="M40 360 C220 340 380 300 520 220 C600 170 660 130 720 104" fill="none" stroke="#c25a3c" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 1.2" stroke-dashoffset="1.1" />
+            <circle id="dot0" cx="40" cy="360" r="16" fill="#fff" stroke="#c25a3c" stroke-width="8" />
+            <circle id="dot1" cx="720" cy="104" r="18" fill="#c25a3c" />
+            <text id="v0" class="big" x="20" y="300" fill="#5a6072">400M</text>
+            <text id="v1" class="big" x="560" y="80" fill="#c25a3c">900M</text>
+            <text id="t0" class="cap" x="0" y="510">a year earlier</text>
+            <text id="t1" class="cap" x="780" y="510" text-anchor="end">early 2026</text>
+          </svg>
+        </div>
+        <div id="badge" class="hide"><svg viewBox="0 0 34 34"><path d="M4 26 L13 16 L19 21 L30 8 M21 8 H30 V17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>+500M in a year</div>
+      </div>
+
+      <!-- 2. The ranking: 50 web + 50 mobile -->
+      <div id="s2" class="layer clip" data-start="6.39" data-duration="5.35" data-track-index="3" data-layout-allow-overflow>
+        <div id="l2" class="label"><span class="w">The</span> <span class="w c-blue">top</span> <span class="w c-blue">100</span><br /><span class="w">AI</span> <span class="w">apps</span></div>
+        <div id="web" class="card">
+          <div class="win-bar"><i style="background: var(--coral)"></i><i style="background: var(--sun)"></i><i style="background: var(--sage)"></i><div class="addr" data-layout-ignore>web</div></div>
+          <div class="grid"></div>
+        </div>
+        <div id="phone">
+          <div class="scr"><div class="notch"></div><div class="grid"></div></div>
+        </div>
+        <div id="cnt-web" class="count"><b class="c-blue"><span class="n" style="font: inherit; letter-spacing: inherit; color: inherit; margin: 0; display: inline">0</span></b><span>ON THE WEB</span></div>
+        <div id="cnt-mob" class="count"><b class="c-lav"><span class="n" style="font: inherit; letter-spacing: inherit; color: inherit; margin: 0; display: inline">0</span></b><span>ON MOBILE</span></div>
+      </div>
+
+      <!-- 3. Not just chat: one bubble bursts into four uses -->
+      <div id="s3" class="layer clip" data-start="11.74" data-duration="6.45" data-track-index="4" data-layout-allow-overflow>
+        <div id="l3" class="label"><span class="w">Not</span> <span class="w">just</span> <span class="w c-lav">chat</span></div>
+        <svg id="bubble" class="hide" viewBox="0 0 400 290">
+          <path d="M40 20 H360 Q390 20 390 50 V200 Q390 230 360 230 H140 L80 280 L92 230 H40 Q10 230 10 200 V50 Q10 20 40 20 Z" fill="#a68fe3" />
+          <circle class="td" cx="130" cy="125" r="20" fill="#fff" />
+          <circle class="td" cx="200" cy="125" r="20" fill="#fff" />
+          <circle class="td" cx="270" cy="125" r="20" fill="#fff" />
+        </svg>
+        <div id="u-assist" class="card use hide" style="left: 90px; top: 560px">
+          <div class="ring" style="border-color: var(--lav)"></div>
+          <div class="ico" style="background: #ece6fb"><svg viewBox="0 0 60 60"><path d="M10 12 H50 Q54 12 54 16 V38 Q54 42 50 42 H24 L14 52 V42 H10 Q6 42 6 38 V16 Q6 12 10 12 Z" fill="none" stroke="#7457c7" stroke-width="5" stroke-linejoin="round" /></svg></div>
+          <h3 class="c-lav">Assist</h3>
+          <div class="chips"><span class="chip">ChatGPT</span><span class="chip">Gemini</span><span class="chip">Claude</span><span class="chip">Perplexity</span></div>
+        </div>
+        <div id="u-create" class="card use hide" style="left: 560px; top: 560px">
+          <div class="ring" style="border-color: var(--coral)"></div>
+          <div class="ico" style="background: #fbe7df"><svg viewBox="0 0 60 60"><rect x="6" y="12" width="48" height="36" rx="8" fill="none" stroke="#c25a3c" stroke-width="5" /><path d="M25 21 L39 30 L25 39 Z" fill="#c25a3c" /></svg></div>
+          <h3 class="c-coral">Create</h3>
+          <div class="chips"><span class="chip">Canva</span><span class="chip">CapCut</span><span class="chip">Kling</span><span class="chip">Suno</span></div>
+        </div>
+        <div id="u-code" class="card use hide" style="left: 90px; top: 1050px">
+          <div class="ring" style="border-color: var(--sage)"></div>
+          <div class="ico" style="background: #e3f2ea"><svg viewBox="0 0 60 60"><path d="M20 16 L6 30 L20 44 M40 16 L54 30 L40 44 M34 10 L26 50" fill="none" stroke="#3c8665" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <h3 class="c-sage">Code</h3>
+          <div class="chips"><span class="chip">Cursor</span><span class="chip">Lovable</span><span class="chip">Replit</span></div>
+        </div>
+        <div id="u-every" class="card use hide" style="left: 560px; top: 1050px">
+          <div class="ring" style="border-color: var(--sun)"></div>
+          <div class="ico" style="background: #fbf0d6"><svg viewBox="0 0 60 60"><path d="M8 16 L13 21 L21 12 M8 34 L13 39 L21 30 M28 17 H52 M28 35 H52 M28 51 H44" fill="none" stroke="#a87a12" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <h3 class="c-sun">Everyday</h3>
+          <div class="chips"><span class="chip">Notion</span><span class="chip">Grammarly</span><span class="chip">Photomath</span></div>
+        </div>
+      </div>
+
+      <!-- 4. The platform race: ChatGPT leads, then rivals rise -->
+      <div id="s4" class="layer clip" data-start="18.19" data-duration="9.04" data-track-index="5" data-layout-allow-overflow>
+        <div id="l4" class="label"><span class="w c-teal">ChatGPT</span> <span class="w">leads</span></div>
+        <div id="l4b" class="label"><span class="w">Rivals</span> <span class="w c-coral">rising</span></div>
+        <div id="race" class="card">
+          <div class="k">WEB TRAFFIC, JAN 2026</div>
+          <div class="barrow"><div class="nm">ChatGPT</div><div id="bar-gpt" class="bar" style="width: 520px; background: var(--teal)"></div></div>
+          <div class="barrow"><div class="nm">Gemini</div><div id="bar-gem" class="bar" style="width: 193px; background: rgba(30, 34, 48, 0.22)"></div></div>
+          <div id="times"><span id="times-n">1.0</span>×<small>2.5× on mobile</small></div>
+        </div>
+        <div id="world" class="card">
+          <div class="k">EVERY WEEK</div>
+          <div id="people"></div>
+          <div class="say">1 in 10 people<small>use ChatGPT weekly: 900M users</small></div>
+        </div>
+        <div id="rivals" class="card hide">
+          <div class="k">US PAID SUBSCRIBERS, YEAR ON YEAR</div>
+          <div class="cols">
+            <div class="col">
+              <div class="pct c-blue">+<span id="pct-gem">0</span>%</div>
+              <div id="pil-gem" class="pillar" style="height: 520px; background: linear-gradient(180deg, #5b93dc, #2a72cf)"><svg viewBox="0 0 70 70"><path d="M35 58 V14 M16 32 L35 13 L54 32" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+              <div class="nm">Gemini</div>
+            </div>
+            <div class="col">
+              <div class="pct c-coral">+<span id="pct-cla">0</span>%</div>
+              <div id="pil-cla" class="pillar" style="height: 404px; background: linear-gradient(180deg, #efa58b, #e07a59)"><svg viewBox="0 0 70 70"><path d="M35 58 V14 M16 32 L35 13 L54 32" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+              <div class="nm">Claude</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Creative AI: beyond images into video, voice and music -->
+      <div id="s5" class="layer clip" data-start="27.23" data-duration="5.21" data-track-index="6" data-layout-allow-overflow>
+        <div id="l5" class="label"><span class="w">Beyond</span> <span class="w c-coral">images</span></div>
+        <div id="img" class="card">
+          <div class="frame">
+            <svg viewBox="0 0 428 220" preserveAspectRatio="xMidYMid slice"><circle cx="330" cy="62" r="30" fill="#efc15a" /><path d="M0 220 L0 170 L110 80 L190 156 L250 110 L428 210 L428 220 Z" fill="#e9896a" opacity="0.55" /><path d="M0 220 L0 200 L140 140 L250 196 L320 170 L428 214 L428 220 Z" fill="#c25a3c" opacity="0.7" /></svg>
+            <div class="x"></div>
+          </div>
+          <div class="cap">Images</div>
+        </div>
+        <div id="m-video" class="card media hide">
+          <div class="viz film">
+            <div class="holes" style="top: 0"></div>
+            <div class="holes" style="bottom: 0; background-position: 0 4px"></div>
+            <div class="shot"><svg class="play" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.9)" /><path d="M26 20 L46 32 L26 44 Z" fill="#2a72cf" /></svg><div class="prog"><i></i></div></div>
+          </div>
+          <div><h3 class="c-blue">Video</h3><div class="chips"><span class="chip">Kling</span><span class="chip">Hailuo</span><span class="chip">PixVerse</span></div></div>
+        </div>
+        <div id="m-voice" class="card media hide">
+          <div class="viz wave"></div>
+          <div><h3 class="c-coral">Voice</h3><div class="chips"><span class="chip">ElevenLabs</span></div></div>
+        </div>
+        <div id="m-music" class="card media hide">
+          <div class="viz eq">
+            <i style="height: 70px; background: var(--sage)"></i><i style="height: 110px; background: var(--teal)"></i><i style="height: 90px; background: var(--sage)"></i><i style="height: 120px; background: var(--teal)"></i><i style="height: 80px; background: var(--sage)"></i><i style="height: 100px; background: var(--teal)"></i>
+            <svg viewBox="0 0 52 52"><path d="M20 40 V12 L44 6 V34" fill="none" stroke="#3c8665" stroke-width="4" stroke-linejoin="round" /><circle cx="14" cy="40" r="7" fill="#3c8665" /><circle cx="38" cy="34" r="7" fill="#3c8665" /></svg>
+          </div>
+          <div><h3 class="c-sage">Music</h3><div class="chips"><span class="chip">Suno</span></div></div>
+        </div>
+      </div>
+
+      <!-- 6. From answering to doing: a click hands the chat to an agent -->
+      <div id="s6" class="layer clip" data-start="32.44" data-duration="11.39" data-track-index="7" data-layout-allow-overflow>
+        <div id="l6" class="label"><span class="w">From</span> <span class="w c-blue">answering</span><br /><span class="w">to</span> <span class="w c-sage">doing</span></div>
+        <div id="chat" class="card">
+          <div class="win-bar"><i style="background: var(--coral)"></i><i style="background: var(--sun)"></i><i style="background: var(--sage)"></i><div class="addr" data-layout-ignore>AI assistant</div></div>
+          <div id="q-user" class="msg hide">Launch my product page</div>
+          <div id="a-ai" class="msg hide"><b>Here’s a plan:</b><span class="ln">1. Write the copy</span><span class="ln">2. Design the page</span><span class="ln">3. Publish and share it</span></div>
+          <div id="do-btn" class="hide"><svg viewBox="0 0 30 30"><path d="M8 5 L25 15 L8 25 Z" fill="#fff" /></svg>Do it for me</div>
+          <div id="ripple"></div>
+          <div id="tasks">
+            <div id="t-build" class="task hide">
+              <div class="ico" style="background: #e3f2ea"><svg viewBox="0 0 58 58"><path d="M18 16 L5 29 L18 42 M40 16 L53 29 L40 42" fill="none" stroke="#3c8665" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+              <div class="txt"><div class="tag c-sage">BUILD</div><h4>Builds the app</h4><div class="chips"><span class="chip">Lovable</span><span class="chip">Cursor</span></div></div>
+              <div class="st"><svg class="spin" viewBox="0 0 72 72"><circle cx="36" cy="36" r="28" fill="none" stroke="rgba(30,34,48,0.12)" stroke-width="7" /><path d="M36 8 A28 28 0 0 1 64 36" fill="none" stroke="#3c8665" stroke-width="7" stroke-linecap="round" /></svg><svg class="ok" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#3c8665" /><path d="M22 37 L32 47 L51 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            </div>
+            <div id="t-exec" class="task hide">
+              <div class="ico" style="background: #ece6fb"><svg viewBox="0 0 58 58"><circle cx="12" cy="29" r="7" fill="#7457c7" /><circle cx="46" cy="12" r="7" fill="#7457c7" /><circle cx="46" cy="46" r="7" fill="#7457c7" /><path d="M18 26 L40 14 M18 32 L40 44 M46 19 V39" fill="none" stroke="#7457c7" stroke-width="4" /></svg></div>
+              <div class="txt"><div class="tag c-lav">EXECUTE</div><h4>Runs every step</h4><div class="chips"><span class="chip">Manus</span><span class="chip">Genspark</span></div></div>
+              <div class="st"><svg class="spin" viewBox="0 0 72 72"><circle cx="36" cy="36" r="28" fill="none" stroke="rgba(30,34,48,0.12)" stroke-width="7" /><path d="M36 8 A28 28 0 0 1 64 36" fill="none" stroke="#7457c7" stroke-width="7" stroke-linecap="round" /></svg><svg class="ok" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#7457c7" /><path d="M22 37 L32 47 L51 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            </div>
+            <div id="t-embed" class="task hide">
+              <div class="ico" style="background: #fbf0d6"><svg viewBox="0 0 58 58"><rect x="5" y="9" width="48" height="40" rx="7" fill="none" stroke="#a87a12" stroke-width="5" /><path d="M5 20 H53" stroke="#a87a12" stroke-width="5" /><path d="M29 26 L31.5 33 L38 35 L31.5 37 L29 44 L26.5 37 L20 35 L26.5 33 Z" fill="#a87a12" /></svg></div>
+              <div class="txt"><div class="tag c-sun">EMBED</div><h4>Works in your tools</h4><div class="chips"><span class="chip">Browser</span><span class="chip">Docs</span><span class="chip">Sheets</span></div></div>
+              <div class="st"><svg class="spin" viewBox="0 0 72 72"><circle cx="36" cy="36" r="28" fill="none" stroke="rgba(30,34,48,0.12)" stroke-width="7" /><path d="M36 8 A28 28 0 0 1 64 36" fill="none" stroke="#a87a12" stroke-width="7" stroke-linecap="round" /></svg><svg class="ok" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="#a87a12" /><path d="M22 37 L32 47 L51 27" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+            </div>
+          </div>
+        </div>
+        <svg id="cursor" class="hide" viewBox="0 0 96 120"><path d="M8 6 L8 92 L30 72 L46 110 L62 103 L46 66 L76 66 Z" fill="#1e2230" stroke="#fff" stroke-width="6" stroke-linejoin="round" /></svg>
+      </div>
+
+      <!-- 7. The builder's checklist -->
+      <div id="s7" class="layer clip" data-start="43.83" data-duration="6.6" data-track-index="8" data-layout-allow-overflow>
+        <div id="l7" class="label"><span class="w">Before</span> <span class="w">you</span> <span class="w c-sage">build</span></div>
+        <div id="clip" class="card">
+          <div class="qrow"><div class="n" style="background: var(--coral-t)">1</div><p>Is the problem real and frequent?</p><div class="box"><svg viewBox="0 0 70 70"><path pathLength="1" d="M18 36 L30 48 L54 22" fill="none" stroke="#c25a3c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg></div></div>
+          <div class="qrow"><div class="n" style="background: var(--lav-t)">2</div><p>Why pick it over a general assistant?</p><div class="box"><svg viewBox="0 0 70 70"><path pathLength="1" d="M18 36 L30 48 L54 22" fill="none" stroke="#7457c7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg></div></div>
+          <div class="qrow"><div class="n" style="background: var(--sage-t)">3</div><p>Does it fit an existing workflow?</p><div class="box"><svg viewBox="0 0 70 70"><path pathLength="1" d="M18 36 L30 48 L54 22" fill="none" stroke="#3c8665" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg></div></div>
+          <div class="qrow"><div class="n" style="background: var(--blue)">4</div><p>Will users come back, and pay?</p><div class="box"><svg viewBox="0 0 70 70"><path pathLength="1" d="M18 36 L30 48 L54 22" fill="none" stroke="#2a72cf" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></svg></div></div>
+        </div>
+      </div>
+
+      <!-- 8. The takeaway: aim at a real need -->
+      <div id="s8" class="layer clip" data-start="50.43" data-duration="4.01" data-track-index="9" data-layout-allow-overflow>
+        <div id="l8" class="label"><span class="w">A</span> <span class="w c-coral">real</span> <span class="w c-coral">need,</span><br /><span class="w">not</span> <span class="w">a</span> <span class="w">trend</span></div>
+        <svg id="target" viewBox="0 0 600 600">
+          <circle class="rg" cx="300" cy="300" r="290" fill="#fff" stroke="rgba(30,34,48,0.08)" stroke-width="4" />
+          <circle class="rg" cx="300" cy="300" r="220" fill="#fbe7df" />
+          <circle class="rg" cx="300" cy="300" r="150" fill="#fff" />
+          <circle class="rg" cx="300" cy="300" r="82" fill="#e9896a" />
+          <circle class="rg" cx="300" cy="300" r="26" fill="#fff" />
+          <circle id="shock" cx="300" cy="300" r="82" fill="none" stroke="#c25a3c" stroke-width="8" opacity="0" />
+        </svg>
+        <svg id="arrow" viewBox="0 0 520 76"><path d="M20 38 H470" stroke="#1e2230" stroke-width="10" stroke-linecap="round" /><path d="M6 38 L40 20 L40 56 Z" fill="#1e2230" /><path d="M450 38 L510 8 L490 38 L510 68 Z" fill="#7457c7" /><path d="M420 38 L470 14 L456 38 L470 62 Z" fill="#a68fe3" /></svg>
+        <div id="need-chips">
+          <div class="chip hide"><i style="background: var(--coral)"></i>Validate demand</div>
+          <div class="chip hide"><i style="background: var(--lav)"></i>Test one narrow use</div>
+          <div class="chip hide"><i style="background: var(--sage)"></i>Measure repeat use</div>
+        </div>
+      </div>
+
+      <!-- 9. End card -->
+      <div id="end" class="clip" data-start="54.44" data-duration="5.95" data-track-index="10" data-layout-allow-overflow>
+        <img id="ec-mark" src="assets/images/tectsoft-mark-light.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+        <div id="ec-rule"><i style="background: var(--coral)"></i><i style="background: var(--sun)"></i><i style="background: var(--sage)"></i><i style="background: var(--lav)"></i><i style="background: var(--blue)"></i></div>
+        <div id="ec-url">
+          <svg viewBox="0 0 30 34"><rect x="2" y="14" width="26" height="18" rx="4" fill="#2a72cf" /><path d="M8 14 V10 a7 7 0 0 1 14 0 V14" fill="none" stroke="#2a72cf" stroke-width="4" /></svg>
+          <span id="ec-urltxt"></span><span id="ec-caret"></span>
+        </div>
+        <div id="ec-mail">
+          <svg viewBox="0 0 40 30"><rect x="2" y="2" width="36" height="26" rx="4" fill="none" stroke="#c25a3c" stroke-width="3" /><path d="M4 5 L20 17 L36 5" fill="none" stroke="#c25a3c" stroke-width="3" /></svg>
+          <span>hello@tectsoft.com</span>
+        </div>
+      </div>
+
+      <audio id="voice" class="clip" src="assets/voice/narration.wav" data-start="0" data-duration="60.39" data-track-index="11" data-volume="1"></audio>
+      <audio id="music" class="clip" src="assets/music/score.wav" data-start="0" data-duration="60.39" data-track-index="12" data-volume="0.55"></audio>
+      <audio id="sfx" class="clip" src="assets/sfx/sfx.wav" data-start="0" data-duration="60.39" data-track-index="13" data-volume="0.7"></audio>
+    </div>
+    <script>
+      // Static children (tiles, people, wave bars) are built once from fixed data: deterministic, nothing timed.
+      const TILE_COLS = ["#e9896a", "#efc15a", "#82bfa0", "#a68fe3", "#63b2bf", "#efa3b6", "#2a72cf"];
+      document.querySelectorAll(".grid").forEach((g) => {
+        for (let i = 0; i < 50; i++) {
+          const t = document.createElement("i");
+          t.className = "tile";
+          t.style.background = TILE_COLS[(i * 3 + (g.closest("#phone") ? 2 : 0)) % 7];
+          g.appendChild(t);
+        }
+      });
+      const person = (c) => `<svg viewBox="0 0 70 110"><circle cx="35" cy="24" r="18" fill="${c}"/><path d="M6 106 C6 62 64 62 64 106 Z" fill="${c}"/></svg>`;
+      document.querySelector("#people").innerHTML = person("#2f7f8c") + person("rgba(30,34,48,0.16)").repeat(9);
+      const WAVE = [0.3, 0.55, 0.8, 0.45, 0.95, 0.6, 0.35, 0.7, 1, 0.5, 0.75, 0.4, 0.85, 0.55, 0.3, 0.65, 0.9, 0.45, 0.6, 0.35];
+      document.querySelector(".wave").innerHTML = WAVE.map((h) => `<i style="height:${Math.round(130 * h)}px"></i>`).join("");
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => gsap.utils.toArray(s);
+
+      // Cue times (seconds). GENERATED by scripts/score.py from the narration; keep in sync (score.py asserts it).
+      const T = {rank: 6.39, chat: 11.74, lead: 18.19, rivals: 23.97, create: 27.23, doing: 32.44, ask: 43.83, need: 50.43, end: 54.44, dur: 60.39, chart: 1.15, take: 5.14, burst: 14.8, w_create: 15.65, w_code: 16.45, w_done: 17.33, w_ten: 21.09, w_video: 30.59, w_voice: 31.21, w_music: 31.87, w_answer: 35.6, w_doing: 36.79, w_build: 38.74, w_exec: 39.62, w_embed: 41.31, ticks: 44.28, tick_gap: 1.3, tick_read: 0.85, type: 55.94};
+
+      const DX = 200; // partial travel of the current (~19% of the frame width)
+      const SEAMS = [T.rank, T.chat, T.lead, T.create, T.doing, T.ask, T.need, T.end];
+
+      // Camera drifts LEFT through the colour blobs at each seam (same vector as the cuts).
+      SEAMS.forEach((s, i) => tl.to("#blobs", { x: -300 * (i + 1), duration: 0.64, ease: "power4.inOut" }, s - 0.32));
+
+      // The current: exits accelerate left into the cut, entries arrive from the right already moving (mirrored power4).
+      const enter = (sel, at, stagger = 0.06) => tl.fromTo(q(sel), { x: DX, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power4.out", stagger, immediateRender: false }, at);
+      const leave = (sel, at, stagger = 0.02) => tl.to(q(sel), { x: -DX, opacity: 0, duration: 0.32, ease: "power4.in", stagger }, at - 0.32 - stagger * (q(sel).length - 1));
+      const label = (id, at, end) => {
+        enter(`${id} .w`, at, 0.06);
+        if (end) leave(`${id} .w`, end, 0.025);
+      };
+
+      // ---------- 1. hook ----------
+      tl.fromTo(q("#l1 .w"), { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power3.out", stagger: 0.08 }, 0.15);
+      tl.fromTo("#art", { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0.3);
+      tl.fromTo("#art .pill, #art-title, #art-by", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", stagger: 0.12 }, 0.7);
+      tl.fromTo("#chart .cap, #dot0, #v0, #t0, #t1", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.06 }, T.chart);
+      tl.to("#line", { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, T.chart + 0.4);
+      tl.fromTo("#area", { opacity: 0 }, { opacity: 1, duration: 1.0 }, T.chart + 0.7);
+      tl.fromTo("#dot1", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(1.7)" }, T.chart + 1.75);
+      tl.fromTo("#v1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, T.chart + 1.8);
+      tl.fromTo("#badge", { opacity: 0, scale: 0.6, rotation: -6 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.4, ease: "back.out(1.6)", immediateRender: false }, T.chart + 2.05);
+      label("#l1", null, T.rank);
+      leave("#art, #badge", T.rank, 0.04);
+
+      // ---------- 2. the ranking ----------
+      label("#l2", T.rank, T.chat);
+      enter("#web", T.rank + 0.05);
+      enter("#phone", T.rank + 0.15);
+      enter("#cnt-web, #cnt-mob", T.rank + 0.25, 0.1);
+      tl.to(q("#web .tile"), { opacity: 1, duration: 0.12, stagger: 0.03 }, T.rank + 0.55);
+      tl.to(q("#phone .tile"), { opacity: 1, duration: 0.12, stagger: 0.03 }, T.rank + 0.85);
+      const counter = (sel, at, dur, to, dec = 0) => {
+        const el = document.querySelector(sel);
+        const o = { v: 0 };
+        tl.fromTo(o, { v: 0 }, { v: to, duration: dur, ease: "none", immediateRender: false, onUpdate: () => (el.textContent = o.v.toFixed(dec)) }, at);
+      };
+      counter("#cnt-web .n", T.rank + 0.55, 1.5, 50);
+      counter("#cnt-mob .n", T.rank + 0.85, 1.5, 50);
+      leave("#web, #phone, #cnt-web, #cnt-mob", T.chat, 0.03);
+
+      // ---------- 3. not just chat ----------
+      label("#l3", T.chat, T.lead);
+      tl.fromTo("#bubble", { x: DX, opacity: 0, scale: 1 }, { x: 0, opacity: 1, duration: 0.5, ease: "power4.out", immediateRender: false }, T.chat);
+      for (let c = T.chat + 0.5; c < T.burst - 0.6; c += 0.75) tl.to(q("#bubble .td"), { y: -16, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, stagger: 0.12 }, c);
+      // the chat bubble bursts into four uses (cards fly out from where it sat)
+      tl.to("#bubble", { scale: 0.4, opacity: 0, duration: 0.3, ease: "power2.in", transformOrigin: "50% 50%" }, T.burst - 0.2);
+      [
+        ["#u-assist", 250, 300],
+        ["#u-create", -220, 300],
+        ["#u-code", 250, -190],
+        ["#u-every", -220, -190],
+      ].forEach(([id, dx, dy], i) =>
+        tl.fromTo(id, { x: dx, y: dy, scale: 0.4, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "power3.out", immediateRender: false }, T.burst + i * 0.06),
+      );
+      // each use lights up as it is named
+      [
+        ["#u-create", T.w_create],
+        ["#u-code", T.w_code],
+        ["#u-every", T.w_done],
+      ].forEach(([id, at]) => {
+        tl.fromTo(`${id} .ring`, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, at);
+        tl.to(id, { scale: 1.04, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, at);
+      });
+      leave("#u-assist, #u-create, #u-code, #u-every", T.lead, 0.03);
+
+      // ---------- 4. the platform race ----------
+      label("#l4", T.lead, T.rivals);
+      enter("#race", T.lead + 0.05);
+      enter("#world", T.lead + 0.15);
+      tl.fromTo("#bar-gpt", { scaleX: 0.02 }, { scaleX: 1, duration: 1.2, ease: "power3.out", immediateRender: false }, T.lead + 0.55);
+      tl.fromTo("#bar-gem", { scaleX: 0.05 }, { scaleX: 1, duration: 1.2, ease: "power3.out", immediateRender: false }, T.lead + 0.55);
+      counter("#times-n", T.lead + 0.55, 1.2, 2.7, 1);
+      tl.set("#bar-gpt, #bar-gem", { scaleX: 0.02 }, 0);
+      tl.fromTo(q("#people svg"), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out", stagger: 0.05, immediateRender: false }, T.w_ten - 0.5);
+      tl.fromTo(q("#people svg")[0], { scale: 1 }, { scale: 1.25, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "50% 100%" }, T.w_ten + 0.1);
+      tl.set(q("#people svg"), { opacity: 0 }, 0);
+      tl.fromTo("#world .say", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: false }, T.w_ten - 0.3);
+      tl.set("#world .say", { opacity: 0 }, 0);
+      // "But the competition is growing fast": the lead cards nudge out left, the rivals' growth rises
+      label("#l4b", T.rivals, T.create);
+      leave("#race, #world", T.rivals, 0.05);
+      enter("#rivals", T.rivals);
+      tl.fromTo("#pil-gem", { scaleY: 0.03 }, { scaleY: 1, duration: 1.2, ease: "power3.out", immediateRender: false }, T.rivals + 0.4);
+      tl.fromTo("#pil-cla", { scaleY: 0.03 }, { scaleY: 1, duration: 1.2, ease: "power3.out", immediateRender: false }, T.rivals + 0.55);
+      tl.set("#pil-gem, #pil-cla", { scaleY: 0.03 }, 0);
+      counter("#pct-gem", T.rivals + 0.4, 1.2, 258);
+      counter("#pct-cla", T.rivals + 0.55, 1.2, 200);
+      leave("#rivals", T.create);
+
+      // ---------- 5. creative AI ----------
+      label("#l5", T.create, T.doing);
+      enter("#img", T.create);
+      tl.set("#img .x", { rotation: -8, scaleX: 0 }, 0);
+      tl.to("#img .x", { scaleX: 1, duration: 0.35, ease: "power2.out" }, T.w_video - 0.2);
+      tl.to("#img", { opacity: 0.55, scale: 0.92, duration: 0.4, ease: "power2.out" }, T.w_video - 0.2);
+      [
+        ["#m-video", T.w_video],
+        ["#m-voice", T.w_voice],
+        ["#m-music", T.w_music],
+      ].forEach(([id, at]) => enter(id, at - 0.1));
+      tl.to("#m-video .prog i", { scaleX: 1, duration: T.doing - T.w_video, ease: "none" }, T.w_video);
+      tl.to(q("#m-voice .wave i"), { scaleY: 1, duration: 0.3, ease: "power2.out", stagger: 0.03 }, T.w_voice + 0.1);
+      tl.to(q("#m-music .eq i"), { scaleY: 1, duration: 0.35, ease: "back.out(1.6)", stagger: 0.05 }, T.w_music + 0.1);
+      leave("#img, #m-video, #m-voice, #m-music", T.doing, 0.03);
+
+      // ---------- 6. answering -> doing ----------
+      label("#l6", T.doing, T.ask);
+      enter("#chat", T.doing);
+      tl.fromTo("#q-user", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, T.doing + 0.5);
+      tl.fromTo("#a-ai", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, T.w_answer - 0.2);
+      tl.fromTo("#do-btn", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.5)", immediateRender: false }, T.w_answer + 0.3);
+      // oversized cursor arrives from the right (the current), clicks: the click ignites the agent
+      const CLICK = T.w_doing;
+      tl.fromTo("#cursor", { x: 1150, y: 1300, opacity: 1 }, { x: 330, y: 1140, duration: 0.8, ease: "power3.out", immediateRender: false }, CLICK - 0.85);
+      tl.to("#cursor", { scale: 0.86, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1, transformOrigin: "10% 5%" }, CLICK);
+      tl.to("#do-btn", { scale: 0.93, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 }, CLICK);
+      tl.set("#ripple", { left: 210, top: 560 }, 0);
+      tl.fromTo("#ripple", { scale: 0.3, opacity: 0.9 }, { scale: 2.6, opacity: 0, duration: 0.55, ease: "power2.out", immediateRender: false }, CLICK);
+      tl.to("#cursor", { x: -200, y: 1500, duration: 0.5, ease: "power3.in" }, CLICK + 0.35);
+      tl.to("#q-user, #a-ai, #do-btn", { x: -DX, opacity: 0, duration: 0.32, ease: "power4.in", stagger: 0.03 }, CLICK + 0.12);
+      [
+        ["#t-build", T.w_build],
+        ["#t-exec", T.w_exec],
+        ["#t-embed", T.w_embed],
+      ].forEach(([id, at], i) => {
+        enter(id, CLICK + 0.5 + i * 0.12);
+        tl.fromTo(`${id} .spin`, { rotation: 0 }, { rotation: 720, duration: at + 0.3 - (CLICK + 0.5), ease: "none", transformOrigin: "50% 50%", immediateRender: false }, CLICK + 0.5);
+        tl.to(`${id} .spin`, { opacity: 0, duration: 0.15 }, at + 0.3);
+        tl.fromTo(`${id} .ok`, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.7)", transformOrigin: "50% 50%", immediateRender: false }, at + 0.3);
+      });
+      leave("#chat", T.ask);
+
+      // ---------- 7. checklist ----------
+      label("#l7", T.ask, T.need);
+      enter("#clip", T.ask);
+      q("#clip .qrow").forEach((r, i) => tl.fromTo(r, { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power3.out", immediateRender: false }, T.ticks + i * T.tick_gap));
+      tl.set(q("#clip .qrow"), { opacity: 0 }, 0);
+      q("#clip .box path").forEach((p, i) => {
+        tl.to(p, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, T.ticks + i * T.tick_gap + T.tick_read);
+        tl.fromTo(q("#clip .qrow")[i], { backgroundColor: "rgba(255,255,255,0)" }, { backgroundColor: "rgba(130,191,160,0.12)", duration: 0.25, immediateRender: false }, T.ticks + i * T.tick_gap + T.tick_read);
+      });
+      leave("#clip", T.need);
+
+      // ---------- 8. real need: the arrow flies in from the right and strikes the centre ----------
+      label("#l8", T.need, T.end);
+      enter("#target", T.need);
+      const HIT = T.need + 0.75;
+      tl.fromTo("#arrow", { x: 700, opacity: 1 }, { x: 0, duration: 0.42, ease: "power4.in", immediateRender: false }, HIT - 0.42);
+      tl.set("#arrow", { x: 700 }, 0);
+      tl.to("#arrow", { rotation: -2, duration: 0.07, yoyo: true, repeat: 3, ease: "power1.inOut", transformOrigin: "0% 50%" }, HIT);
+      tl.fromTo("#target", { scale: 1 }, { scale: 0.96, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "50% 50%", immediateRender: false }, HIT);
+      tl.fromTo("#shock", { attr: { r: 82 }, opacity: 0.9 }, { attr: { r: 300 }, opacity: 0, duration: 0.7, ease: "power2.out", immediateRender: false }, HIT);
+      tl.fromTo(q("#need-chips .chip"), { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", stagger: 0.18, immediateRender: false }, HIT + 0.45);
+      leave("#target, #arrow, #need-chips", T.end, 0.03);
+      leave("#brand, #source", T.end, 0.02);
+
+      // ---------- 9. end card arrives on the same current ----------
+      tl.fromTo("#ec-mark", { opacity: 0, x: DX }, { opacity: 1, x: 0, duration: 0.6, ease: "power4.out" }, T.end);
+      tl.fromTo("#ec-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.8, ease: "power3.inOut" }, T.end + 0.25);
+      tl.to("#ec-rule i", { scaleX: 1, duration: 0.35, ease: "power3.out", stagger: 0.06 }, T.end + 0.75);
+      const GAPS = [0.09, 0.07, 0.1, 0.08, 0.11, 0.07, 0.09, 0.13, 0.08, 0.07, 0.1, 0.08];
+      tl.fromTo("#ec-url", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, T.type - 0.3);
+      const urlEl = document.querySelector("#ec-urltxt");
+      const keyAt = GAPS.map((_, i) => T.type + GAPS.slice(0, i).reduce((a, b) => a + b, 0));
+      const clock = { t: 0 };
+      const typeRender = () => (urlEl.textContent = "tectsoft.com".slice(0, keyAt.filter((k) => clock.t >= k).length));
+      tl.fromTo(clock, { t: 0 }, { t: T.dur, duration: T.dur, ease: "none", onUpdate: typeRender }, 0);
+      typeRender();
+      tl.fromTo("#ec-caret", { opacity: 1 }, { opacity: 0, duration: 0.4, ease: "steps(1)", yoyo: true, repeat: 9 }, T.type - 0.3);
+      tl.fromTo("#ec-mail", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, T.type + 1.5);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

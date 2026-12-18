@@ -1,0 +1,155 @@
+1
+00:00:00,080 --> 00:00:03,690
+Claude might seem like the peak of artificial intelligence to most people,
+
+2
+00:00:03,650 --> 00:00:05,690
+but in reality, it's just the foundation.
+
+3
+00:00:05,780 --> 00:00:08,200
+Because there are five stages to artificial intelligence,
+
+4
+00:00:08,220 --> 00:00:10,220
+and most people have only seen stage one.
+
+5
+00:00:10,380 --> 00:00:12,330
+You open up Claude, or ChatGPT,
+
+6
+00:00:12,360 --> 00:00:13,870
+you type something in,
+
+7
+00:00:13,950 --> 00:00:15,330
+and it just responds.
+
+8
+00:00:15,540 --> 00:00:18,100
+Stage two is when it stops feeling like a chatbot
+
+9
+00:00:18,010 --> 00:00:20,020
+and starts feeling like an assistant.
+
+10
+00:00:20,180 --> 00:00:21,920
+Instead of answering your questions,
+
+11
+00:00:21,900 --> 00:00:23,720
+AI actually starts doing things for you.
+
+12
+00:00:23,840 --> 00:00:26,740
+You give it a goal, and it figures out the steps to get there on its own.
+
+13
+00:00:26,860 --> 00:00:28,550
+This is called agentic AI.
+
+14
+00:00:28,700 --> 00:00:31,870
+Stage three is when it stops being one assistant, and becomes an entire team.
+
+15
+00:00:31,980 --> 00:00:34,590
+Imagine having ten AI agents all running at the same time,
+
+16
+00:00:34,580 --> 00:00:36,660
+each with their own specific role.
+
+17
+00:00:36,980 --> 00:00:38,760
+One is scanning the internet for information,
+
+18
+00:00:38,720 --> 00:00:39,570
+one is organizing it,
+
+19
+00:00:39,530 --> 00:00:40,970
+one is turning it into content,
+
+20
+00:00:40,880 --> 00:00:43,010
+and one is actually posting it for you.
+
+21
+00:00:43,140 --> 00:00:46,540
+Stage four is the only thing that every tech billionaire is obsessed with right now.
+
+22
+00:00:46,640 --> 00:00:47,600
+It is called AGI,
+
+23
+00:00:47,670 --> 00:00:49,670
+and the simplest way to understand it
+
+24
+00:00:49,620 --> 00:00:52,670
+is that this is the point where AI stops being a tool
+
+25
+00:00:52,590 --> 00:00:54,100
+and starts being a mind.
+
+26
+00:00:54,260 --> 00:00:56,780
+It would not need to be trained for specific tasks anymore,
+
+27
+00:00:56,760 --> 00:00:59,600
+because it would just understand things the way humans do,
+
+28
+00:00:59,610 --> 00:01:00,640
+maybe even better.
+
+29
+00:01:00,740 --> 00:01:02,030
+And then there's stage five,
+
+30
+00:01:01,970 --> 00:01:03,280
+which is superintelligence.
+
+31
+00:01:03,340 --> 00:01:06,880
+This is AI that is completely beyond human intelligence altogether.
+
+32
+00:01:06,980 --> 00:01:09,370
+It wouldn't just be answering questions or finishing tasks,
+
+33
+00:01:09,340 --> 00:01:13,750
+it would actually start solving problems that humanity has been stuck on for centuries.
+
+34
+00:01:13,860 --> 00:01:15,550
+Things like disease, clean energy,
+
+35
+00:01:15,430 --> 00:01:18,120
+and scientific mysteries we don't even fully understand yet.
+
+36
+00:01:18,140 --> 00:01:19,960
+So, the real question worth asking is this:
+
+37
+00:01:19,960 --> 00:01:21,560
+if we ever actually reach stage five,
+
+38
+00:01:21,540 --> 00:01:23,700
+is that the greatest breakthrough in human history,
+
+39
+00:01:23,580 --> 00:01:25,940
+or, honestly, the most dangerous thing we've ever created?

@@ -1,0 +1,41 @@
+# Background credits
+
+All CC0 (no attribution needed), found via Openverse:
+
+- bookshelf.jpg: "Book Shelf" by Nguyen Nguyen, https://stocksnap.io/photo/book-shelf-556EJ6OIYA
+- keyboard.jpg: "Laptop Computer" by Omkar Patyane, https://stocksnap.io/photo/laptop-computer-7IDV0D5V2K
+- umbrellas.jpg: "Umbrellas Colors" by Matthew Wheeler, https://stocksnap.io/photo/umbrellas-colors-C4B33F06AD
+- painting.jpg: "Colorful Art" by Steve Johnson, https://stocksnap.io/photo/colorful-art-0GLFNIOLP6
+- painting2.jpg: "Colorful Abstract" by Steve Johnson, https://stocksnap.io/photo/colorful-abstract-AUX6H5RO6U
+- yellowstairs.jpg: "Yellow Stairs" by Leeroy, https://stocksnap.io/photo/yellow-stairs-5A156BCF2E
+- spiralstairs.jpg: "Stairs Stairway" by Anonymous, https://stocksnap.io/photo/stairs-stairway-ZWZHP9XTGF
+- tunnel.jpg: "Stairs Steel" by David East, https://stocksnap.io/photo/stairs-steel-1J0OGGEOHV
+- tower.jpg: "City Skyscrapers" by Travel Photographer, https://stocksnap.io/photo/city-skyscrapers-ANZMPEOGPC
+- orangetower.jpg: "Architecture Building" by Sorasak, https://stocksnap.io/photo/architecture-building-4ZC4R1LTLZ
+- canyon.jpg: "Mountain Highland" by Jens Peter Olesen, https://stocksnap.io/photo/mountain-highland-59H9DTQK78
+- sunset.jpg: "Sunrise Mountains" by Free Nature Stock, https://stocksnap.io/photo/sunrise-mountains-HLQSR4VMVA
+- waterfall.jpg: "Cloudy Mountain" by Burst, https://stocksnap.io/photo/cloudy-mountain-YFYCTEIBAL
+- bluewall.jpg: "Flowers Basket" by Paula Borowska, https://stocksnap.io/photo/flowers-basket-FBE1930339
+- orangeflowers.jpg: "Orange Flowers" by Peter Belch, https://stocksnap.io/photo/orange-flowers-WQEHN4H9RM
+- blossom.jpg: "Flower Nature" by Elena Ferrer, https://stocksnap.io/photo/flower-nature-MUS1MFOAUH
+- taxi.jpg: "City Streets" by Kevin Lee, https://stocksnap.io/photo/city-streets-IYMT7L9XSG
+- glassbuilding.jpg: "Office Exterior" by One Idea LLC, https://stocksnap.io/photo/office-exterior-NRQLRAQAFI
+- orangebuilding.jpg: "Office Windows" by One Idea LLC, https://stocksnap.io/photo/office-windows-7IJSFLS7GM
+- lightburst.jpg: "Christmas Lights" by Matt Bango, https://stocksnap.io/photo/christmas-lights-CHTWO2BHL2
+- redballoon.jpg: "Red Balloon" by Pawel Kadysz, https://stocksnap.io/photo/red-balloon-V7HYCPZTHB
+- balloons.jpg: "Wall Inside" by Sofiya Levchenko, https://stocksnap.io/photo/wall-inside-D7XN8BXAH7
+- hotair.jpg: "Hot Air" by Matt Bango, https://stocksnap.io/photo/hot-air-ZTG16XKDJF
+- sunflowers.jpg: "Sunflower Yellow" by Autumn Mott, https://stocksnap.io/photo/sunflower-yellow-F3J05VZVVA
+- street.jpg: "City Street" by One Idea LLC, https://stocksnap.io/photo/city-street-ESDU8MSAJC
+- graffiti.jpg: "Street Art" by Kevin Sequeira, https://stocksnap.io/photo/street-art-0FC9C4XJKB
+- bulbs.jpg: "Architecture Interior" by Marc-Olivier Jodoin, https://stocksnap.io/photo/architecture-interior-FZTHMB14SJ
+- livingroom.jpg: "Interior Design" by Grovemade, https://stocksnap.io/photo/interior-design-Q6N8EL794B
+- reddoor.jpg: "Old Door" by Matt Bango, https://stocksnap.io/photo/old-door-ZVJFWSNIMA
+- bluedoor.jpg: "Blue Door" by Joshua Hibbert, https://stocksnap.io/photo/blue-door-OCJM8RNDKK
+- wooddoor.jpg: "Architecture Door" by Alex%20Bl%u0103jan, https://stocksnap.io/photo/architecture-door-E2DRW65NHH
+- fern.jpg: "Leaves Green" by pandu ior, https://stocksnap.io/photo/leaves-green-US9KTI6TLG
+- maple.jpg: "Fall Leaves" by Free Nature Stock, https://stocksnap.io/photo/fall-leaves-QHKYHQYWBH
+- desk.jpg: "Wall Light" by Dawid Liberadzki, https://stocksnap.io/photo/wall-light-YKYLD62M9T
+- marina.jpg: "City Skyscrapers" by Joe deSousa, https://stocksnap.io/photo/city-skyscrapers-O6CMZO7TYT
+- books.jpg: "Books Knowledge" by Dakota Corbin, https://stocksnap.io/photo/books-knowledge-2VENF09ZOW
+- hall.jpg: "Kitchen Interior" by Matt Bango, https://stocksnap.io/photo/kitchen-interior-3ZX53UFU8B

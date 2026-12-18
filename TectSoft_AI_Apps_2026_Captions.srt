@@ -1,0 +1,35 @@
+1
+00:00:00,102 --> 00:00:03,402
+If you're building an AI app in 2026, you need to watch this.
+
+2
+00:00:03,627 --> 00:00:10,139
+So, I recently came across an interesting article from a16z that shows how quickly the AI market is evolving in 2026.
+
+3
+00:00:10,169 --> 00:00:13,590
+They ranked the top 100 AI apps based on what people actually use.
+
+4
+00:00:13,910 --> 00:00:16,526
+People are no longer using AI for conversations.
+
+5
+00:00:16,785 --> 00:00:21,179
+They're using it to create content, write code, and turn their ideas into actual products.
+
+6
+00:00:21,412 --> 00:00:26,518
+Beyond generating images, they're now creating videos, voiceovers, and even music.
+
+7
+00:00:26,548 --> 00:00:29,219
+Another major development is the rise of AI agents.
+
+8
+00:00:29,249 --> 00:00:33,379
+Instead of just answering questions, they can actually perform your tasks as well.
+
+9
+00:00:33,785 --> 00:00:38,300
+So, if you're planning to build an AI app, here are the four questions you should ask yourself before getting started.

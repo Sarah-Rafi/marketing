@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/captions.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #d3ccca;
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        background: #d3ccca;
+        font-family: "Inter", sans-serif;
+      }
+      #cut {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+
+      /* ---------- end card: the footage's warm-grey ground; logo + email only ---------- */
+      #end {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(ellipse 75% 60% at 50% 48%, #dbd4d1 0%, #d3ccca 60%, #c8c1be 100%);
+        opacity: 0;
+      }
+      #ec-mark {
+        width: 280px;
+        opacity: 0;
+      }
+      #ec-word {
+        width: 640px;
+        margin-top: 56px;
+        clip-path: inset(0 100% 0 0);
+      }
+      #ec-mail {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-top: 84px;
+        font-weight: 600;
+        font-size: 46px;
+        letter-spacing: -0.01em;
+        color: #06162b;
+        opacity: 0;
+      }
+      #ec-mail svg {
+        width: 46px;
+        height: 34px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TECTSOFT "AI native", re-cut around the speaker's own recording (scripts/edit.py): their voice, the
+         recoloured illustration reel re-timed under their sentences with a few cuts to their face, no captions
+         (removed at the user's request), soft glass sweeps (no music), then a logo + email end card. Clip lengths are written by edit.py. -->
+    <div id="root" data-composition-id="main" data-start="0.000" data-duration="60.755" data-width="1080" data-height="1920">
+      <video id="cut" class="clip" src="assets/video/edit.mp4" data-start="0.000" data-duration="60.755" data-track-index="1" muted playsinline></video>
+
+      <div id="end" class="clip" data-start="56.755" data-duration="4.000" data-track-index="3">
+        <img id="ec-mark" src="assets/images/tectsoft-mark-light.png" alt="TECTSOFT logo mark" />
+        <img id="ec-word" src="assets/images/tectsoft-wordmark-light.png" alt="TECTSOFT" />
+        <div id="ec-mail">
+          <svg viewBox="0 0 40 30"><rect x="2" y="2" width="36" height="26" rx="4" fill="none" stroke="#0a6fce" stroke-width="3" /><path d="M4 5 L20 17 L36 5" fill="none" stroke="#0a6fce" stroke-width="3" /></svg>
+          <span>hello@tectsoft.com</span>
+        </div>
+      </div>
+
+      <audio id="vo" class="clip" src="assets/voice/narration.wav" data-start="0.000" data-duration="56.717" data-track-index="7" data-volume="1"></audio>
+      <audio id="sweeps" class="clip" src="assets/sfx/sweeps.wav" data-start="0.000" data-duration="60.755" data-track-index="8" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const E = window.EDIT.end; // assets/captions.js, written by edit.py
+
+      // end card over the held last frame ("AI native" stack, same ground colour)
+      tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.inOut" }, E);
+      tl.fromTo("#ec-mark", { opacity: 0, scale: 1.1, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, E + 0.35);
+      tl.fromTo("#ec-word", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, E + 0.65);
+      tl.fromTo("#ec-mail", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, E + 1.3);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

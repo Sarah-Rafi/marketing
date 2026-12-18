@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Caption overlay, screenshotted by build.py at 600x200 and placed at frame (60,106).
+     Style = URL hash: glass | clear | navy | mask (blur mask for the frosted styles). -->
+<style>
+  @font-face { font-family: Montserrat; src: url(Montserrat.ttf); font-weight: 100 900; }
+  html, body { margin: 0; width: 600px; height: 200px; background: transparent; overflow: hidden; }
+  .box {
+    position: absolute; left: 50px; top: 40px; width: 499px; height: 124px; box-sizing: border-box;
+    border-radius: 21px; display: flex; align-items: center; justify-content: center; text-align: center;
+    font: 500 39px/41px Montserrat, sans-serif; color: #fff;
+  }
+  p { margin: 0; }
+  em { font-style: normal; }
+
+  /* frosted glass: blurred wall shows through a light smoke tint */
+  .glass .box {
+    background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.03) 55%), rgba(14,18,26,.34);
+    border: 1.5px solid rgba(255,255,255,.55);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 10px 28px rgba(0,0,0,.18);
+    text-shadow: 0 1px 3px rgba(0,0,0,.35);
+  }
+  /* no box at all, only a soft shadow so white reads on the beige wall */
+  .clear .box { font-weight: 600; text-shadow: 0 2px 3px rgba(0,0,0,.45), 0 0 18px rgba(0,0,0,.45); }
+  /* TECTSOFT navy glass, "AI agents" in Sky Light */
+  .navy .box {
+    background: rgba(6,22,43,.58); border: 1.5px solid rgba(60,148,221,.75);
+    box-shadow: 0 10px 28px rgba(4,13,28,.22);
+  }
+  .navy em { color: #7FD0FF; }
+
+  .mask { background: #000; }
+  .mask .box { background: #fff; color: transparent; }
+</style>
+<body>
+  <div class="box"><p>pov: you use <em>AI agents</em><br>for work</p></div>
+  <script>document.body.className = location.hash.slice(1);</script>
+</body>

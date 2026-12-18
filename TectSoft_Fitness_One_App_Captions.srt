@@ -1,0 +1,51 @@
+1
+00:00:00,100 --> 00:00:03,913
+What if people could manage their entire fitness routine through one app?
+
+2
+00:00:04,460 --> 00:00:06,750
+So right now, people use different apps
+
+3
+00:00:06,750 --> 00:00:09,859
+for their diet, workouts, running and health tracking.
+
+4
+00:00:10,000 --> 00:00:13,305
+But imagine having all of these features in one platform.
+
+5
+00:00:13,400 --> 00:00:15,980
+So from personalized fitness plans and meal reminders
+
+6
+00:00:15,980 --> 00:00:17,430
+to progress tracking,
+
+7
+00:00:17,430 --> 00:00:21,055
+and an AI-powered fitness assistant that understands each user's routine.
+
+8
+00:00:21,470 --> 00:00:24,000
+Of course, not every business needs every feature,
+
+9
+00:00:24,000 --> 00:00:27,023
+but the idea is to build something that actually serves your customers.
+
+10
+00:00:27,531 --> 00:00:29,860
+So whether you are a fitness coach,
+
+11
+00:00:29,860 --> 00:00:32,920
+a gym owner or an entrepreneur with a fitness app idea,
+
+12
+00:00:32,920 --> 00:00:35,243
+TECTSOFT can help turn your idea into reality.
+
+13
+00:00:35,430 --> 00:00:37,721
+So let's build something meaningful.
